@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.1.4] - 2026-11-30
+
+`ROModels` keeps the previous `R2O.usdz` in the same folder as `R2O_YYMMDD_HHMMSS.usdz`. Octane still reads the file without a stamp. Do not overwrite `v2.1.3`. Quit Rhino completely after install.
+
 ## [2.1.1] - 2026-11-14
 
 The first Rhino 9 command finds the package under `packages\9.0`. Rhino 8 still uses `packages\8.0`. Both install the same `rh8_0` file. Do not overwrite `v2.1.0`. Quit Rhino completely after install.

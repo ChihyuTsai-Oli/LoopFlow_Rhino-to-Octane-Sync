@@ -31,7 +31,7 @@ Full command notes: [documentation](./docs/README.md).
 
 1. Open Rhino 8 or Rhino 9 and run `PackageManager`.
 2. Search for **`loopflow Rhino to OctaneRender Sync`** and install.
-3. Or download `loopflow-rhino-to-octanerender-sync-2.1.3-rh8_0-win.yak` from [Releases](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync/releases) and install from file.
+3. Or download `loopflow-rhino-to-octanerender-sync-2.1.4-rh8_0-win.yak` from [Releases](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync/releases) and install from file.
 4. **Quit Rhino completely and reopen it.**
 5. Use the **LoopFlow R2O** toolbar. If it does not appear: **Tools → Options → Plug-ins**, enable **LoopFlow R2O**. If it still does not show, type `ROOpen` once.
 
