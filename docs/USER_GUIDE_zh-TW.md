@@ -21,8 +21,10 @@
 ```text
 _LoopFlow_Config/loopflow_R2O/
   live/      ← 相機、點位
-  models/    ← R2O.usdz、選取物件的時戳 USDZ
+  models/    ← R2O.usdz、上一份留下的 R2O_YYMMDD_HHMMSS.usdz、選取物件的時戳 USDZ
 ```
+
+再次執行 `ROModels` 時，上一份 `R2O.usdz` 會改名留在同一層。Octane 仍讀沒有時戳的 `R2O.usdz`。時間對照在設定根的 `r2o_models.log`。
 
 Octane Lua 不放在專案裡。預設在「文件\LoopFlow\Rhino to OctaneRender Sync\lua」，也可整包放到別處，再把 Octane Script directory 指過去。預設資料夾不見時，跑任一正式指令會再拷一份到這個位置。
 

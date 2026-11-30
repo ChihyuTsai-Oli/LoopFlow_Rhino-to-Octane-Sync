@@ -6,7 +6,6 @@ import shutil
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
-from foundation.atomic import atomic_publish_from_pending
 from foundation.export_cmd import (
     pack_usda_as_usdz,
     rhino_export_target,
@@ -14,9 +13,11 @@ from foundation.export_cmd import (
     use_rhino9_runtime,
 )
 from foundation.log import append_log
+from foundation.model_history import publish_keeping_previous
 from foundation.paths import (
     config_root_for_document,
     ensure_config_layout,
+    models_log_path,
     models_path,
     pending_path_for,
     require_saved_document_path,
@@ -1439,8 +1440,12 @@ def _run_models_publish(payload) -> Result:
             append_log(root, "Models publish: {} ({})".format(promoted.status, promoted.message))
             return promoted
 
-        published = atomic_publish_from_pending(
-            final, pending_path=pending, validate=validate_usdz_file
+        published = publish_keeping_previous(
+            final,
+            pending=pending,
+            validate=validate_usdz_file,
+            history_log=models_log_path(root),
+            lock_hint="; close the USDZ in Octane if it is open, then retry",
         )
         if published.ok:
             write_current_project_pointer(root, payload["document"])
@@ -1448,9 +1453,14 @@ def _run_models_publish(payload) -> Result:
             sticky[_STICKY_EXCLUDE_TOKEN] = token
             if kinds_labels is not None:
                 sticky[_STICKY_LAST_TYPES] = kinds_labels
+            kept = ""
+            if isinstance(published.data, dict) and published.data.get("backup"):
+                kept = Path(published.data["backup"]).name
             message = "Published {} object(s) from '{}' → {}".format(
                 len(export_ids), target_layer, final
             )
+            if kept:
+                message += " (kept {})".format(kept)
             published = Result.success(message, stage=published.stage, data=str(final))
         append_log(
             root,

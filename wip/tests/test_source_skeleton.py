@@ -157,7 +157,7 @@ class SourceSkeletonTests(unittest.TestCase):
         self.assertIn("layer_material_names", text)
         self.assertIn("plan_layer_export", text)
         self.assertIn("path_alias", text)
-        self.assertIn("atomic_publish_from_pending", text)
+        self.assertIn("publish_keeping_previous", text)
         self.assertIn("_-Export", text)
         self.assertIn("ExportSelected", text)
         self.assertIn("GetMeshParameters", text)

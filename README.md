@@ -51,7 +51,7 @@ Any formal command (toolbar or `ROOpen`) copies the Lua pack to `Documents\LoopF
 2. Run `ROOpen` to check the config folder and last-good times.
 3. For models, run `ROModels` (with materials) or `ROObjects` (selection).
 4. For camera or points, write from Rhino, then run the matching Lua once in Octane.
-5. After overwriting the same `R2O.usdz`: quit Octane and reopen. Do not Reload / Load new mesh.
+5. After another Models export, the previous file stays beside it as `R2O_YYMMDD_HHMMSS.usdz`. Octane still uses the unstamped `R2O.usdz`: quit and reopen. Do not Reload / Load new mesh.
 
 Every step is started by you. If one channel fails, rerun that channel. You do not have to rebuild the whole scene.
 

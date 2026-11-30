@@ -51,7 +51,7 @@ Rhino 端裝一份 `.yak`（內含 Octane Lua）。跑正式指令後，lua 會�
 2. `ROOpen` 確認設定資料夾與各通道上次成功時間
 3. 需要模型時跑 `ROModels`（有材質）或 `ROObjects`（選取）
 4. 需要相機或點位時在 Rhino 寫出，再到 Octane 跑對應 Lua 套用一次
-5. 主模型之後若覆寫同一份 `R2O.usdz`：關掉 Octane 再開，不要 Reload／Load new mesh
+5. 主模型之後若再匯出：上一份留在同一層，檔名 `R2O_YYMMDD_HHMMSS.usdz`。Octane 仍用沒有時戳的 `R2O.usdz`，關掉再開，不要 Reload／Load new mesh
 
 每一步都要自己按。走錯就停在該通道重跑，不必推翻整場。
 
