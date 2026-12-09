@@ -24,6 +24,7 @@ REQUIRED_RHINO = (
 REQUIRED_LUA = (
     "R2O_Camera.lua",
     "R2O_Point.lua",
+    "R2O_Point_Rollback.lua",
     "R2O_Open.lua",
     "__Open_Shortcuts.lua",
     "__Setup_Shortcuts.lua",
@@ -137,6 +138,15 @@ class SourceSkeletonTests(unittest.TestCase):
         self.assertNotIn("dispatchGuiEvents", point)
         self.assertNotIn("octane.gui", point)
 
+        rollback = (OCTANE_LUA / "R2O_Point_Rollback.lua").read_text(encoding="utf-8")
+        self.assertNotIn("loadfile", rollback)
+        self.assertIn("octane.gui.showDialog", rollback)
+        self.assertIn("FILE_DIALOG", rollback)
+        self.assertIn("browseDirectory = false", rollback)
+        self.assertIn("point.json was not changed", rollback)
+        self.assertIn("@shortcut", rollback)
+        self.assertIn("R2O_Point_Rollback:", shortcuts_txt)
+
     def test_camera_command_mentions_perspective(self):
         text = (SRC / "rhino" / "commands" / "camera.py").read_text(encoding="utf-8")
         self.assertIn("IsPerspectiveProjection", text)
@@ -149,6 +159,10 @@ class SourceSkeletonTests(unittest.TestCase):
         self.assertIn("write_current_project_pointer", text)
         self.assertIn("identity_xform_at_point", text)
         self.assertIn("block_xform_from_rhino_matrix", text)
+        self.assertIn("publish_keeping_previous", text)
+        self.assertIn("point_log_path", text)
+        paths = (SRC / "foundation" / "paths.py").read_text(encoding="utf-8")
+        self.assertIn("r2o_point.log", paths)
 
     def test_models_command_exports_usdz(self):
         text = (SRC / "rhino" / "commands" / "models.py").read_text(encoding="utf-8")

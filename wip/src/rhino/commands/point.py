@@ -1,16 +1,19 @@
 # -*- coding: utf-8 -*-
-"""Rhino Point 通道：掃 R2O:: 圖層，atomic 發布 live/point.json。"""
+"""Rhino Point 通道：掃 R2O:: 圖層，發布 live/point.json。再次發布時留下上一份。"""
 from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 from typing import List
 
-from foundation.atomic import atomic_publish_json
 from foundation.log import append_log
+from foundation.model_history import publish_keeping_previous
 from foundation.paths import (
     config_root_for_document,
     ensure_config_layout,
+    pending_path_for,
+    point_log_path,
     point_path,
     require_saved_document_path,
 )
@@ -124,8 +127,29 @@ def capture_point_items() -> Result:
     )
 
 
+def _write_point_pending(pending: Path, payload) -> Result:
+    """把新點位寫進 pending。正式檔要等舊檔改名成功才換。"""
+    try:
+        pending.parent.mkdir(parents=True, exist_ok=True)
+        text = json.dumps(payload, ensure_ascii=False, indent=2)
+        if not text.endswith("\n"):
+            text += "\n"
+        with open(pending, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(text)
+            handle.flush()
+            os.fsync(handle.fileno())
+        return Result.success(stage="write_pending", data=str(pending))
+    except Exception as exc:
+        try:
+            if pending.exists():
+                pending.unlink()
+        except OSError:
+            pass
+        return Result.fail("Publish failed: {}".format(exc), stage="write_pending")
+
+
 def publish_points_once() -> Result:
-    """掃點位並 atomic 發布 point.json。空清單仍發布，讓 Octane 清掉已刪類型。"""
+    """掃點位並發布 point.json。再次發布時把上一份留成時戳檔。空清單仍發布。"""
     target = _resolve_publish_target()
     if not target.ok:
         return target
@@ -142,7 +166,17 @@ def publish_points_once() -> Result:
         document_name=os.path.basename(target.data["document"] or ""),
         revision=_next_revision(final),
     )
-    result = atomic_publish_json(final, payload, validate=validate_point_file)
+    pending = pending_path_for(final)
+    written = _write_point_pending(pending, payload)
+    if not written.ok:
+        result = written
+    else:
+        result = publish_keeping_previous(
+            final,
+            pending=pending,
+            validate=validate_point_file,
+            history_log=point_log_path(root),
+        )
     if result.ok:
         write_current_project_pointer(target.data["root"], target.data["document"])
 
@@ -153,6 +187,11 @@ def publish_points_once() -> Result:
         len(items), POINT_LAYER_PREFIX, extra
     )
     if result.ok:
+        kept = ""
+        if isinstance(result.data, dict) and result.data.get("backup"):
+            kept = Path(result.data["backup"]).name
+        if kept:
+            message += " (kept {})".format(kept)
         result = Result.success(message, stage=result.stage, data=str(final))
     append_log(root, "Point publish: {} ({})".format(result.status, result.message))
     for line in skipped:

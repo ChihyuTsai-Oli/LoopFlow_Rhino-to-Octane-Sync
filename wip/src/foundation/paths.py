@@ -20,6 +20,7 @@ MODELS_DIR_NAME = "models"
 CONFIG_FILE_NAME = "config.json"
 LOG_FILE_NAME = "r2o.log"
 MODELS_LOG_FILE_NAME = "r2o_models.log"
+POINT_LOG_FILE_NAME = "r2o_point.log"
 CAMERA_FILE_NAME = "camera.json"
 POINT_FILE_NAME = "point.json"
 MODELS_FILE_NAME = "R2O.usdz"
@@ -86,6 +87,11 @@ def log_path(root: PathLike) -> Path:
 def models_log_path(root: PathLike) -> Path:
     """只記 ROModels 成功換檔。與 r2o.log 同層。"""
     return Path(root) / MODELS_LOG_FILE_NAME
+
+
+def point_log_path(root: PathLike) -> Path:
+    """只記 ROPoint 成功換檔。與 r2o.log 同層。"""
+    return Path(root) / POINT_LOG_FILE_NAME
 
 
 def pending_path_for(final_path: PathLike) -> Path:
