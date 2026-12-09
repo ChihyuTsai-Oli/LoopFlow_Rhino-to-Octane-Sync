@@ -18,7 +18,7 @@ Save the `.3dm` first. **That folder is the work folder.** Exchange files live i
 | Main model | `ROModels` | Load / quit-and-reopen `R2O.usdz` | Layer export of textured USDZ |
 | Selection | `ROObjects` | Load stamped USDZ yourself | Current selection → stamped USDZ |
 | Camera | `ROCamera` / `ROCameraPush` | `R2O_Camera.lua` (Ctrl+Q) | Active view → `live/camera.json`, apply once |
-| Points | `ROPoint` | `R2O_Point.lua` | Points / Blocks on `R2O::` → `live/point.json` |
+| Points | `ROPoint` | `R2O_Point.lua`; older file via `R2O_Point_Rollback.lua` | Points / Blocks on `R2O::` → `live/point.json`. The next publish keeps `point_timestamp.json` |
 | Shading extras | (none) | Authoring Auto scripts | Align nodes, convert Universal, build PBR, switch UV |
 
 Toolbar, four buttons, left / right click:
@@ -121,9 +121,9 @@ Scans **Points and Blocks on `R2O::` child layers** (including nested, hidden, a
 | `R2O::LT_Points::Downlight` | Points | Yes; type follows the full layer path |
 | `R2O::FUR_Points::Sofa_A` | Blocks | Yes; includes transform |
 
-Writes `live/point.json`.
+Writes `live/point.json`. The next publish keeps the previous file beside it as `point_YYMMDD_HHMMSS.json`. The list is `r2o_point.log` in the config root.
 
-Octane: run `R2O_Point.lua` (no default hotkey). **Applies once and stops.** Scatter nodes (prefix `R2O_Point_`) and `R2O_Point_Geometry` live inside the `R2O_Point` node graph. Wire that graph’s geometry output into the scene. Each apply, including a re-import, places the managed Scatter nodes left to right by name. `R2O_Point_Geometry` stays put, and wires that are already connected are left alone. Light and furniture proxies stay on each Scatter input and are not torn down. If you delete a type in Rhino and apply again, matching managed nodes are removed.
+Octane: run `R2O_Point.lua` (no default hotkey) to apply the latest `point.json`. **Applies once and stops.** For an older file, run `R2O_Point_Rollback.lua` (no default hotkey). The file window opens in `live/`. Choosing `point.json` or a stamped file applies that copy and does not rewrite `point.json`. Run `R2O_Point.lua` again to return to the latest. Scatter nodes (prefix `R2O_Point_`) and `R2O_Point_Geometry` live inside the `R2O_Point` node graph. Wire that graph’s geometry output into the scene. Each apply, including a re-import, places the managed Scatter nodes left to right by name. `R2O_Point_Geometry` stays put, and wires that are already connected are left alone. Light and furniture proxies stay on each Scatter input and are not torn down. If you delete a type in Rhino and apply again, matching managed nodes are removed.
 
 Blocks meant for Scatter: place them correctly in world space first, then make the Block with the world origin as the insertion point.
 
@@ -141,7 +141,8 @@ Lua is **not** one copy per project. After a formal Rhino command, the default i
 | Script | Hotkey | What it does |
 |---|---|---|
 | `R2O_Camera.lua` | Ctrl+Q | Apply camera once |
-| `R2O_Point.lua` | (none) | Apply points once |
+| `R2O_Point.lua` | (none) | Apply the latest points once |
+| `R2O_Point_Rollback.lua` | (none) | Apply a chosen point JSON; does not rewrite `point.json` |
 | `R2O_Open.lua` | — | Empty shell for now |
 
 Main model and selected objects have **no** LiveLink scripts.

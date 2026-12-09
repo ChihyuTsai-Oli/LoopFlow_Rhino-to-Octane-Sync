@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.1.5] - 2026-12-09
+
+`ROPoint` 再次發布時，上一份 `point.json` 留在同一層，檔名是 `point_YYMMDD_HHMMSS.json`。`R2O_Point.lua` 仍只套用最新的 `point.json`。`R2O_Point_Rollback.lua` 可以選舊檔套用，不改寫 `point.json`。不要覆寫 `v2.1.4`。裝完要完全關再開 Rhino。
+
+`ROPoint` keeps the previous `point.json` in the same folder as `point_YYMMDD_HHMMSS.json`. `R2O_Point.lua` still applies only the latest `point.json`. `R2O_Point_Rollback.lua` can apply an older file without rewriting `point.json`. Do not overwrite `v2.1.4`. Quit Rhino completely after install.
+
 ## [2.1.4] - 2026-11-30
 
 `ROModels` keeps the previous `R2O.usdz` in the same folder as `R2O_YYMMDD_HHMMSS.usdz`. Octane still reads the file without a stamp. Do not overwrite `v2.1.3`. Quit Rhino completely after install.

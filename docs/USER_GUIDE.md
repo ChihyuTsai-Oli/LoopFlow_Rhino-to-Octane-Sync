@@ -20,11 +20,11 @@ The folder of the saved `.3dm` is the work folder. LoopFlow creates, next to it:
 
 ```text
 _LoopFlow_Config/loopflow_R2O/
-  live/      ← camera, points
+  live/      ← camera, points, the previous point file kept as point_YYMMDD_HHMMSS.json
   models/    ← R2O.usdz, the previous file kept as R2O_YYMMDD_HHMMSS.usdz, stamped selection USDZ
 ```
 
-Running `ROModels` again renames the previous `R2O.usdz` and leaves it in the same folder. Octane still reads the file without a stamp. The times are listed in `r2o_models.log` beside `r2o.log`.
+Running `ROModels` again renames the previous `R2O.usdz` and leaves it in the same folder. Octane still reads the file without a stamp. The times are listed in `r2o_models.log` beside `r2o.log`. Running `ROPoint` again keeps the previous `point.json` in `live/`. Those times are in `r2o_point.log`.
 
 Octane Lua is not per project. The default is `Documents\LoopFlow\Rhino to OctaneRender Sync\lua`. You can move the whole pack and point Octane’s Script directory at it. If the default folder is missing, any formal Rhino command copies it there again.
 
@@ -37,7 +37,7 @@ Move the whole project folder when you change computers.
 | Main model (with materials) | `ROModels` | Load `R2O.usdz` once; later overwrite → **quit and reopen** |
 | Selection | `ROObjects` | Load the stamped USDZ yourself |
 | Camera | `ROCamera` on/off; right-click `ROCameraPush` | Run `R2O_Camera.lua` (Ctrl+Q) once |
-| Points (lights / furniture) | `ROPoint` | Run `R2O_Point.lua` once |
+| Points (lights / furniture) | `ROPoint` | Run `R2O_Point.lua` for the latest; `R2O_Point_Rollback.lua` can apply an older file |
 | Settings and docs | `ROOpen` | (no matching panel yet) |
 
 The Rhino toolbar **LoopFlow R2O** has four buttons. Left-click hover names are **R2O Config**, **R2O Model** (the button face says **R2O Models**), **R2O Camera**, and **R2O Point**. Right-click hover names are **R2O Objects** and **R2O Camera Push**. Authoring is not on this toolbar.

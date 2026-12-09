@@ -49,8 +49,9 @@ Camera    ROCamera（持續發布）      live/camera.json                     R
                                                                          套用唯一 Render Target 接上的相機
 
 Point     ROPoint                   live/point.json                      R2O_Point.lua
-點位      掃 R2O:: 子圖層的                                              套用一次即結束
-          Point 與 Block                                                 在 R2O_Point 圖內建立／更新 Scatter
+點位      掃 R2O:: 子圖層的           再次發布留下 point_時戳.json         套用一次即結束
+          Point 與 Block            對照 r2o_point.log                   R2O_Point_Rollback.lua 選舊檔套用
+                                                                         在 R2O_Point 圖內建立／更新 Scatter
                                                                          每次套用依名稱由左到右排列
                                                                          已刪的類型下次套用時清掉
 
@@ -130,6 +131,7 @@ JSON（Camera、Point）
 |
 |   同步用     R2O_Camera.lua   套用相機
 |              R2O_Point.lua    套用點位（Scatter）
+|              R2O_Point_Rollback.lua  選一份點位 JSON 套用
 |              R2O_Open.lua     空殼
 |   熱鍵設定   R2O_Shortcuts.txt
 |              __Open_Shortcuts.lua／__Setup_Shortcuts.lua
@@ -144,9 +146,10 @@ JSON（Camera、Point）
 ```
 <已存檔 .3dm 同一層>/
   _LoopFlow_Config/loopflow_R2O/
-    config.json / r2o.log            設定與紀錄
+    config.json / r2o.log / r2o_point.log
     live/camera.json                 相機（另有 camera_pending.json）
     live/point.json                  點位（另有 point_pending.json）
+    live/point_YYMMDD_HHMMSS.json    上一份點位
     models/R2O.usdz                  主模型
     models/R2O_Objects_時戳.usdz     選取物件，每次一份
 

@@ -18,7 +18,7 @@
 | 主模型 | `ROModels` | 載入／關再開 `R2O.usdz` | 選圖層匯出有材質的 USDZ |
 | 選取物件 | `ROObjects` | 自行載入時戳 USDZ | 目前選取 → 時戳 USDZ |
 | 相機 | `ROCamera`／`ROCameraPush` | `R2O_Camera.lua`（Ctrl+Q） | 作用視角寫到 `live/camera.json`，Octane 套用一次 |
-| 點位 | `ROPoint` | `R2O_Point.lua` | `R2O::` 上的 Point／Block 寫到 `live/point.json` |
+| 點位 | `ROPoint` | `R2O_Point.lua`；舊檔用 `R2O_Point_Rollback.lua` | `R2O::` 上的 Point／Block 寫到 `live/point.json`。再次發布留下 `point_時戳.json` |
 | 著色輔助 | （無） | Authoring 四支 Auto | 對齊節點、轉 Universal、建 PBR、切 UV |
 
 工具列四顆鈕，左鍵／右鍵：
@@ -121,9 +121,9 @@ Octane：跑 `R2O_Camera.lua`（預設 Ctrl+Q）。**套用目前檔一次即結
 | `R2O::LT_Points::Downlight` | Point | 是；類型跟完整圖層路徑走 |
 | `R2O::FUR_Points::Sofa_A` | Block | 是；帶變換 |
 
-寫入 `live/point.json`。
+寫入 `live/point.json`。再次發布時，上一份留成同層 `point_YYMMDD_HHMMSS.json`。對照在設定根的 `r2o_point.log`。
 
-Octane：跑 `R2O_Point.lua`（無預設熱鍵）。**套用一次即結束**。Scatter（前綴 `R2O_Point_`）與 `R2O_Point_Geometry` 在 node graph **`R2O_Point`** 裡。場景接這個圖表的幾何輸出。每次套用（含重新匯入）會把受管 Scatter 依名稱由左到右排好。`R2O_Point_Geometry` 留在原位，已接好的線不重接。燈與家具 Proxy 仍接在各 Scatter 的輸入，已接好的不會被拆掉。Rhino 刪掉某類型後再套用一次，對應受管節點會被刪。
+Octane：跑 `R2O_Point.lua`（無預設熱鍵）套用最新的 `point.json`。**套用一次即結束**。要舊點位時跑 `R2O_Point_Rollback.lua`（無預設熱鍵），檔案視窗從 `live/` 開，選 `point.json` 或時戳檔。選到的檔只套用，不改寫 `point.json`。再跑 `R2O_Point.lua` 就回到最新。Scatter（前綴 `R2O_Point_`）與 `R2O_Point_Geometry` 在 node graph **`R2O_Point`** 裡。場景接這個圖表的幾何輸出。每次套用（含重新匯入）會把受管 Scatter 依名稱由左到右排好。`R2O_Point_Geometry` 留在原位，已接好的線不重接。燈與家具 Proxy 仍接在各 Scatter 的輸入，已接好的不會被拆掉。Rhino 刪掉某類型後再套用一次，對應受管節點會被刪。
 
 建給 Scatter 用的 Block：先在世界裡擺正，再以世界原點當插入點建立 Block。
 
@@ -141,7 +141,8 @@ Lua **不是**每個專案一份。跑正式指令後，預設在「文件\LoopF
 | 腳本 | 熱鍵 | 說明 |
 |---|---|---|
 | `R2O_Camera.lua` | Ctrl+Q | 套用相機一次 |
-| `R2O_Point.lua` | （無預設） | 套用點位一次 |
+| `R2O_Point.lua` | （無預設） | 套用最新點位一次 |
+| `R2O_Point_Rollback.lua` | （無預設） | 選一份點位 JSON 套用；不改寫 `point.json` |
 | `R2O_Open.lua` | — | 目前空殼 |
 
 主模型與選取物件**沒有** LiveLink 腳本。

@@ -20,11 +20,11 @@
 
 ```text
 _LoopFlow_Config/loopflow_R2O/
-  live/      ← 相機、點位
+  live/      ← 相機、點位、上一份留下的 point_YYMMDD_HHMMSS.json
   models/    ← R2O.usdz、上一份留下的 R2O_YYMMDD_HHMMSS.usdz、選取物件的時戳 USDZ
 ```
 
-再次執行 `ROModels` 時，上一份 `R2O.usdz` 會改名留在同一層。Octane 仍讀沒有時戳的 `R2O.usdz`。時間對照在設定根的 `r2o_models.log`。
+再次執行 `ROModels` 時，上一份 `R2O.usdz` 會改名留在同一層。Octane 仍讀沒有時戳的 `R2O.usdz`。時間對照在設定根的 `r2o_models.log`。再次執行 `ROPoint` 時，上一份 `point.json` 同樣留在 `live/`。對照在 `r2o_point.log`。
 
 Octane Lua 不放在專案裡。預設在「文件\LoopFlow\Rhino to OctaneRender Sync\lua」，也可整包放到別處，再把 Octane Script directory 指過去。預設資料夾不見時，跑任一正式指令會再拷一份到這個位置。
 
@@ -37,7 +37,7 @@ Octane Lua 不放在專案裡。預設在「文件\LoopFlow\Rhino to OctaneRende
 | 主模型（有材質） | `ROModels` | 第一次載入 `R2O.usdz`；之後覆寫同一檔則**關再開** |
 | 選取物件 | `ROObjects` | 自行載入時戳 USDZ |
 | 相機 | `ROCamera` 開／關；右鍵 `ROCameraPush` 推一次 | 跑 `R2O_Camera.lua`（Ctrl+Q）套用一次 |
-| 點位（燈／家具） | `ROPoint` | 跑 `R2O_Point.lua` 套用一次 |
+| 點位（燈／家具） | `ROPoint` | 跑 `R2O_Point.lua` 套用最新；`R2O_Point_Rollback.lua` 可選舊檔 |
 | 看設定與說明 | `ROOpen` | （目前無對等面板） |
 
 Rhino 工具列 **LoopFlow R2O** 有四顆鈕。左鍵懸停是 **R2O Config**、**R2O Model**（按鈕面是 **R2O Models**）、**R2O Camera**、**R2O Point**。右鍵懸停是 **R2O Objects**、**R2O Camera Push**。Authoring 不在這份工具列。
