@@ -71,7 +71,7 @@ _-ScriptEditor _Run "E:\_GitHub\LoopFlow_Rhino-to-Octane-Sync\wip\src\rhino\entr
 
 1. 先存 `.3dm`（未存檔會停）。作用中視埠必須是 Perspective。
 2. Rhino：`ROCamera` 開持續寫 `_LoopFlow_Config/loopflow_R2O/live/camera.json`。
-3. OctaneRender Studio+ 2026.6：跑測檔根 `lua\R2O_Camera.lua`（Ctrl+Q）。套用一次後腳本結束，視角接著更新。失敗才彈窗。
+3. OctaneRender 2027.1：跑測檔根 `lua\R2O_Camera.lua`（Ctrl+Q）。套用一次後腳本結束，視角接著更新。失敗才彈窗。
 4. 場景用唯一 Render Target 接上的相機（Thin Lens 在外面或收回去都可以）。成功不彈窗。轉 Rhino 視角後再按一次 Ctrl+Q 才會跟上。
 5. 熱鍵：跑 `__Open_Shortcuts.lua` 編輯 `R2O_Shortcuts.txt` → 跑 `__Setup_Shortcuts.lua` → 重掃 Octane 腳本資料夾。deploy Lua 後須再跑 Setup。
 
@@ -79,14 +79,14 @@ _-ScriptEditor _Run "E:\_GitHub\LoopFlow_Rhino-to-Octane-Sync\wip\src\rhino\entr
 
 1. 先存 `.3dm`。建築等實模放在要匯出的父圖層（含子圖層；例如 `R2O::MDL::Architecture`）。不想匯出的圖層名稱加 `//`。
 2. 若 Rhino 已開著舊腳本：先關再開，再跑 `ROModels`。應連續出現三個視窗：Exclude Token → 圖層樹 → 幾何類別（Point／Curve 預設不勾）。Rhino 9 這三個視窗在畫面中央，按鈕高度與 Rhino 8 相同，圖層只列最上層。三個視窗之後不再出現 USD Export Options，直接開 Rhino 的 Detailed Mesh Settings。命令列不該停在 `USD Export Options`。取消網格視窗不會寫檔。寫 `_LoopFlow_Config/loopflow_R2O/models/R2O.usdz`。不自動存檔；隱藏／鎖定也會匯出。圖塊進 Octane 應留在原位，不堆在原點。
-3. OctaneRender Studio+ 2026.6：**沒有** Models 腳本。第一次把場景載入這份 `R2O.usdz` 並接材質。接口＝Rhino **材質名稱**：不同圖層／物件只要名稱相同就是同一個接口。
+3. OctaneRender 2027.1：**沒有** Models 腳本。第一次把場景載入這份 `R2O.usdz` 並接材質。接口＝Rhino **材質名稱**：不同圖層／物件只要名稱相同就是同一個接口。
 4. 再改幾何、再跑 `ROModels` 覆寫同一檔。Octane **不要**按 Reload mesh／Load new mesh；**關掉再開**。接口是 Rhino 材質名稱（`material_`＋名稱）；圖層沒指定材質時是完整圖層路徑。材質名與末端圖層節點名只留英文、數字與底線，其餘字元改成 `_`；加完仍相同才加 `_2`。這套字元以外的名字會讓 Octane 不建立接口。從舊的長名稱改過來的第一次重匯要重接一次 Universal；之後名稱不變則接線應留著。失敗時舊 `R2O.usdz` 應仍在。Camera／Point 檔不該被刪。Rhino 裡的圖層名在匯出結束後會還原。
 
 ## 點位實機（英文介面）
 
 1. 先存 `.3dm`。點或 Block 放在 `R2O::` 子圖層（例如 `R2O::LT_Points::Downlight`）。
 2. Rhino：`ROPoint` 寫 `_LoopFlow_Config/loopflow_R2O/live/point.json`。再跑一次時，上一份留成同層 `point_YYMMDD_HHMMSS.json`，對照在設定根 `r2o_point.log`。
-3. OctaneRender Studio+ 2026.6：跑 `R2O_Point.lua`（無預設熱鍵）套用 `point.json` 一次後腳本結束。要舊點位時跑 `R2O_Point_Rollback.lua`，從 `live/` 選時戳檔。`point.json` 不該被這支改寫。再跑 `R2O_Point.lua` 回到最新。
+3. OctaneRender 2027.1：跑 `R2O_Point.lua`（無預設熱鍵）套用 `point.json` 一次後腳本結束。要舊點位時跑 `R2O_Point_Rollback.lua`，從 `live/` 選時戳檔。`point.json` 不該被這支改寫。再跑 `R2O_Point.lua` 回到最新。
 4. Scatter 與 `R2O_Point_Geometry` 應在 node graph **`R2O_Point`** 內，前綴 `R2O_Point_`。場景接這個圖表的幾何輸出。各 Scatter 的幾何輸入仍在圖內手動接 USD／燈具。第二次跑腳本應出現 `[Update]`，已接上的不重複接。已接好的 Proxy 不該被拆掉。刪掉 Rhino 某類型後再跑一次，對應受管節點應被刪。
 5. 不要與 1.x 舊節點名混用。deploy Lua 後若改過熱鍵表，再跑 Setup。
 
@@ -99,7 +99,7 @@ _-ScriptEditor _Run "E:\_GitHub\LoopFlow_Rhino-to-Octane-Sync\wip\src\rhino\entr
 ## Authoring 實機（英文介面；不擴功能）
 
 1. 跑 `wip/tools/deploy_dev_lua.ps1` 把 Git Lua 拷到測檔根 `lua\`。**已存在的 `R2O_Shortcuts.txt` 不會被覆蓋**；若該表沒有 Auto 四行，用編輯器補上（見 `資料契約.md`）或刪掉該表再 deploy。
-2. OctaneRender Studio+ 2026.6：跑 `__Setup_Shortcuts.lua`，再重掃腳本資料夾。
+2. OctaneRender 2027.1：跑 `__Setup_Shortcuts.lua`，再重掃腳本資料夾。
 3. 四支操作（家中 **已通過**）：
    - `Auto_Align_Nodes`（Alt+A）：選取要對齊的 nodes 後執行，並設定間距。
    - `Auto_Convert_StdSurf_to_Universal`（Shift+M）：選取 USDZ node 後執行，將所有材質轉換為 Universal。

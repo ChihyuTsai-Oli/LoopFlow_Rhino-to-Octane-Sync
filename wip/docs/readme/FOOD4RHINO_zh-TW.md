@@ -10,4 +10,4 @@ LoopFlow Rhino to OctaneRender Sync 把 Rhino 8 與 Rhino 9 的模型、相機�
 
 不要把舊版 1.x 的工具列、套件或 Octane Lua 與本版混在同一專案。
 
-系統需求：Rhino 8 與 Rhino 9（Windows 10/11；同一份套件）、OctaneRender Studio+ 2026.6（目前驗收）。介面：English。說明文件：English / Traditional Chinese。
+系統需求：Rhino 8 與 Rhino 9（Windows 10/11；同一份套件）、OctaneRender 2027.1（目前驗收）。介面：English。說明文件：English / Traditional Chinese。

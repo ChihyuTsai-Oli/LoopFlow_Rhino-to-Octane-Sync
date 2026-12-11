@@ -32,6 +32,7 @@ REQUIRED_LUA = (
     "Auto_Convert_StdSurf_to_Universal.lua",
     "Auto_PBR_Switch_UV.lua",
     "Auto_PBR_Universal.lua",
+    "BatchConnect.lua",
     "Set_Octane_Script_Directory.txt",
 )
 AUTHORING_LUA = (
@@ -91,7 +92,12 @@ class SourceSkeletonTests(unittest.TestCase):
         self.assertIn("Auto_Convert_StdSurf_to_Universal:", active)
         self.assertIn("Auto_PBR_Switch_UV:", active)
         self.assertIn("Auto_PBR_Universal:", active)
+        self.assertIn("BatchConnect: Shift+C", active)
         self.assertIn("1.x default", shortcuts_txt)
+        batch = (OCTANE_LUA / "BatchConnect.lua").read_text(encoding="utf-8")
+        self.assertIn("@shortcut Shift+C", batch)
+        self.assertNotIn("octane.gui", batch)
+        self.assertNotIn("loadfile", batch)
 
         for name in AUTHORING_LUA:
             auto = (OCTANE_LUA / name).read_text(encoding="utf-8")

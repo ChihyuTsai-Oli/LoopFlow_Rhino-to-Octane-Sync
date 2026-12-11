@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.1.6] - 2026-12-11
+
+新增 Octane 指令 Batch Connect，預設熱鍵 `Shift+C`。選取來源與同類型目標後執行，把來源接到對應的輸入 Pin。能接上多個 Pin 的來源若沒有同類型父節點，整批停止。全部 Lua 的驗收環境改為 OctaneRender 2027.1。不要覆寫 `v2.1.5`。裝完要完全關再開 Rhino。
+
+Adds the Octane command Batch Connect, default hotkey `Shift+C`. Select sources and same-type targets, then run it to connect each source to the matching input pin. A source that can enter several pins stops the batch when it has no same-type parent. OctaneRender 2027.1 is now the acceptance environment for every Lua script. Do not overwrite `v2.1.5`. Quit Rhino completely after install.
+
 ## [2.1.5] - 2026-12-09
 
 `ROPoint` 再次發布時，上一份 `point.json` 留在同一層，檔名是 `point_YYMMDD_HHMMSS.json`。`R2O_Point.lua` 仍只套用最新的 `point.json`。`R2O_Point_Rollback.lua` 可以選舊檔套用，不改寫 `point.json`。不要覆寫 `v2.1.4`。裝完要完全關再開 Rhino。

@@ -10,4 +10,4 @@ Install from Rhino's Package Manager (search **loopflow Rhino to OctaneRender Sy
 
 Do not mix old 1.x toolbars, packages, or Octane Lua with this version in the same project.
 
-Requirements: Rhino 8 and Rhino 9 (Windows 10/11; the same package), OctaneRender Studio+ 2026.6 (current acceptance). UI: English. Documentation: English / Traditional Chinese.
+Requirements: Rhino 8 and Rhino 9 (Windows 10/11; the same package), OctaneRender 2027.1 (current acceptance). UI: English. Documentation: English / Traditional Chinese.

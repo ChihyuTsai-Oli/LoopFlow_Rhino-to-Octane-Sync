@@ -19,7 +19,7 @@
 | 選取物件 | `ROObjects` | 自行載入時戳 USDZ | 目前選取 → 時戳 USDZ |
 | 相機 | `ROCamera`／`ROCameraPush` | `R2O_Camera.lua`（Ctrl+Q） | 作用視角寫到 `live/camera.json`，Octane 套用一次 |
 | 點位 | `ROPoint` | `R2O_Point.lua`；舊檔用 `R2O_Point_Rollback.lua` | `R2O::` 上的 Point／Block 寫到 `live/point.json`。再次發布留下 `point_時戳.json` |
-| 著色輔助 | （無） | Authoring 四支 Auto | 對齊節點、轉 Universal、建 PBR、切 UV |
+| 著色輔助 | （無） | Authoring 四支 Auto；`BatchConnect` | 對齊節點、轉 Universal、建 PBR、切 UV；把選取的來源接到同類型目標 |
 
 工具列四顆鈕，左鍵／右鍵：
 
@@ -159,6 +159,7 @@ Lua **不是**每個專案一份。跑正式指令後，預設在「文件\LoopF
 | `Auto_Convert_StdSurf_to_Universal` | Shift+M | 選 USDZ 節點，把材質轉成 Universal |
 | `Auto_PBR_Universal` | Ctrl+Shift+T | 選 PBR 資料夾，自動建材質球 |
 | `Auto_PBR_Switch_UV` | Ctrl+T | 在上述材質球內切 UV 模式 |
+| `BatchConnect` | Shift+C | 把選取的來源接到同類型目標的對應 Pin。能進多腳的孤立來源會停止 |
 
 ---
 

@@ -19,7 +19,7 @@ Save the `.3dm` first. **That folder is the work folder.** Exchange files live i
 | Selection | `ROObjects` | Load stamped USDZ yourself | Current selection → stamped USDZ |
 | Camera | `ROCamera` / `ROCameraPush` | `R2O_Camera.lua` (Ctrl+Q) | Active view → `live/camera.json`, apply once |
 | Points | `ROPoint` | `R2O_Point.lua`; older file via `R2O_Point_Rollback.lua` | Points / Blocks on `R2O::` → `live/point.json`. The next publish keeps `point_timestamp.json` |
-| Shading extras | (none) | Authoring Auto scripts | Align nodes, convert Universal, build PBR, switch UV |
+| Shading extras | (none) | Authoring Auto scripts; `BatchConnect` | Align nodes, convert Universal, build PBR, switch UV; connect selected sources to same-type targets |
 
 Toolbar, four buttons, left / right click:
 
@@ -159,6 +159,7 @@ Shading extras, separate from camera / point sync. Not on the Rhino toolbar. Sam
 | `Auto_Convert_StdSurf_to_Universal` | Shift+M | Convert materials on selected USDZ nodes to Universal |
 | `Auto_PBR_Universal` | Ctrl+Shift+T | Pick a PBR folder and build materials |
 | `Auto_PBR_Switch_UV` | Ctrl+T | Switch UV mode inside those materials |
+| `BatchConnect` | Shift+C | Connect selected sources to the matching pin on same-type targets. An isolated source that fits several pins stops |
 
 ---
 
