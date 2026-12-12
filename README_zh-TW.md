@@ -10,6 +10,8 @@ An open-source workflow automation tool developed by **蔡智聿 (Chihyu Tsai)**
 
 Rhino 端裝一份 `.yak`（內含 Octane Lua）。跑正式指令後，lua 會拷到「文件\LoopFlow\Rhino to OctaneRender Sync\lua」。
 
+設計理念與應用情境：[ATLAS 介紹](https://chihyu-tsai.com/loopflow/r2o/)。
+
 ## 主要功能
 
 - **模型同步** — 從作業中的 Rhino 檔匯出乾淨 USDZ；Octane 載入後接材質，之後更新靠關再開。材質名與圖層節點名只留英文、數字與底線，其餘字元改成 `_`

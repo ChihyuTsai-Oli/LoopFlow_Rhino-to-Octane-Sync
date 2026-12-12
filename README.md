@@ -10,6 +10,8 @@ Push Rhino models, cameras, and point positions one way into OctaneRender. You s
 
 Rhino installs as a single `.yak`. A formal product command copies the Octane Lua pack to `Documents\LoopFlow\Rhino to OctaneRender Sync\lua`.
 
+For the concept and use cases, see the [ATLAS introduction](https://chihyu-tsai.com/loopflow/r2o/).
+
 ## Features
 
 - **Model sync** — Export a clean USDZ from the working Rhino file. Load it once in Octane and wire materials; later updates are quit-and-reopen, not Reload mesh. Material and layer-node names keep only letters, digits, and underscores; any other character becomes `_`.
