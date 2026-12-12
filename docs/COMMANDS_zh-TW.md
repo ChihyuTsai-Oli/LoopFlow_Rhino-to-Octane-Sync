@@ -160,7 +160,9 @@ Lua **不是**每個專案一份。跑正式指令後，預設在「文件\LoopF
 | `Auto_PBR_Universal` | Ctrl+Shift+T | 選 PBR 資料夾，自動建材質球。albedo 貼圖前有 Color correction，預設不改顏色 |
 | `Auto_PBR_Switch_UV` | Ctrl+T | 在上述材質球內切 UV 模式 |
 | `BatchConnect` | Shift+C | 把選取的來源接到同類型目標的對應 Pin。能進多腳的孤立來源會停止 |
-| `PatternProbe` | （無預設） | 選還沒分割的材料會複製成 `名稱_PT_01` 並接上新的 PatternProbe。已有分割輸入則直接改接。同時選一顆 PatternProbe 就接到那一顆。Pattern：0 直縫、1 二分之一、2 三分之一、3 四分之一 |
+| `PatternProbe` | （無預設） | 為材質建立或連接 PatternProbe 分割效果 |
+
+使用 `PatternProbe` 時，選未分割的材質會複製成 `名稱_PT_01` 並接上新節點；已有分割輸入則直接改接。同時選一顆 PatternProbe 可指定要連接的節點。Pattern 值：0 直縫、1 二分之一、2 三分之一、3 四分之一。
 
 ---
 

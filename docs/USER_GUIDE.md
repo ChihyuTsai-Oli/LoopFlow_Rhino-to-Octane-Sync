@@ -50,8 +50,8 @@ Rhino 8 and Rhino 9 use the same package. On Rhino 9 the layer list shows only t
 |---|---|
 | **Work folder** | Folder of the saved `.3dm`. |
 | **Quit and reopen** | After a main-model update, quit Octane and reopen so the linked USDZ catches up. Do not Reload mesh / Load new mesh. |
-| **Material socket** | The **material name** in Rhino. Same name on different layers is still one socket. The USD prim is `material_` plus that name. A layer with no material uses its full layer path. Material and node names keep only letters, digits, and underscores; any other character becomes `_`. A `_2` suffix appears only when two names collapse to the same text. The first export that switches to this name needs the Octane wires connected once. |
-| **Scatter** | Created inside the `R2O_Point` node graph after points apply; prefix `R2O_Point_`. Each apply, including a re-import, places them left to right by name. Auto-wired to `R2O_Point_Geometry`. Wire the graph’s geometry output into the scene. Light and furniture proxies stay on each Scatter input. |
+| **Material socket** | A Rhino material name. The same name on different layers shares one Octane material socket. Reconnect it once in Octane after the first export with a new name. |
+| **Scatter** | An Octane node created when you apply points. Connect light and furniture proxies to each Scatter input, then connect the geometry output of the `R2O_Point` graph to the scene. |
 | **Health** | Config-root path, plus last-good times for Camera / Point / Models / Objects. |
 
 ## Where it stops

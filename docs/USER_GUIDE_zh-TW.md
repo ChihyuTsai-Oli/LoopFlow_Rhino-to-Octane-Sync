@@ -50,8 +50,8 @@ Rhino 8 與 Rhino 9 用同一份套件。Rhino 9 的圖層清單只列最上層�
 |---|---|
 | **作業資料夾** | 已存檔 `.3dm` 所在層。 |
 | **關再開** | 主模型更新後關掉 Octane 再開，已連結的 USDZ 才會跟上。不要按 Reload mesh／Load new mesh。 |
-| **材質接口** | Rhino 裡的**材質名稱**。不同圖層只要同名就是同一個接口。USD 裡寫成 `material_` 加上這個名稱。圖層沒指定材質時，接口是整條圖層路徑。材質名與節點名只留英文、數字與底線，其餘字元改成 `_`；洗成同名才加 `_2`。改成這個名稱的第一次重匯，要在 Octane 重接一次。 |
-| **Scatter** | 點位套用後出現在 `R2O_Point` node graph 內；前綴 `R2O_Point_`。每次套用（含重新匯入）依名稱由左到右排列。自動接到 `R2O_Point_Geometry`。場景接這個圖表的幾何輸出。燈與家具 Proxy 仍接在各 Scatter 的輸入。 |
+| **材質接口** | Rhino 的材質名稱；不同圖層使用同名材質時，共用一個 Octane 材質接口。首次改用新名稱匯出後，需在 Octane 重接一次。 |
+| **Scatter** | 點位套用後產生的 Octane 節點；燈與家具 Proxy 接在各 Scatter 的輸入。場景需接上 `R2O_Point` 圖表的幾何輸出。 |
 | **Health** | 設定根路徑，以及 Camera／Point／Models／Objects 上次成功寫出的時間。 |
 
 ## 失敗時會停在哪

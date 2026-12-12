@@ -160,7 +160,9 @@ Shading extras, separate from camera / point sync. Not on the Rhino toolbar. Sam
 | `Auto_PBR_Universal` | Ctrl+Shift+T | Pick a PBR folder and build materials. A Color correction sits in front of the albedo texture and does not change the color by default |
 | `Auto_PBR_Switch_UV` | Ctrl+T | Switch UV mode inside those materials |
 | `BatchConnect` | Shift+C | Connect selected sources to the matching pin on same-type targets. An isolated source that fits several pins stops |
-| `PatternProbe` | (none) | Selecting an unsplit material copies it as `Name_PT_01` and connects a new PatternProbe. A material that already has pattern inputs is rewired. Selecting one PatternProbe with it connects those two. Pattern: 0 straight, 1 running bond, 2 third bond, 3 quarter bond |
+| `PatternProbe` | (none) | Create or connect a PatternProbe pattern effect for a material |
+
+To use `PatternProbe`, select an unsplit material to copy it as `Name_PT_01` and connect a new node. A material with pattern inputs is rewired. Select one PatternProbe alongside the material to use that node. Pattern values: 0 straight, 1 running bond, 2 third bond, 3 quarter bond.
 
 ---
 

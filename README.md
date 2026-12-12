@@ -15,7 +15,7 @@ Rhino installs as a single `.yak`. A formal product command copies the Octane Lu
 - **Model sync** — Export a clean USDZ from the working Rhino file. Load it once in Octane and wire materials; later updates are quit-and-reopen, not Reload mesh. Material and layer-node names keep only letters, digits, and underscores; any other character becomes `_`.
 - **Selected objects** — Export the current selection as a stamped USDZ and load it yourself as a component.
 - **Camera sync** — Write the active Rhino viewport. Octane applies it once to the camera connected to the Render Target, whether the Thin Lens is outside the node or still inside it.
-- **Point alignment** — Points and Blocks on `R2O::` layers become Scatter nodes inside the `R2O_Point` node graph, auto-wired to `R2O_Point_Geometry`. Each apply lines those Scatter nodes up left to right by name. Wire the graph’s geometry output into the scene. Lights and furniture proxies stay on each Scatter input. Publishing points again keeps the previous `point.json` in the same folder. `R2O_Point.lua` applies the latest file. `R2O_Point_Rollback.lua` can apply an older file without rewriting `point.json`.
+- **Point alignment** — Bring light and furniture positions from Rhino into Octane to align the scene. You can also apply previously published points.
 
 Each channel is independent. Authoring scripts in Octane are extras and are not part of sync.
 
