@@ -33,6 +33,7 @@ REQUIRED_LUA = (
     "Auto_PBR_Switch_UV.lua",
     "Auto_PBR_Universal.lua",
     "BatchConnect.lua",
+    "PatternProbe.lua",
     "Set_Octane_Script_Directory.txt",
 )
 AUTHORING_LUA = (

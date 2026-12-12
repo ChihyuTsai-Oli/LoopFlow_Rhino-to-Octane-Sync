@@ -103,8 +103,9 @@ _-ScriptEditor _Run "E:\_GitHub\LoopFlow_Rhino-to-Octane-Sync\wip\src\rhino\entr
 3. 四支操作（家中 **已通過**）：
    - `Auto_Align_Nodes`（Alt+A）：選取要對齊的 nodes 後執行，並設定間距。
    - `Auto_Convert_StdSurf_to_Universal`（Shift+M）：選取 USDZ node 後執行，將所有材質轉換為 Universal。
-   - `Auto_PBR_Universal`（Ctrl+Shift+T）：執行後彈窗選擇 PBR 貼圖資料夾，自動建立打包好的材質球。
+   - `Auto_PBR_Universal`（Ctrl+Shift+T）：執行後彈窗選擇 PBR 貼圖資料夾，自動建立打包好的材質球。albedo 前加 Color correction。
    - `Auto_PBR_Switch_UV`（Ctrl+T）：在 `Auto_PBR_Universal` 材質球內，任選一個 node 後執行，切換 UV 模式。
+   - `PatternProbe`（無預設熱鍵）：選還沒分割的材料會複製成 `名稱_PT_01` 並接上新的 PatternProbe。
 
 ## Open／Health 實機（英文介面）
 

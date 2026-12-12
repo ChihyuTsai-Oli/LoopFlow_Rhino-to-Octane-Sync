@@ -426,7 +426,38 @@ for i, m in ipairs(groupA) do
         texNode:connectTo("projection", boxProjA)
         texNode:connectTo("transform",  transformA)
         texNode:evaluate()
-        matNode:connectTo(m.pinName, texNode)
+        -- albedo 前留校色，roughness 前留漸層。接不上就仍直接接貼圖。
+        local function through_adjust(adjustType, adjustName, yPos)
+            if type(adjustType) ~= "number" then
+                matNode:connectTo(m.pinName, texNode)
+                print("[WARN] " .. adjustName .. " type was not found; " .. m.pinName .. " stays on the image")
+                return
+            end
+            local adjust = octane.node.create{
+                type     = adjustType,
+                name     = adjustName,
+                position = {xPos, yPos},
+            }
+            local linked = pcall(function()
+                adjust:connectTo("texture", texNode)
+            end)
+            if not linked then
+                pcall(function() adjust:destroy() end)
+                matNode:connectTo(m.pinName, texNode)
+                print("[WARN] " .. adjustName .. " texture pin was not accepted; " .. m.pinName .. " stays on the image")
+                return
+            end
+            adjust:evaluate()
+            matNode:connectTo(m.pinName, adjust)
+            table.insert(allNodes, adjust)
+        end
+        if m.pinName == "albedo" then
+            through_adjust(octane.NT_TEX_COLORCORRECTION, "Color correction", -40)
+        elseif m.pinName == "roughness" then
+            through_adjust(octane.NT_TEX_GRADIENT, "Gradient map", -40)
+        else
+            matNode:connectTo(m.pinName, texNode)
+        end
         table.insert(allNodes, texNode)
     end)
 

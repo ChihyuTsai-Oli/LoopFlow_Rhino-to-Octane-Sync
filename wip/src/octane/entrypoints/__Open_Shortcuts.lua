@@ -149,11 +149,5 @@ if not file_exists(shortcuts) then
 end
 
 open_file(shortcuts)
-message_box(
-    "已開啟熱鍵表：\n" .. shortcuts .. "\n\n路徑來源：" .. tostring(source_kind) ..
-    "\n\n編輯後請跑 __Setup_Shortcuts.lua，再重掃 Octane 腳本資料夾。",
-    "R2O Open Shortcuts",
-    MB_OK + MB_ICONINFORMATION
-)
 print("[Open_Shortcuts] Opened: " .. shortcuts .. " (" .. tostring(source_kind) .. ")")
 print("[Open_Shortcuts] After editing, run __Setup_Shortcuts.lua, then re-scan the Octane script folder.")

@@ -135,7 +135,7 @@ Lua is **not** one copy per project. After a formal Rhino command, the default i
 
 1. Octane: **File → Preferences → Directories and caching → Default locations → Script directory**, point at that folder.
 2. Restart Octane. Scripts appear under **Script**.
-3. To change keys, run `__Open_Shortcuts.lua` and edit the table.
+3. To change keys, run `__Open_Shortcuts.lua` and edit the table. Success does not show a dialog.
 4. Run `__Setup_Shortcuts.lua`, then rescan the script folder.
 
 | Script | Hotkey | What it does |
@@ -157,9 +157,10 @@ Shading extras, separate from camera / point sync. Not on the Rhino toolbar. Sam
 |---|---|---|
 | `Auto_Align_Nodes` | Alt+A | Align selected nodes and set spacing |
 | `Auto_Convert_StdSurf_to_Universal` | Shift+M | Convert materials on selected USDZ nodes to Universal |
-| `Auto_PBR_Universal` | Ctrl+Shift+T | Pick a PBR folder and build materials |
+| `Auto_PBR_Universal` | Ctrl+Shift+T | Pick a PBR folder and build materials. A Color correction sits in front of the albedo texture and does not change the color by default |
 | `Auto_PBR_Switch_UV` | Ctrl+T | Switch UV mode inside those materials |
 | `BatchConnect` | Shift+C | Connect selected sources to the matching pin on same-type targets. An isolated source that fits several pins stops |
+| `PatternProbe` | (none) | Selecting an unsplit material copies it as `Name_PT_01` and connects a new PatternProbe. A material that already has pattern inputs is rewired. Selecting one PatternProbe with it connects those two. Pattern: 0 straight, 1 running bond, 2 third bond, 3 quarter bond |
 
 ---
 

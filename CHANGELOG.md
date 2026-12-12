@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.1.7] - 2026-12-12
+
+新增 Octane 腳本 Pattern Probe，沒有預設熱鍵。選一個還沒分割的 Auto PBR 材料再執行，會複製成 `名稱_PT_01` 並新建 PatternProbe 接上。已有分割輸入的材料不再複製，直接改接。同時選材料與一顆 PatternProbe，就接到那一顆。Pattern 用數字：0 直縫、1 二分之一錯縫、2 三分之一錯縫、3 四分之一錯縫。Auto PBR 在 albedo 貼圖前加 Color correction，預設不改顏色。打開熱鍵表成功時不再彈窗。不要覆寫 `v2.1.6`。裝完要完全關再開 Rhino。
+
+Adds the Octane script Pattern Probe, with no default hotkey. Select an Auto PBR material that is not yet split, then run it to copy the material as `Name_PT_01` and connect a new PatternProbe. A material that already has pattern inputs is not copied; it is rewired. Selecting a material together with one PatternProbe connects those two. Pattern is a number: 0 straight, 1 running bond, 2 third bond, 3 quarter bond. Auto PBR places a Color correction in front of the albedo texture; the default does not change the color. Opening the shortcut list no longer shows a dialog when it succeeds. Do not overwrite `v2.1.6`. Quit Rhino completely after install.
+
 ## [2.1.6] - 2026-12-11
 
 新增 Octane 指令 Batch Connect，預設熱鍵 `Shift+C`。選取來源與同類型目標後執行，把來源接到對應的輸入 Pin。能接上多個 Pin 的來源若沒有同類型父節點，整批停止。全部 Lua 的驗收環境改為 OctaneRender 2027.1。不要覆寫 `v2.1.5`。裝完要完全關再開 Rhino。
