@@ -36,4 +36,4 @@
 | `Auto_PBR_Universal` | 從貼圖資料夾建立 PBR 材質。 |
 | `Auto_PBR_Switch_UV` | 切換 PBR 材質的 UV 模式。 |
 | `BatchConnect` | 批次連接相符的節點接口。 |
-| `PatternProbe` | 為材質建立或接上 PatternProbe 效果。 |
+| `PatternProbe` | 為 PBR 材質建立可調接縫與錯位的鋪排效果。 |

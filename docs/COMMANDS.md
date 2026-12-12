@@ -2,7 +2,7 @@
 
 [Overview](./USER_GUIDE.md) · [Installation](../README.md)
 
-Save the Rhino .3dm first. Run these names in Rhino''s command line or use the LoopFlow R2O toolbar.
+Save the Rhino .3dm first. Run these names in Rhino's command line or use the LoopFlow R2O toolbar.
 
 ## Rhino
 
@@ -36,4 +36,4 @@ These scripts organize Octane nodes and do not take part in Rhino synchronizatio
 | `Auto_PBR_Universal` | Build PBR materials from a texture folder. |
 | `Auto_PBR_Switch_UV` | Switch the UV mode of PBR materials. |
 | `BatchConnect` | Connect matching node sockets in batches. |
-| `PatternProbe` | Create or connect a PatternProbe effect for a material. |
+| `PatternProbe` | Create a tile or panel layout with adjustable joints and offsets for a PBR material. |

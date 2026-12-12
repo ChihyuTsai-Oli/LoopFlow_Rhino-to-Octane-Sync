@@ -23,7 +23,7 @@ Full command notes: [documentation](./docs/README.md).
 
 ## Quick start
 
-Install **loopflow Rhino to OctaneRender Sync** through `PackageManager` in Rhino 8 or 9, then restart Rhino. Run `ROOpen` once. Point Octane''s **Script directory** to Documents\LoopFlow\Rhino to OctaneRender Sync\lua, restart Octane, and run `__Setup_Shortcuts.lua`.
+Install **loopflow Rhino to OctaneRender Sync** through `PackageManager` in Rhino 8 or 9, then restart Rhino. Run `ROOpen` once. Point Octane's **Script directory** to Documents\LoopFlow\Rhino to OctaneRender Sync\lua, restart Octane, and run `__Setup_Shortcuts.lua`.
 
 [Overview](./docs/USER_GUIDE.md) · [Commands](./docs/COMMANDS.md) · [Tutorials](https://www.youtube.com/playlist?list=PLiJmu8T_uzJKBQ9LUzSmd7_OHV5fYjzII)
 
