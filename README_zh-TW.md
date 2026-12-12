@@ -10,7 +10,7 @@ An open-source workflow automation tool developed by **蔡智聿 (Chihyu Tsai)**
 
 Rhino 端裝一份 `.yak`（內含 Octane Lua）。跑正式指令後，lua 會拷到「文件\LoopFlow\Rhino to OctaneRender Sync\lua」。
 
-[在ATLAS參閱設計理念與應用情境](https://chihyu-tsai.com/loopflow/r2o/)。
+[在 ATLAS 參閱設計理念與應用情境](https://chihyu-tsai.com/loopflow/r2o/)
 
 ## 主要功能
 
