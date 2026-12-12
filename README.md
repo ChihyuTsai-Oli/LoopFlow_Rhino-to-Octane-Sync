@@ -23,37 +23,9 @@ Full command notes: [documentation](./docs/README.md).
 
 ## Quick start
 
-- [Tutorial playlist](https://www.youtube.com/playlist?list=PLiJmu8T_uzJKBQ9LUzSmd7_OHV5fYjzII) (not every video is updated yet)
+Install **loopflow Rhino to OctaneRender Sync** through `PackageManager` in Rhino 8 or 9, then restart Rhino. Run `ROOpen` once. Point Octane''s **Script directory** to Documents\LoopFlow\Rhino to OctaneRender Sync\lua, restart Octane, and run `__Setup_Shortcuts.lua`.
 
-### Installation
-
-**Rhino**
-
-1. Open Rhino 8 or Rhino 9 and run `PackageManager`.
-2. Search for **`loopflow Rhino to OctaneRender Sync`** and install.
-3. Or download `loopflow-rhino-to-octanerender-sync-2.1.7-rh8_0-win.yak` from [Releases](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync/releases) and install from file.
-4. **Quit Rhino completely and reopen it.**
-5. Use the **LoopFlow R2O** toolbar. If it does not appear: **Tools → Options → Plug-ins**, enable **LoopFlow R2O**. If it still does not show, type `ROOpen` once.
-
-Any formal command (toolbar or `ROOpen`) copies the Lua pack to `Documents\LoopFlow\Rhino to OctaneRender Sync\lua`. If that default folder is missing (for example you moved it), the command copies it again. After you install a new version, that command empties this lua folder and copies the official files from the package, including `R2O_Shortcuts.txt`. The same version does nothing while the folder is still there. If you edited hotkeys, set them again after the upgrade.
-
-**Octane**
-
-1. Run any Rhino product command so Lua appears in `Documents\LoopFlow\Rhino to OctaneRender Sync\lua`.
-2. That folder includes `Set_Octane_Script_Directory.txt` (English then Chinese).
-3. **File → Preferences → Directories and caching → Default locations → Script directory**, point at that `lua` folder (or any full copy you moved; keep the pack together).
-4. Restart Octane. Scripts appear under **Script**.
-5. Run `__Setup_Shortcuts.lua`, then rescan the script folder.
-
-## Basic workflow
-
-1. Save the `.3dm` (unpublished files cannot publish).
-2. Run `ROOpen` to check the config folder and last-good times.
-3. For models, run `ROModels` (with materials) or `ROObjects` (selection).
-4. For camera or points, write from Rhino, then run the matching Lua once in Octane.
-5. After another Models export, the previous file stays beside it as `R2O_YYMMDD_HHMMSS.usdz`. Octane still uses the unstamped `R2O.usdz`: quit and reopen. Do not Reload / Load new mesh.
-
-Every step is started by you. If one channel fails, rerun that channel. You do not have to rebuild the whole scene.
+[Overview](./docs/USER_GUIDE.md) · [Commands](./docs/COMMANDS.md) · [Tutorials](https://www.youtube.com/playlist?list=PLiJmu8T_uzJKBQ9LUzSmd7_OHV5fYjzII)
 
 ## System requirements
 

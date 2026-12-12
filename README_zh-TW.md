@@ -23,37 +23,9 @@ Rhino 端裝一份 `.yak`（內含 Octane Lua）。跑正式指令後，lua 會�
 
 ## 快速開始
 
-- [教學播放清單](https://www.youtube.com/playlist?list=PLiJmu8T_uzJKBQ9LUzSmd7_OHV5fYjzII)（尚未全部更新）
+在 Rhino 8／9 的 `PackageManager` 安裝 **loopflow Rhino to OctaneRender Sync**，重新開啟 Rhino。執行一次 `ROOpen` 後，把 Octane 的 **Script directory** 指到「文件\LoopFlow\Rhino to OctaneRender Sync\lua」，重開 Octane，執行 `__Setup_Shortcuts.lua`。
 
-### 安裝
-
-**Rhino**
-
-1. 開啟 Rhino 8 或 Rhino 9，命令列執行 `PackageManager`
-2. 搜尋畫面名 **`loopflow Rhino to OctaneRender Sync`** 並安裝
-3. 或從 [Releases](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync/releases) 下載 `loopflow-rhino-to-octanerender-sync-2.1.7-rh8_0-win.yak`，在 Package Manager 選擇從檔案安裝
-4. **完全關掉 Rhino 再開**
-5. 使用工具列 **LoopFlow R2O**。若沒出現：到 **Tools → Options → Plug-ins**（工具 → 選項 → 外掛程式）勾選 **LoopFlow R2O**。仍沒有時，命令列打一次 `ROOpen`
-
-跑任一正式指令（工具列或 `ROOpen`）會把 lua 拷到「文件\LoopFlow\Rhino to OctaneRender Sync\lua」。這個預設資料夾不見時（例如被移走）也會再拷一份。裝新版後，下一次跑指令會先清空這個 lua 資料夾，再放入這版官方檔（含 `R2O_Shortcuts.txt`）。同一版號且資料夾還在，則不動。升版前若改過熱鍵，要自己再改一次。
-
-**Octane**
-
-1. 跑一次任一 Rhino 指令，讓 lua 出現在「文件\LoopFlow\Rhino to OctaneRender Sync\lua」
-2. 該資料夾裡有 `Set_Octane_Script_Directory.txt`（英上中下）
-3. **File → Preferences → Directories and caching → Default locations → Script directory**，指到該 `lua` 資料夾（或你搬過去的任意複本；整包要在一起）
-4. 重開 Octane；腳本出現在下拉 **Script**
-5. 跑 `__Setup_Shortcuts.lua`，再重掃腳本資料夾
-
-## 基本工作流程
-
-1. 把 `.3dm` 存檔（未存檔則無法發布）
-2. `ROOpen` 確認設定資料夾與各通道上次成功時間
-3. 需要模型時跑 `ROModels`（有材質）或 `ROObjects`（選取）
-4. 需要相機或點位時在 Rhino 寫出，再到 Octane 跑對應 Lua 套用一次
-5. 主模型之後若再匯出：上一份留在同一層，檔名 `R2O_YYMMDD_HHMMSS.usdz`。Octane 仍用沒有時戳的 `R2O.usdz`，關掉再開，不要 Reload／Load new mesh
-
-每一步都要自己按。走錯就停在該通道重跑，不必推翻整場。
+[使用說明總覽](./docs/USER_GUIDE_zh-TW.md) · [指令說明](./docs/COMMANDS_zh-TW.md) · [教學影片](https://www.youtube.com/playlist?list=PLiJmu8T_uzJKBQ9LUzSmd7_OHV5fYjzII)
 
 ## 系統需求
 
