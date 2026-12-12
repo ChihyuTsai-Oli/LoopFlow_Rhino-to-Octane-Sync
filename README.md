@@ -10,7 +10,7 @@ Push Rhino models, cameras, and point positions one way into OctaneRender. You s
 
 Rhino installs as a single `.yak`. A formal product command copies the Octane Lua pack to `Documents\LoopFlow\Rhino to OctaneRender Sync\lua`.
 
-For the concept and use cases, see the [ATLAS introduction](https://chihyu-tsai.com/loopflow/r2o/).
+[Explore the design concept and use cases on ATLAS](https://chihyu-tsai.com/loopflow/r2o/).
 
 ## Features
 
