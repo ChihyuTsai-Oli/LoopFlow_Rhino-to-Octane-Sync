@@ -1,4 +1,4 @@
-# LoopFlow R2O Documentation
+# LoopFlow R2O Navigation
 
 > Do not mix old toolbars, packages, or Octane Lua in the same project.
 
@@ -12,7 +12,7 @@ This page is the **documentation entry** opened from Rhino `ROOpen`. It is not t
 
 ---
 
-# LoopFlow R2O 使用說明
+# LoopFlow R2O 導覽
 
 > 同一專案不要混用舊版的工具列、套件或 Octane Lua。
 
@@ -26,6 +26,6 @@ This page is the **documentation entry** opened from Rhino `ROOpen`. It is not t
 
 ---
 
-English: Documentation · [Overview](./USER_GUIDE.md) · [Commands](./COMMANDS.md)
+English: LoopFlow R2O Navigation · [Overview](./USER_GUIDE.md) · [Commands](./COMMANDS.md)
 
-繁體中文：使用說明 · [使用說明總覽](./USER_GUIDE_zh-TW.md) · [指令說明](./COMMANDS_zh-TW.md)
+繁體中文：LoopFlow R2O 導覽 · [使用說明總覽](./USER_GUIDE_zh-TW.md) · [指令說明](./COMMANDS_zh-TW.md)

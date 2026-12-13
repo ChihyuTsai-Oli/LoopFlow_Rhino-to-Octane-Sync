@@ -21,7 +21,7 @@ Rhino installs as a single `.yak`. A formal product command copies the Octane Lu
 
 Each channel is independent. Authoring scripts in Octane are extras and are not part of sync.
 
-Full command notes: [Documentation](./docs/README.md).
+Full command notes: [LoopFlow R2O Navigation](./docs/README.md).
 
 ## Quick start
 

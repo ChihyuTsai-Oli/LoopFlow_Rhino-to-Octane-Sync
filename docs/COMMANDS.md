@@ -40,4 +40,4 @@ These scripts organize Octane nodes and do not take part in Rhino synchronizatio
 
 ---
 
-[Documentation](./README.md) · [Overview](./USER_GUIDE.md) · Commands
+[LoopFlow R2O Navigation](./README.md) · [Overview](./USER_GUIDE.md) · Commands

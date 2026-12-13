@@ -16,4 +16,4 @@ Rhino 把模型、相機與點位單向送到 Octane。各功能可以分開使�
 
 ---
 
-[使用說明](./README.md) · 使用說明總覽 · [指令說明](./COMMANDS_zh-TW.md)
+[LoopFlow R2O 導覽](./README.md) · 使用說明總覽 · [指令說明](./COMMANDS_zh-TW.md)

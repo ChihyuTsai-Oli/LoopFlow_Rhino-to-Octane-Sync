@@ -21,7 +21,7 @@ Rhino 端裝一份 `.yak`（內含 Octane Lua）。跑正式指令後，lua 會�
 
 各通道彼此獨立，不必照固定順序一次做完。Octane 裡另有 Authoring 輔助腳本，不參與同步。
 
-完整步驟與按鈕說明見 [使用說明](./docs/README.md)。
+完整步驟與按鈕說明見 [LoopFlow R2O 導覽](./docs/README.md)。
 
 ## 快速開始
 
