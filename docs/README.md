@@ -4,11 +4,11 @@
 
 This page is the **documentation entry** opened from Rhino `ROOpen`. It is not the project homepage. For the product overview and installation, see the [project homepage](../README.md).
 
-| Document |
-|---|
-| [Overview](./USER_GUIDE.md) |
-| [Commands](./COMMANDS.md) |
-| [Tutorials](https://www.youtube.com/playlist?list=PLiJmu8T_uzJKBQ9LUzSmd7_OHV5fYjzII) |
+| Document | Summary |
+|---|---|
+| [Overview](./USER_GUIDE.md) | How Rhino and Octane work together |
+| [Commands](./COMMANDS.md) | Rhino commands and Octane Lua scripts |
+| [Tutorials](https://www.youtube.com/playlist?list=PLiJmu8T_uzJKBQ9LUzSmd7_OHV5fYjzII) | Workflow videos |
 
 ---
 
@@ -18,11 +18,11 @@ This page is the **documentation entry** opened from Rhino `ROOpen`. It is not t
 
 此頁是 Rhino 指令 `ROOpen` 開啟的**文件入口**，不是專案首頁。產品介紹與安裝見 [專案主頁](../README_zh-TW.md)。
 
-| 文件 |
-|---|
-| [使用說明總覽](./USER_GUIDE_zh-TW.md) |
-| [指令說明](./COMMANDS_zh-TW.md) |
-| [教學影片](https://www.youtube.com/playlist?list=PLiJmu8T_uzJKBQ9LUzSmd7_OHV5fYjzII) |
+| 文件 | 簡要說明 |
+|---|---|
+| [使用說明總覽](./USER_GUIDE_zh-TW.md) | Rhino 與 Octane 的配合流程 |
+| [指令說明](./COMMANDS_zh-TW.md) | Rhino 指令與 Octane Lua 腳本 |
+| [教學影片](https://www.youtube.com/playlist?list=PLiJmu8T_uzJKBQ9LUzSmd7_OHV5fYjzII) | 工作流程影片 |
 
 ---
 
