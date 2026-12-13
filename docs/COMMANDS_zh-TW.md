@@ -21,7 +21,7 @@
 
 | 腳本 | 用途 |
 |---|---|
-| `R2O_Camera.lua` | 將 Rhino 視角套用到目前場景的相機一次。 |
+| `R2O_Camera.lua` | 將 Rhino 視角套用到場景相機一次；若有多個 Render Target，先選要使用的那一個。 |
 | `R2O_Point.lua` | 將最新點位建立為 Scatter；把對應燈具或家具接到 Scatter，並將圖表輸出接入場景。 |
 | `R2O_Point_Rollback.lua` | 選用先前發布的點位。 |
 
@@ -31,9 +31,9 @@
 
 | 腳本 | 用途 |
 |---|---|
-| `Auto_Align_Nodes` | 排列所選節點。 |
-| `Auto_Convert_StdSurf_to_Universal` | 將所選材質轉為 Universal。 |
-| `Auto_PBR_Universal` | 從貼圖資料夾建立 PBR 材質。 |
-| `Auto_PBR_Switch_UV` | 切換 PBR 材質的 UV 模式。 |
-| `BatchConnect` | 批次連接相符的節點接口。 |
-| `PatternProbe` | 為 PBR 材質建立可調接縫與錯位的鋪排效果。 |
+| `Auto_Align_Nodes` | 先選至少兩個節點，再排列並設定間距。 |
+| `Auto_Convert_StdSurf_to_Universal` | 先選一個或多個 USDZ 節點，將其中的 Standard Surface 材質轉為 Universal。 |
+| `Auto_PBR_Universal` | 選貼圖資料夾建立 PBR 材質；若先選節點，新材質會建立在該節點附近。 |
+| `Auto_PBR_Switch_UV` | 選取 PBR 材質圖表或其中任一節點，切換 UV 模式；已開啟圖表時也可直接執行。 |
+| `BatchConnect` | 同時選來源與目標節點；選多個同類型目標可一次接上相符接口。 |
+| `PatternProbe` | 先選一個 Auto PBR 材質，建立可調接縫與錯位的鋪排效果；若同時選一顆 PatternProbe，會接到該節點。 |
