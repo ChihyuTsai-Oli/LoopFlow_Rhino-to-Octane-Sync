@@ -37,3 +37,7 @@ These scripts organize Octane nodes and do not take part in Rhino synchronizatio
 | `Auto_PBR_Switch_UV` | Select a PBR material graph or any node inside it to switch its UV mode. You can also run it from an open graph. |
 | `BatchConnect` | Select source and target nodes together. Selecting multiple targets of the same type connects matching sockets in one run. |
 | `PatternProbe` | Select one Auto PBR material to build a tile or panel layout with adjustable joints and offsets. Select a PatternProbe with it to connect to that node. |
+
+---
+
+[Documentation index](./README.md) · [Overview](./USER_GUIDE.md) · Commands

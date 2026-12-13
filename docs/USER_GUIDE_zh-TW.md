@@ -13,3 +13,7 @@ Rhino 把模型、相機與點位單向送到 Octane。各功能可以分開使�
 | 查看專案資料 | `ROOpen` | — |
 
 主模型在 Octane 接好的材質會依 Rhino 材質名稱保留；改名後須重新接線。更新主模型請關閉再開 Octane，避免以 Reload mesh 或 Load new mesh 取代。
+
+---
+
+[使用說明入口](./README.md) · 使用總覽 · [指令說明](./COMMANDS_zh-TW.md)

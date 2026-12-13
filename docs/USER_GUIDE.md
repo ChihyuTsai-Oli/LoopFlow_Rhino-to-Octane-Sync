@@ -13,3 +13,7 @@ Save the Rhino .3dm first. Its folder is the project work folder.
 | View project information | `ROOpen` | — |
 
 Octane material connections follow Rhino material names. Reconnect after renaming a material. For main-model updates, quit and reopen Octane instead of using Reload mesh or Load new mesh.
+
+---
+
+[Documentation index](./README.md) · Overview · [Commands](./COMMANDS.md)

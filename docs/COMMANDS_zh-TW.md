@@ -37,3 +37,7 @@
 | `Auto_PBR_Switch_UV` | 選取 PBR 材質圖表或其中任一節點，切換 UV 模式；已開啟圖表時也可直接執行。 |
 | `BatchConnect` | 同時選來源與目標節點；選多個同類型目標可一次接上相符接口。 |
 | `PatternProbe` | 先選一個 Auto PBR 材質，建立可調接縫與錯位的鋪排效果；若同時選一顆 PatternProbe，會接到該節點。 |
+
+---
+
+[使用說明入口](./README.md) · [使用總覽](./USER_GUIDE_zh-TW.md) · 指令說明
