@@ -1,6 +1,6 @@
 # LoopFlow R2O 指令說明
 
-[使用總覽](./USER_GUIDE_zh-TW.md) · [安裝](../README_zh-TW.md)
+[使用說明總覽](./USER_GUIDE_zh-TW.md) · [安裝](../README_zh-TW.md)
 
 先儲存 Rhino 的 .3dm。以下名稱可在 Rhino 命令列執行，也可使用 LoopFlow R2O 工具列。
 
@@ -40,4 +40,4 @@
 
 ---
 
-[使用說明入口](./README.md) · [使用總覽](./USER_GUIDE_zh-TW.md) · 指令說明
+[使用說明](./README.md) · [使用說明總覽](./USER_GUIDE_zh-TW.md) · 指令說明

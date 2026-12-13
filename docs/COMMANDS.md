@@ -1,4 +1,4 @@
-# LoopFlow R2O commands
+# LoopFlow R2O Commands
 
 [Overview](./USER_GUIDE.md) · [Installation](../README.md)
 
@@ -40,4 +40,4 @@ These scripts organize Octane nodes and do not take part in Rhino synchronizatio
 
 ---
 
-[Documentation index](./README.md) · [Overview](./USER_GUIDE.md) · Commands
+[Documentation](./README.md) · [Overview](./USER_GUIDE.md) · Commands

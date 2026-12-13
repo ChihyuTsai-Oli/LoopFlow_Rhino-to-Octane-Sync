@@ -1,6 +1,6 @@
-# LoopFlow R2O overview
+# LoopFlow R2O Overview
 
-Rhino sends models, cameras, and placement points one way to Octane. Each feature can be used separately. See the [homepage](../README.md) for installation and the [command guide](./COMMANDS.md) for controls.
+Rhino sends models, cameras, and placement points one way to Octane. Each feature can be used separately. See the [homepage](../README.md) for installation and [Commands](./COMMANDS.md) for controls.
 
 Save the Rhino .3dm first. Its folder is the project work folder.
 
@@ -16,4 +16,4 @@ Octane material connections follow Rhino material names. Reconnect after renamin
 
 ---
 
-[Documentation index](./README.md) · Overview · [Commands](./COMMANDS.md)
+[Documentation](./README.md) · Overview · [Commands](./COMMANDS.md)
