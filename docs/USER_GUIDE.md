@@ -12,7 +12,7 @@ Save the Rhino .3dm first. Its folder is the project work folder.
 | Place lights and furniture | `ROPoint` | Run `R2O_Point.lua` |
 | View project information | `ROOpen` | — |
 
-Octane material connections follow Rhino material names. Reconnect after renaming a material. For main-model updates, quit and reopen Octane instead of using Reload mesh or Load new mesh.
+Octane material connections follow Rhino material names. Reconnect after renaming a material. Before running `ROModels` again, close the open `R2O.usdz` in Octane, or the overwrite will fail. For main-model updates, quit and reopen Octane instead of using Reload mesh or Load new mesh.
 
 ---
 

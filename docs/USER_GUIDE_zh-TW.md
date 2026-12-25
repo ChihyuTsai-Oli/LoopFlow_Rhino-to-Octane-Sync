@@ -12,7 +12,7 @@ Rhino 把模型、相機與點位單向送到 Octane。各功能可以分開使�
 | 對齊燈具、家具 | `ROPoint` | 執行 `R2O_Point.lua` |
 | 查看專案資料 | `ROOpen` | — |
 
-主模型在 Octane 接好的材質會依 Rhino 材質名稱保留；改名後須重新接線。更新主模型請關閉再開 Octane，避免以 Reload mesh 或 Load new mesh 取代。
+主模型在 Octane 接好的材質會依 Rhino 材質名稱保留；改名後須重新接線。再次跑 `ROModels` 前，先在 Octane 關閉已開啟的 `R2O.usdz`，否則覆寫會失敗。更新主模型請關閉再開 Octane，避免以 Reload mesh 或 Load new mesh 取代。
 
 ---
 
