@@ -38,7 +38,7 @@
 --------  ------------------------  -----------------------------------  ---------------------------
 Models    ROModels                  models/R2O.usdz                      沒有 Lua
 主模型    排除記號 --> 圖層樹       每次覆寫同一檔                       第一次手動載入並接材質
-          --> 幾何類別                                                   之後「關掉 Octane 再開」重讀
+          --> 幾何類別                                                   之後重新開啟該檔，或關再開 Octane
                                                                          （不要按 Reload mesh）
 
 Objects   ROObjects                 models/R2O_Objects_時戳.usdz         沒有 Lua

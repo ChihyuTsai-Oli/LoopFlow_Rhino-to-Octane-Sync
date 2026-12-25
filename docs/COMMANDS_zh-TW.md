@@ -9,13 +9,13 @@
 | 指令 | 用途 |
 |---|---|
 | `ROOpen` | 開啟專案設定、交換檔資料夾與使用說明。 |
-| `ROModels` | 選圖層匯出有材質的主模型 `R2O.usdz`。Octane 首次載入並接材質；再次匯出前先關閉已開啟的 `R2O.usdz`；之後更新請關閉再開 Octane。 |
+| `ROModels` | 選圖層匯出有材質的主模型 `R2O.usdz`。第一次在 Octane 載入並接材質。再次匯出前先關閉已開啟的 `R2O.usdz`；匯出完成後重新開啟這份檔，模型就會更新。關閉再開 Octane 也可以。 |
 | `ROObjects` | 將目前選取的物件匯成獨立 USDZ，供 Octane 自行載入。 |
 | `ROCamera` | 開啟或關閉作用視角的持續寫出。 |
 | `ROCameraPush` | 將目前視角寫出一次；在相機按鈕上按右鍵。 |
 | `ROPoint` | 寫出 `R2O::` 子圖層中的 Point 與 Block，供 Octane 對齊燈具及家具。 |
 
-主模型的材質接口依 Rhino 材質名稱；改名後須在 Octane 重新接線。再次匯出前先關閉 Octane 已開啟的 `R2O.usdz`。點位請放在 `R2O::` 的子圖層，父層不放 Point 或 Block。
+主模型的材質接口依 Rhino 材質名稱；改名後須在 Octane 重新接線。再次匯出前先關閉 Octane 已開啟的 `R2O.usdz`。匯出完成後重新開啟這份檔即可看到新模型；關閉再開 Octane 也可以。點位請放在 `R2O::` 的子圖層，父層不放 Point 或 Block。
 
 ## Octane 腳本
 

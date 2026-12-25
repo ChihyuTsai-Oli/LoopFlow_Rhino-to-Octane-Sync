@@ -9,13 +9,13 @@ Save the Rhino .3dm first. Run these names in Rhino's command line or use the Lo
 | Command | Purpose |
 |---|---|
 | `ROOpen` | Open project settings, exchange folders, and documentation. |
-| `ROModels` | Export selected layers as the textured main model `R2O.usdz`. Load and connect materials in Octane once; close the open `R2O.usdz` before exporting again; quit and reopen Octane after later updates. |
+| `ROModels` | Export selected layers as the textured main model `R2O.usdz`. First time: load it in Octane and wire materials. Close the open `R2O.usdz` before exporting again. After export, reopen that file and the model updates. Quitting and reopening Octane also works. |
 | `ROObjects` | Export selected objects as a separate USDZ for manual loading in Octane. |
 | `ROCamera` | Turn continuous export of the active view on or off. |
 | `ROCameraPush` | Export the current view once; right-click the camera button. |
 | `ROPoint` | Export Points and Blocks on child layers of `R2O::` for placing lights and furniture in Octane. |
 
-Main-model material sockets follow Rhino material names; reconnect them after renaming. Close the open `R2O.usdz` in Octane before exporting again. Put placement objects on child layers of `R2O::`, not on the parent layer.
+Main-model material sockets follow Rhino material names; reconnect them after renaming. Close the open `R2O.usdz` in Octane before exporting again. After export, reopen that file to see the new model. Quitting and reopening Octane also works. Put placement objects on child layers of `R2O::`, not on the parent layer.
 
 ## Octane scripts
 
