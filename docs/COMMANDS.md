@@ -105,4 +105,4 @@ Sizes are in centimeters and suit models built in centimeters. Layouts do not li
 
 ---
 
-[LoopFlow R2O Navigation](./README.md) · [Overview](./USER_GUIDE.md) · Commands
+[LoopFlow R2O Navigation](./README.md) · [Overview](./USER_GUIDE.md) · Commands · [Path Alias](https://github.com/ChihyuTsai-Oli/PathAlias)

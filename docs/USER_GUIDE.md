@@ -16,4 +16,4 @@ Octane material connections follow Rhino material names. Reconnect after renamin
 
 ---
 
-[LoopFlow R2O Navigation](./README.md) · Overview · [Commands](./COMMANDS.md)
+[LoopFlow R2O Navigation](./README.md) · Overview · [Commands](./COMMANDS.md) · [Path Alias](https://github.com/ChihyuTsai-Oli/PathAlias)

@@ -105,4 +105,4 @@ USDZ 模型與打包好的材質圖表不適用；要在模型之間套用材質
 
 ---
 
-[LoopFlow R2O 導覽](./README.md) · [使用說明總覽](./USER_GUIDE_zh-TW.md) · 指令說明
+[LoopFlow R2O 導覽](./README.md) · [使用說明總覽](./USER_GUIDE_zh-TW.md) · 指令說明 · [Path Alias](https://github.com/ChihyuTsai-Oli/PathAlias/blob/main/README_zh-TW.md)

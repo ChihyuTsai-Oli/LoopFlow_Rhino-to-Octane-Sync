@@ -8,6 +8,7 @@ This page is the **documentation entry** opened from Rhino `ROOpen`. It is not t
 |---|---|
 | [Overview](./USER_GUIDE.md) | How Rhino and Octane work together |
 | [Commands](./COMMANDS.md) | Rhino commands and Octane Lua scripts |
+| [Path Alias](https://github.com/ChihyuTsai-Oli/PathAlias) | Optional download: create a pure-English path when the folder path is not pure English |
 | [Tutorials](https://www.youtube.com/playlist?list=PLiJmu8T_uzJKBQ9LUzSmd7_OHV5fYjzII) | Workflow videos |
 
 ---
@@ -22,10 +23,11 @@ This page is the **documentation entry** opened from Rhino `ROOpen`. It is not t
 |---|---|
 | [使用說明總覽](./USER_GUIDE_zh-TW.md) | Rhino 與 Octane 的配合流程 |
 | [指令說明](./COMMANDS_zh-TW.md) | Rhino 指令與 Octane Lua 腳本 |
+| [Path Alias](https://github.com/ChihyuTsai-Oli/PathAlias/blob/main/README_zh-TW.md) | 選配下載：資料夾路徑不是純英文時，建立一條純英文路徑 |
 | [教學影片](https://www.youtube.com/playlist?list=PLiJmu8T_uzJKBQ9LUzSmd7_OHV5fYjzII) | 工作流程影片 |
 
 ---
 
-English: LoopFlow R2O Navigation · [Overview](./USER_GUIDE.md) · [Commands](./COMMANDS.md)
+English: LoopFlow R2O Navigation · [Overview](./USER_GUIDE.md) · [Commands](./COMMANDS.md) · [Path Alias](https://github.com/ChihyuTsai-Oli/PathAlias)
 
-繁體中文：LoopFlow R2O 導覽 · [使用說明總覽](./USER_GUIDE_zh-TW.md) · [指令說明](./COMMANDS_zh-TW.md)
+繁體中文：LoopFlow R2O 導覽 · [使用說明總覽](./USER_GUIDE_zh-TW.md) · [指令說明](./COMMANDS_zh-TW.md) · [Path Alias](https://github.com/ChihyuTsai-Oli/PathAlias/blob/main/README_zh-TW.md)
