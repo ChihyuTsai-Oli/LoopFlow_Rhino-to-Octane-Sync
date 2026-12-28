@@ -10,7 +10,6 @@ Save the Rhino .3dm first. Its folder is the project work folder.
 | Add selected objects | `ROObjects` | Load this export's USDZ in Octane as a separate component. |
 | Match the view | `ROCamera` or `ROCameraPush` | Run `R2O_Camera.lua` once |
 | Place lights and furniture | `ROPoint` | Run `R2O_Point.lua` |
-| Reuse materials on other design options | — | Select the models to receive materials, run `MatchMaterials`, and choose the source model |
 | View project information | `ROOpen` | — |
 
 Octane material connections follow Rhino material names. Reconnect after renaming a material. Before running `ROModels` again, close the open `R2O.usdz` in Octane, or the overwrite will fail. After the export finishes, reopen that file in Octane to see the new model. Quitting and reopening Octane also works. Do not use Reload mesh or Load new mesh.

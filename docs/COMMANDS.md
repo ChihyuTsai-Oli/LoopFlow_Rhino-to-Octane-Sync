@@ -35,9 +35,29 @@ These scripts organize Octane nodes and do not take part in Rhino synchronizatio
 | `Auto_Convert_StdSurf_to_Universal` | Select one or more USDZ nodes to convert their Standard Surface materials to Universal. |
 | `Auto_PBR_Universal` | Choose a texture folder to build a PBR material. Selecting a node first places the new material nearby. |
 | `Auto_PBR_Switch_UV` | Select a PBR material graph or any node inside it to switch its UV mode. You can also run it from an open graph. |
-| `BatchConnect` | Select source and target nodes together. Selecting multiple targets of the same type connects matching sockets in one run. |
-| `MatchMaterials` | Reuse one model's materials on other design options. Select the USDZ models that should receive materials, run the script, then choose one source model. Materials with the same name are applied. |
-| `PatternProbe` | Select one Auto PBR material to build a tile or panel layout with adjustable joints and offsets. Select a PatternProbe with it to connect to that node. |
+| `BatchConnect` | Connect the selected source nodes to several nodes of the same type in one run. See below. |
+| `MatchMaterials` | Reuse one model's materials on other design options. See below. |
+| `PatternProbe` | Add a tile or panel layout with adjustable joints and offsets to an Auto PBR material. See below. |
+
+---
+
+### Connect several nodes at once with BatchConnect
+
+1. In one Node Graph, select the source nodes together with every target node.
+2. Press `Shift+C`, or run `BatchConnect`.
+
+| Selection | Notes |
+|---|---|
+| Target nodes | Must all be the same type, and that type must be the most common one in the selection. |
+| Source nodes | You can select several. Each one connects to its matching socket. |
+
+If a source fits more than one socket on the target, such as a texture that works for both color and roughness, connect it to one target by hand first. Then select everything and run the script; the other targets use the same socket.
+
+If a target socket is already connected to another node, it is replaced by the selected source. No window appears when it succeeds. If the script cannot tell how to connect the nodes, it shows the reason and leaves the scene unchanged.
+
+It does not work on USDZ models or packed material graphs. To reuse materials between models, use `MatchMaterials`.
+
+---
 
 ### Reuse materials on other design options with MatchMaterials
 
@@ -53,6 +73,35 @@ These scripts organize Octane nodes and do not take part in Rhino synchronizatio
 Running it again replaces the materials that are not expanded in the receiving models with the source version, so earlier adjustments to them are lost. To keep a material specific to one option, expand it in Octane first; expanded materials are never changed. Materials without a matching name are also left as they are.
 
 This script has no default hotkey. To add one, run `__Open_Shortcuts.lua` and enter a key, then run `__Setup_Shortcuts.lua` and rescan the script folder.
+
+---
+
+### Build tile and panel layouts with PatternProbe
+
+1. Create a material with `Auto_PBR_Universal` first.
+2. Select one material and run `PatternProbe`.
+3. Connect the new material to the model, then select the `PatternProbe` node to adjust it. You do not need to open the node.
+
+| Selection | Result |
+|---|---|
+| A material without a layout | Copied as `Name_PT_01` and connected to a new PatternProbe. The original material is unchanged. |
+| A material that already has a layout | Not copied. It is connected to a new PatternProbe. |
+| A material together with one PatternProbe | Connected to the selected PatternProbe, so several materials can share one layout. |
+
+Select only one material at a time, plus at most one PatternProbe.
+
+| Setting | Purpose |
+|---|---|
+| Pattern | Layout: 0 straight, 1 running bond, 2 third bond, 3 quarter bond. |
+| Width cm, Height cm | Size of each piece. |
+| Joint cm, Depth cm, Bevel cm | Joint width, depth, and bevel. |
+| Texture | 0 continuous texture, 1 random offset for each piece. |
+| Texture scale | Texture size. It does not change the piece size. |
+| Brightness | Brightness variation between pieces. 0 means no variation. |
+| Seed | Change the random result. |
+| Texture groups, Group 1–3 | Split the pieces randomly into 2 or 3 groups, each with its own texture size, shift, and rotation. |
+
+Sizes are in centimeters and suit models built in centimeters. Layouts do not line up automatically around corners. This script has no default hotkey, and no window appears when it finishes.
 
 ---
 
