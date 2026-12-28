@@ -9,6 +9,7 @@
 #   Auto_PBR_Switch_UV: Ctrl+T
 #   Auto_PBR_Universal: Ctrl+Shift+T
 #   BatchConnect: Shift+C  (new script; no 1.x key)
+#   MatchMaterials: (blank; Ctrl+M is an Octane built-in key)
 R2O_Camera: Ctrl + Q
 R2O_Point:
 R2O_Point_Rollback:
@@ -18,3 +19,4 @@ Auto_Convert_StdSurf_to_Universal: Shift+M
 Auto_PBR_Switch_UV: Ctrl+T
 Auto_PBR_Universal: Ctrl+Shift+T
 BatchConnect: Shift+C
+MatchMaterials:

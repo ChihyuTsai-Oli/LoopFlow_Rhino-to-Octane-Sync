@@ -36,7 +36,23 @@ These scripts organize Octane nodes and do not take part in Rhino synchronizatio
 | `Auto_PBR_Universal` | Choose a texture folder to build a PBR material. Selecting a node first places the new material nearby. |
 | `Auto_PBR_Switch_UV` | Select a PBR material graph or any node inside it to switch its UV mode. You can also run it from an open graph. |
 | `BatchConnect` | Select source and target nodes together. Selecting multiple targets of the same type connects matching sockets in one run. |
+| `MatchMaterials` | Reuse one model's materials on other design options. Select the USDZ models that should receive materials, run the script, then choose one source model. Materials with the same name are applied. |
 | `PatternProbe` | Select one Auto PBR material to build a tile or panel layout with adjustable joints and offsets. Select a PatternProbe with it to connect to that node. |
+
+### Reuse materials on other design options with MatchMaterials
+
+1. In Octane, select one or more USDZ models that should receive materials. Leave the source model unselected.
+2. Run `MatchMaterials`, choose one source model in the window, and click OK.
+3. When it finishes, it shows how many materials were shared, copied, and kept.
+
+| Material in the source model | Result |
+|---|---|
+| Expanded and connected from outside the model | All models share one material. Change it once and every model updates. |
+| Not expanded | Each model gets its own copy that you can adjust separately. |
+
+Running it again replaces the materials that are not expanded in the receiving models with the source version, so earlier adjustments to them are lost. To keep a material specific to one option, expand it in Octane first; expanded materials are never changed. Materials without a matching name are also left as they are.
+
+This script has no default hotkey. To add one, run `__Open_Shortcuts.lua` and enter a key, then run `__Setup_Shortcuts.lua` and rescan the script folder.
 
 ---
 

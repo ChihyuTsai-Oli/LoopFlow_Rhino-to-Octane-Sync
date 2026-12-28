@@ -19,7 +19,7 @@ Rhino 端裝一份 `.yak`（內含 Octane Lua）。跑正式指令後，lua 會�
 - **相機同步** — 將 Rhino 作用視角寫出。Octane 套用一次到 Render Target 接上的相機；Thin Lens 在外面或包在裡面都可以
 - **點位對齊** — 將 Rhino 的燈具與家具點位帶到 Octane，方便對齊場景；也可套用先前發布的點位。
 
-各通道彼此獨立，不必照固定順序一次做完。Octane 裡另有 Authoring 輔助腳本，不參與同步。
+各通道彼此獨立，不必照固定順序一次做完。Octane 裡另有 Authoring 輔助腳本，例如把一個方案的材質一次套到其他方案，不參與同步。
 
 完整步驟與按鈕說明見 [LoopFlow R2O 導覽](./docs/README.md)。
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.1.8] - 2026-12-28
+
+新增 Octane 腳本 Match Materials，把一個模型的材質一次套到其他設計方案。先選要接收材質的 USDZ 模型，執行後選一個來源模型，材質名稱相同的就會套上。來源已展開的材質由各模型共用；沒有展開的材質各複製一份，可以分別調整。再次執行會用來源重新覆蓋接收模型裡沒有展開的材質，已展開的不變。這支腳本沒有預設熱鍵。
+
+更新後請完全關閉再開 Rhino，執行一次 `ROOpen`，再到 Octane 重新掃描腳本資料夾。更新會換上官方熱鍵表；如果你改過熱鍵，請先記下來。
+
+Adds the Octane script Match Materials, which applies one model's materials to other design options in one run. Select the USDZ models that should receive materials, run the script, then choose one source model. Materials with the same name are applied. Expanded materials in the source are shared by all models; materials that are not expanded are copied, so each model can be adjusted separately. Running it again replaces the materials that are not expanded in the receiving models and leaves expanded ones unchanged. This script has no default hotkey.
+
+After updating, quit Rhino completely and reopen it, run `ROOpen` once, then rescan the script folder in Octane. The update restores the official hotkey table, so note down any hotkeys you changed first.
+
 ## [2.1.7] - 2026-12-12
 
 新增 Octane 腳本 Pattern Probe，沒有預設熱鍵。選一個還沒分割的 Auto PBR 材料再執行，會複製成 `名稱_PT_01` 並新建 PatternProbe 接上。已有分割輸入的材料不再複製，直接改接。同時選材料與一顆 PatternProbe，就接到那一顆。Pattern 用數字：0 直縫、1 二分之一錯縫、2 三分之一錯縫、3 四分之一錯縫。Auto PBR 在 albedo 貼圖前加 Color correction，預設不改顏色。打開熱鍵表成功時不再彈窗。不要覆寫 `v2.1.6`。裝完要完全關再開 Rhino。

@@ -19,7 +19,7 @@ Rhino installs as a single `.yak`. A formal product command copies the Octane Lu
 - **Camera sync** — Write the active Rhino viewport. Octane applies it once to the camera connected to the Render Target, whether the Thin Lens is outside the node or still inside it.
 - **Point alignment** — Bring light and furniture positions from Rhino into Octane to align the scene. You can also apply previously published points.
 
-Each channel is independent. Authoring scripts in Octane are extras and are not part of sync.
+Each channel is independent. Authoring scripts in Octane are extras, such as applying one design option's materials to the others, and are not part of sync.
 
 Full command notes: [LoopFlow R2O Navigation](./docs/README.md).
 

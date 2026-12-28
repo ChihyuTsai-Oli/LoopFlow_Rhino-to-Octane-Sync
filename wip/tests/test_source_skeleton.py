@@ -33,6 +33,7 @@ REQUIRED_LUA = (
     "Auto_PBR_Switch_UV.lua",
     "Auto_PBR_Universal.lua",
     "BatchConnect.lua",
+    "MatchMaterials.lua",
     "PatternProbe.lua",
     "Set_Octane_Script_Directory.txt",
 )
@@ -99,6 +100,17 @@ class SourceSkeletonTests(unittest.TestCase):
         self.assertIn("@shortcut Shift+C", batch)
         self.assertNotIn("octane.gui", batch)
         self.assertNotIn("loadfile", batch)
+        self.assertIn("MatchMaterials:", active)
+        self.assertNotIn("Ctrl+M", active)
+        match = (OCTANE_LUA / "MatchMaterials.lua").read_text(encoding="utf-8")
+        self.assertIn("-- @shortcut\n", match)
+        self.assertNotIn("Ctrl+M", match)
+        self.assertIn("GT_GEOMETRYARCHIVE", match)
+        self.assertIn("NT_IN_MATERIAL", match)
+        self.assertIn("COMBO_BOX", match)
+        self.assertIn("copyFrom", match)
+        self.assertNotIn("loadfile", match)
+        self.assertNotIn("project.save", match)
 
         for name in AUTHORING_LUA:
             auto = (OCTANE_LUA / name).read_text(encoding="utf-8")
