@@ -19,7 +19,7 @@ Rhino 把模型、相機與點位單向送到 Octane。各功能可以分開使�
 
 使用 OctaneRender 2027.1 時，請把專案放在英文路徑；這個版本無法從含中文的路徑載入 USDZ。
 
-想用問答方式了解功能，或請 AI 代為操作，把「文件\LoopFlow\Rhino to OctaneRender Sync\AI_GUIDE_TW.md」交給 AI。
+想用問答方式了解功能，或請 AI 代為操作，見 [可與 AI 協作](../README_zh-TW.md#可與-ai-協作)。
 
 ---
 

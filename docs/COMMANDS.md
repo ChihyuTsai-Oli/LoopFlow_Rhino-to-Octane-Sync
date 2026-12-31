@@ -178,6 +178,10 @@ Select only one material at a time, plus at most one PatternProbe.
 
 Sizes are in centimeters and suit models built in centimeters. Layouts do not line up automatically around corners. This script has no default hotkey, and no window appears when it finishes.
 
+## Working with AI
+
+An AI does not click these buttons. It runs the same features by following the included guide for AI. When an AI directly runs any `RO` command, or any of the Octane scripts, through MCP, no window opens, your files are not touched, and it only gets that guide; anything you run yourself is not affected. You can also ask the AI how the commands on this page work. For setup and what to say, see [Working with AI](../README.md#working-with-ai).
+
 ---
 
 [LoopFlow R2O Navigation](./README.md) · [Overview](./USER_GUIDE.md) · Commands · [Path Alias](https://github.com/ChihyuTsai-Oli/PathAlias)

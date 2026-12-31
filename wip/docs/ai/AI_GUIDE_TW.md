@@ -1,6 +1,6 @@
 # LoopFlow R2O：給 AI 的操作說明
 
-這份說明給協助使用者的 AI 閱讀。只需要這份檔案與已安裝的 R2O，不需要原始碼。能連到 Rhino、Octane 時可以直接操作；不能連線時，用第 5～8 節回答問題並教使用者按哪個按鈕。
+這份說明給協助使用者的 AI 閱讀。只需要這份檔案與已安裝的 R2O，不需要原始碼。能連到 Rhino、Octane 時可以直接操作；不能連線時，用第 5～9 節回答問題並教使用者按哪個按鈕。
 
 R2O 把 Rhino 的模型、相機與點位**單向**送到 Octane。兩邊不直接連線，靠 .3dm 旁邊 `_LoopFlow_Config\loopflow_R2O\` 裡的交換檔溝通：Rhino 寫入，Octane 用腳本讀取。所以每次都是兩步，先在 Rhino 送出，再到 Octane 執行對應的腳本。
 
@@ -51,7 +51,7 @@ show(ai.status(doc))
 
 例：`show(ai.run("ROModels", doc, layer="Model"))`
 
-**不要用 Rhino 命令列執行 `RO…` 指令。** 那是給人用的，會開視窗等人點選。
+**不要用 Rhino 命令列執行 `RO…` 指令**（例如 `RunScript`、`run_command`）。那是給人用的：`run_command` 不會執行，只會回傳怎麼取得這份說明；`RunScript` 會開視窗等人點選，MCP 會停住。使用者請你用 `ROOpen` 取得說明時，你已經讀到這份，不必再執行。
 
 ### 讀懂回傳
 
@@ -85,10 +85,10 @@ return dofile(os.getenv("USERPROFILE") .. "\\Documents\\LoopFlow\\Rhino to Octan
 | `R2O_Connect.lua` | 依名稱把 USD 接到還沒接的 Scatter | 最先要找的 USD 資料夾。不給時先找 .ocs 旁邊的 `USD`，再找場景裡已接上的 USD 所在的資料夾 |
 | `R2O_Camera.lua` | 把 Rhino 視角套用到相機一次 | Render Target 名稱；場景有多個時才需要 |
 
-- **一定要加 `"quiet"`**，否則腳本會開視窗等人按，MCP 會停住。
+- **一定要加 `"quiet"`**。沒加時任何腳本都不會執行，只會印出這份說明。
 - 讀印出的文字判斷結果。回傳 0 是完成，1 是有事要處理，原因在文字裡。`R2O_Connect.lua` 只要有構件沒接上就回傳 1，已經接好的仍然有效。
-- 「文件」資料夾的位置不同，或使用者名稱含中文而讀不到腳本時，改成自己讀取檔案內容，再把全文當成腳本送出。
-- `R2O_Point_Rollback.lua` 會開檔案視窗，只能由使用者自己執行。
+- 「文件」資料夾的位置不同，或使用者名稱含中文而讀不到腳本時，改成自己讀取檔案內容，再把全文當成腳本送出，參數清單一樣要有 `"quiet"`。
+- 會開視窗的腳本只能由使用者從 Script 選單執行，加了 `"quiet"` 也不會執行：`R2O_Point_Rollback.lua`、`Auto_Align_Nodes.lua`、`Auto_PBR_Universal.lua`、`BatchConnect.lua`、`MatchMaterials.lua`、`PatternProbe.lua` 與兩支熱鍵工具。
 - 出現 `A script is already running` 時，代表前一支腳本還沒結束。稍後再試；一直都這樣就請使用者存檔後重開 Octane。
 - 透過 MCP 算圖時一次只算一張。等待逾時不代表失敗，先查進度再決定要不要重算。
 
@@ -191,3 +191,22 @@ end
 - 第一次載入用第 4 節的方法，之後更新一律用 `R2O_Update_Model.lua`，不要自己寫程式重新載入。從含中文的路徑載入會讓 Octane 2027.1 的腳本功能停住，要重開才會恢復。
 - 開著 `ROCamera` 持續送出時，結束前問使用者要不要停止。
 - 遇到這份說明沒寫的行為，直接說不確定，不要猜。
+
+## 9. 使用者問怎麼用時
+
+使用者可以直接問功能、觀念、注意事項，或請你教他。先讀對應的使用說明再回答：
+
+- `ai.guide("overview")`：完整流程與檔案位置
+- `ai.guide("commands")`：每個指令與 Octane 腳本的用途、熱鍵
+
+只連上 Octane 時，用參數清單 `["guide", "overview"]` 或 `["guide", "commands"]` 執行第 3 節任一腳本，會印出同樣的說明，不會動到場景。
+
+回答時：
+
+- 先根據這些說明與本說明回答，它們和使用者安裝的版本一致。兩個軟體都連不到時，只用本說明回答。
+- 還不夠時，可以上網查 R2O 的 GitHub：<https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync>。網站寫的是最新版，和隨附說明不同時以隨附說明為準，並告訴使用者答案來自網站。
+- 都沒寫到，或你不能上網，就說不確定，不要猜。請使用者到 <https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync/discussions> 提問；像是錯誤的，到 <https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync/issues> 回報。不要替他張貼。
+- 給人的步驟用工具列、按鈕或指令名稱說明，不要叫使用者執行 `ai.run`。
+- 只問問題時不修改檔案。可以用 `ai.status(doc)` 看目前的專案，用他自己的檔案舉例。
+
+使用者想學整個流程時：先問他想做什麼、做到哪裡，再一次教一個步驟，說明為什麼要做、做完會看到什麼。每一步確認他完成後再往下教。要實際操作時，照第 1 節先確認是副本，並讓使用者選擇自己做或由你做。

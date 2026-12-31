@@ -17,6 +17,17 @@ if str(SRC) not in sys.path:
 
 from foundation.paths import waiting_path_for
 
+AI_BLOCK_START = "-- AI 經 MCP 執行時只交出操作說明"
+AI_BLOCK_END = "\nend\n\n"
+
+
+def lua_source(name: str) -> str:
+    """腳本自己的內容，不含每支都有的 AI 判斷。"""
+    text = (OCTANE_LUA / name).read_text(encoding="utf-8")
+    before, block = text.split(AI_BLOCK_START, 1)
+    return before + block.split(AI_BLOCK_END, 1)[1]
+
+
 REQUIRED_RHINO = (
     "ROCamera.py",
     "ROCameraPush.py",
@@ -71,7 +82,7 @@ class SourceSkeletonTests(unittest.TestCase):
     def test_octane_lua_present(self):
         for name in REQUIRED_LUA:
             self.assertTrue((OCTANE_LUA / name).is_file(), name)
-        camera = (OCTANE_LUA / "R2O_Camera.lua").read_text(encoding="utf-8")
+        camera = lua_source("R2O_Camera.lua")
         self.assertNotIn("not implemented yet", camera.lower())
         self.assertNotIn("loadfile", camera)
         self.assertIn("current_project.json", camera)
@@ -102,13 +113,13 @@ class SourceSkeletonTests(unittest.TestCase):
         self.assertIn("Auto_PBR_Universal:", active)
         self.assertIn("BatchConnect: Shift+C", active)
         self.assertIn("1.x default", shortcuts_txt)
-        batch = (OCTANE_LUA / "BatchConnect.lua").read_text(encoding="utf-8")
+        batch = lua_source("BatchConnect.lua")
         self.assertIn("@shortcut Shift+C", batch)
         self.assertNotIn("octane.gui", batch)
         self.assertNotIn("loadfile", batch)
         self.assertIn("MatchMaterials:", active)
         self.assertNotIn("Ctrl+M", active)
-        match = (OCTANE_LUA / "MatchMaterials.lua").read_text(encoding="utf-8")
+        match = lua_source("MatchMaterials.lua")
         self.assertIn("-- @shortcut\n", match)
         self.assertNotIn("Ctrl+M", match)
         self.assertIn("GT_GEOMETRYARCHIVE", match)
@@ -124,23 +135,23 @@ class SourceSkeletonTests(unittest.TestCase):
             self.assertIn("R2O_Path.txt", auto, name)
         self.assertIn(
             "octane.gui",
-            (OCTANE_LUA / "Auto_Align_Nodes.lua").read_text(encoding="utf-8"),
+            lua_source("Auto_Align_Nodes.lua"),
         )
         self.assertIn(
             "octane.gui",
-            (OCTANE_LUA / "Auto_PBR_Universal.lua").read_text(encoding="utf-8"),
+            lua_source("Auto_PBR_Universal.lua"),
         )
         self.assertNotIn("octane.gui", camera)
 
-        setup = (OCTANE_LUA / "__Setup_Shortcuts.lua").read_text(encoding="utf-8")
+        setup = lua_source("__Setup_Shortcuts.lua")
         self.assertIn("R2O_Shortcuts.txt", setup)
         self.assertIn("@shortcut", setup)
         self.assertNotIn(INSTALL_PATH_MARKER, setup)
-        open_sc = (OCTANE_LUA / "__Open_Shortcuts.lua").read_text(encoding="utf-8")
+        open_sc = lua_source("__Open_Shortcuts.lua")
         self.assertIn("R2O_Shortcuts.txt", open_sc)
         self.assertNotIn(INSTALL_PATH_MARKER, open_sc)
 
-        point = (OCTANE_LUA / "R2O_Point.lua").read_text(encoding="utf-8")
+        point = lua_source("R2O_Point.lua")
         self.assertNotIn("not implemented yet", point.lower())
         self.assertNotIn("loadfile", point)
         self.assertIn("point.json", point)
@@ -163,7 +174,7 @@ class SourceSkeletonTests(unittest.TestCase):
         self.assertNotIn("dispatchGuiEvents", point)
         self.assertNotIn("octane.gui", point)
 
-        rollback = (OCTANE_LUA / "R2O_Point_Rollback.lua").read_text(encoding="utf-8")
+        rollback = lua_source("R2O_Point_Rollback.lua")
         self.assertNotIn("loadfile", rollback)
         self.assertIn("octane.gui.showDialog", rollback)
         self.assertIn("FILE_DIALOG", rollback)
@@ -173,7 +184,7 @@ class SourceSkeletonTests(unittest.TestCase):
         self.assertIn("R2O_Point_Rollback:", shortcuts_txt)
 
     def test_model_swap_script(self):
-        model = (OCTANE_LUA / "R2O_Update_Model.lua").read_text(encoding="utf-8")
+        model = lua_source("R2O_Update_Model.lua")
         shortcuts = (OCTANE_LUA / "R2O_Shortcuts.txt").read_text(encoding="utf-8")
         self.assertIn("-- @shortcut Ctrl + U\n", model)
         self.assertIn("\nR2O_Update_Model: Ctrl + U\n", shortcuts)
@@ -188,7 +199,7 @@ class SourceSkeletonTests(unittest.TestCase):
         self.assertIn("R2O_Update_Model.lua", message)
 
     def test_connect_script_asks_only_when_needed(self):
-        connect = (OCTANE_LUA / "R2O_Connect.lua").read_text(encoding="utf-8")
+        connect = lua_source("R2O_Connect.lua")
         shortcuts = (OCTANE_LUA / "R2O_Shortcuts.txt").read_text(encoding="utf-8")
         self.assertIn("-- @shortcut\n", connect)
         self.assertIn("\nR2O_Connect:\n", shortcuts)

@@ -94,6 +94,45 @@ class GuideTests(unittest.TestCase):
             self.assertTrue(named)
             self.assertLessEqual(named, scripts, path.name)
 
+    def test_every_octane_script_hands_the_guide_to_ai_first(self):
+        """判斷要在任何動作之前，每支相同；會開視窗的腳本加了 quiet 也不執行。"""
+        blocks = set()
+        for path in sorted((SRC / "octane" / "entrypoints").glob("*.lua")):
+            text = path.read_text(encoding="utf-8")
+            before, rest = text.split("-- AI 經 MCP 執行時只交出操作說明", 1)
+            self.assertFalse(
+                [line for line in before.splitlines() if line.strip() and not line.startswith("--")],
+                path.name,
+            )
+            block, body = rest.split("\nend\n\n", 1)
+            opens = "MessageBoxW(" in body or "octane.gui" in body
+            handles_quiet = 'arg[1] == "quiet"' in body
+            first = 'SCRIPT_FILE, OPENS_WINDOWS = "{}", {}'.format(
+                path.name, "true" if opens and not handles_quiet else "false"
+            )
+            self.assertIn(first, block, path.name)
+            blocks.add(block.replace(first, ""))
+        self.assertEqual(len(blocks), 1)
+
+    def test_octane_guide_file_is_packaged_beside_the_lua_folder(self):
+        build = (WIP / "packaging" / "g02-spike" / "build.ps1").read_text(encoding="utf-8")
+        self.assertIn("octane\\ai_guide.lua", build)
+        text = (SRC / "octane" / "ai_guide.lua").read_text(encoding="utf-8")
+        for topic, stem in ai.HELP_TOPICS.items():
+            self.assertIn('{} = "{}"'.format(topic, stem), text)
+
+    def test_guide_tells_ai_how_to_answer_questions(self):
+        """使用者可以直接問 AI：說明要列出每個主題，README 要有取得說明的提示句。"""
+        for path, heading in zip(GUIDES, ("## 9. 使用者問怎麼用時", "## 9. When the user asks")):
+            text = path.read_text(encoding="utf-8")
+            section = text[text.index(heading):]
+            for topic in ai.HELP_TOPICS:
+                self.assertIn('ai.guide("{}"'.format(topic), section)
+            for page in ("discussions", "issues"):
+                self.assertIn("LoopFlow_Rhino-to-Octane-Sync/" + page, section)
+        for name in ("README_zh-TW.md", "README.md"):
+            self.assertIn("`ROOpen`", (WIP.parent / name).read_text(encoding="utf-8").split("MCPStart")[1])
+
     def test_guide_topics_and_language(self):
         self.assertTrue(ai.guide().startswith("# LoopFlow R2O：給 AI"))
         self.assertTrue(ai.guide(language="en").startswith("# LoopFlow R2O: instructions"))

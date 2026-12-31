@@ -33,7 +33,7 @@ class UserAssetsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             templates = Path(tmp) / "pkg" / "templates"
             (templates / "lua").mkdir(parents=True)
-            for name in ("lua/R2O_Camera.lua", "AI_GUIDE.md", "AI_GUIDE_TW.md"):
+            for name in ("lua/R2O_Camera.lua", "AI_GUIDE.md", "AI_GUIDE_TW.md", "ai_guide.lua"):
                 (templates / name).write_text("x", encoding="utf-8")
             product = Path(tmp) / "out"
             src_root = Path(tmp) / "pkg" / "libs" / "x" / "src"
@@ -42,7 +42,7 @@ class UserAssetsTests(unittest.TestCase):
             )
             self.assertEqual(
                 sorted(path.name for path in product.iterdir()),
-                ["AI_GUIDE.md", "AI_GUIDE_TW.md", "lua"],
+                ["AI_GUIDE.md", "AI_GUIDE_TW.md", "ai_guide.lua", "lua"],
             )
             self.assertFalse((product / "lua" / "AI_GUIDE.md").exists())
 

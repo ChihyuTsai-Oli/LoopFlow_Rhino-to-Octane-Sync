@@ -97,6 +97,8 @@ Get-ChildItem -LiteralPath $LuaSrc -File | Where-Object {
     Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $LuaDest $_.Name) -Force
 }
 Set-Content -LiteralPath (Join-Path $Templates ".loopflow_yak_version") -Value $YakVersion -Encoding ascii -NoNewline
+# Loaded by every script when an AI runs it. Kept outside lua so it stays out of the Octane menu.
+Copy-Item -LiteralPath (Join-Path $RepoRoot "wip\src\octane\ai_guide.lua") -Destination $Templates -Force
 Write-Host "Staged Octane lua templates (stamp $YakVersion)"
 
 # AI guides and public help. ai.guide() reads them from templates.

@@ -10,7 +10,7 @@
 
 點位與相機腳本會先使用 .ocs 旁邊的專案，同時處理多個專案時不會套錯。
 
-可以請 AI 協助使用 R2O。把「文件\LoopFlow\Rhino to OctaneRender Sync\AI_GUIDE_TW.md」交給 AI，就能詢問功能；AI 若能連到 Rhino 與 Octane，也可以直接替你送出並更新模型、點位與相機。
+可以請 AI 協助使用 R2O。AI 透過 MCP 連上 Rhino 或 Octane，執行任何 R2O 功能都會先取得操作說明，之後可以回答問題、教你使用，或替你送出模型、點位與相機（更新到 Octane 時，也要連上 Octane）。缺少資料時，AI 會先問你。連線方式與提示句見 README 的「可與 AI 協作」。
 
 材質接口的改變：沒有材質的圖層，整個圖層共用一個接口；Block 裡的零件，使用零件自己圖層的材質；子圖層不再被換成父圖層的材質。**舊專案若有這些情況，更新後第一次換模型時，要在 Octane 重接一次材質。** 其他材質名稱沒變的接線會保留。
 
@@ -24,7 +24,7 @@ Adds the Octane script `R2O_Connect.lua`, which connects files in the `USD` fold
 
 The point and camera scripts use the project next to the .ocs first, so working on several projects no longer mixes them up.
 
-An AI can now help you use R2O. Give `Documents\LoopFlow\Rhino to OctaneRender Sync\AI_GUIDE.md` to your AI to ask about features. If the AI can connect to Rhino and Octane, it can also send and update the model, points, and camera for you.
+An AI can now help you use R2O. When it connects to Rhino or Octane through MCP and runs any R2O feature, it gets its guide first, and can then answer questions, teach you, or send the model, points, and camera for you (connect Octane as well to update it there). It asks you first when information is missing. For setup and what to say, see "Working with AI" in the README.
 
 Material input changes: a layer without a material now shares one input for the whole layer; parts inside a block use the material of their own layer; child layers no longer take the material of the parent layer. **If an existing project has any of these, reconnect those materials in Octane once, the first time you switch the model after updating.** Other connections stay when the material name has not changed.
 

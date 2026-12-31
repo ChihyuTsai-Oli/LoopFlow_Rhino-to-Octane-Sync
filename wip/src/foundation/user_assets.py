@@ -74,7 +74,7 @@ def sync_user_assets(
 ) -> bool:
     """
     套件版號與戳記相同則不動。
-    換版或尚未拷過：清空 lua 資料夾再拷官方 lua／txt 與戳記；AI 說明放在上一層。
+    換版或尚未拷過：清空 lua 資料夾再拷官方 lua／txt 與戳記；AI 說明與 ai_guide.lua 放在上一層。
     這次有拷才開資料夾。沒有 templates（開發 repo）則略過。
     """
     root = Path(src_root) if src_root is not None else Path(__file__).resolve().parents[1]
@@ -96,7 +96,7 @@ def sync_user_assets(
         shutil.rmtree(target)
     copied = copy_tree(payload, target, KEEP_NAMES)
     target.mkdir(parents=True, exist_ok=True)
-    for guide in sorted(templates.glob("AI_GUIDE*.md")):
+    for guide in sorted(templates.glob("AI_GUIDE*.md")) + sorted(templates.glob("ai_guide.lua")):
         shutil.copy2(guide, target.parent / guide.name)
     if stamp_src:
         stamp_dst.write_text(stamp_src + "\n", encoding="utf-8")

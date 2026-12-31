@@ -19,7 +19,7 @@ Save the .ocs in the same folder as the .3dm, and Octane always uses the points 
 
 With OctaneRender 2027.1, keep the project in a folder with an English path. That version cannot load a USDZ from a path with Chinese or other non-English characters.
 
-To ask questions or let an AI work for you, give it `Documents\LoopFlow\Rhino to OctaneRender Sync\AI_GUIDE.md`.
+To ask questions or let an AI work for you, see [Working with AI](../README.md#working-with-ai).
 
 ---
 

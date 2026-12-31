@@ -1,6 +1,6 @@
 # LoopFlow R2O: instructions for AI
 
-For an AI helping a user. You only need this file and an installed R2O, not the source code. With access to Rhino and Octane you can operate R2O directly. Without it, use sections 5 to 8 to answer questions and tell the user which button to press.
+For an AI helping a user. You only need this file and an installed R2O, not the source code. With access to Rhino and Octane you can operate R2O directly. Without it, use sections 5 to 9 to answer questions and tell the user which button to press.
 
 R2O sends models, the camera and points **one way**, from Rhino to Octane. The two programs are not connected directly. They share exchange files in `_LoopFlow_Config\loopflow_R2O\` next to the .3dm: Rhino writes, and scripts in Octane read. Every update therefore takes two steps: send in Rhino, then run the matching script in Octane.
 
@@ -51,7 +51,7 @@ show(ai.status(doc))
 
 Example: `show(ai.run("ROModels", doc, layer="Model"))`
 
-**Do not run `RO…` commands from the Rhino command line.** Those are for people and open windows that wait for a click.
+**Do not run `RO…` commands on the Rhino command line** (for example `RunScript` or `run_command`). They are for people: `run_command` does not run them and only returns how to get this guide; `RunScript` opens windows that wait for clicks, and MCP stops responding. If the user asks you to run `ROOpen` to get the guide, you have already read it, so do not run it again.
 
 ### Reading the reply
 
@@ -85,10 +85,10 @@ return dofile(os.getenv("USERPROFILE") .. "\\Documents\\LoopFlow\\Rhino to Octan
 | `R2O_Connect.lua` | Connect USD files by name to Scatters that have none | USD folder to search first. Without it, the script uses `USD` next to the .ocs, then folders of USD files already connected in the scene |
 | `R2O_Camera.lua` | Apply the Rhino view to the camera once | Render Target name, only needed when the scene has several |
 
-- **Always pass `"quiet"`.** Otherwise the script opens a window that waits for a click and MCP hangs.
+- **Always pass `"quiet"`.** Without it, no script runs and you only get this guide.
 - Read the printed text. A return value of 0 means done, 1 means something needs attention and the text says what. `R2O_Connect.lua` returns 1 if any component was not connected; the ones that were connected still count.
-- If the Documents folder is elsewhere, or a user name with non-English characters makes the script unreadable, read the file yourself and send its full text as the script.
-- `R2O_Point_Rollback.lua` opens a file dialog, so only the user can run it.
+- If the Documents folder is elsewhere, or a user name with non-English characters makes the script unreadable, read the file yourself and send its full text as the script, still with `"quiet"` in the argument list.
+- Scripts that open windows can only be run by the user from the Script menu. They do not run for you even with `"quiet"`: `R2O_Point_Rollback.lua`, `Auto_Align_Nodes.lua`, `Auto_PBR_Universal.lua`, `BatchConnect.lua`, `MatchMaterials.lua`, `PatternProbe.lua`, and the two shortcut tools.
 - `A script is already running` means the previous script has not finished. Try again later. If it never clears, ask the user to save and restart Octane.
 - When rendering through MCP, render one image at a time. A timeout is not a failure: check progress before rendering again.
 
@@ -191,3 +191,22 @@ Naming rule: three or more levels drop the top level, one or two levels use the 
 - Use the method in section 4 for the first load and always `R2O_Update_Model.lua` after that. Do not write your own code to reload models. Loading from a path with Chinese characters stops all scripting in Octane 2027.1 until it is restarted.
 - If `ROCamera` is still sending, ask the user whether to stop it before you finish.
 - If this guide does not cover something, say you are not sure. Do not guess.
+
+## 9. When the user asks how something works
+
+The user may ask about a feature, a concept, or what to watch out for, or ask you to teach them. Read the matching manual before you answer:
+
+- `ai.guide("overview", "en")`: the whole workflow and where files are
+- `ai.guide("commands", "en")`: what each command and Octane script does, and its hotkey
+
+If you are only connected to Octane, run any script from section 3 with the argument list `["guide", "overview", "en"]` or `["guide", "commands", "en"]`. It prints the same manuals and does not touch the scene.
+
+When you answer:
+
+- Start with these manuals and this guide. They match the version the user has installed. Without access to either program, answer from this guide only.
+- If that is not enough, you may look at R2O on GitHub: <https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync>. The website describes the latest version, so if it differs from the installed manuals, follow the manuals, and tell the user when an answer comes from the website.
+- If nothing covers it, or you cannot go online, say you are not sure. Do not guess. Point the user to <https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync/discussions> for questions, or <https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync/issues> if it looks like a bug. Do not post for them.
+- Describe steps for people with toolbar buttons, panel buttons, or command names. Do not tell the user to run `ai.run`.
+- Do not modify files when the user is only asking. You may use `ai.status(doc)` to look at the current project and use it as the example.
+
+If the user wants to learn the whole workflow, first ask what they want to do and how far they have got. Then teach one step at a time: why it is needed and what they will see afterward. Check that each step is done before moving on. For hands-on practice, confirm it is a copy as in section 1, and let the user choose whether to do it themselves or have you do it.
