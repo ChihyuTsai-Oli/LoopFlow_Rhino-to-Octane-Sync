@@ -79,8 +79,8 @@ _-ScriptEditor _Run "E:\_GitHub\LoopFlow_Rhino-to-Octane-Sync\wip\src\rhino\entr
 
 1. 先存 `.3dm`。建築等實模放在要匯出的父圖層（含子圖層；例如 `R2O::MDL::Architecture`）。不想匯出的圖層名稱加 `//`。
 2. 若 Rhino 已開著舊腳本：先關再開，再跑 `ROModels`。應連續出現三個視窗：Exclude Token → 圖層樹 → 幾何類別（Point／Curve 預設不勾）。Rhino 9 這三個視窗在畫面中央，按鈕高度與 Rhino 8 相同，圖層只列最上層。三個視窗之後不再出現 USD Export Options，直接開 Rhino 的 Detailed Mesh Settings。命令列不該停在 `USD Export Options`。取消網格視窗不會寫檔。寫 `_LoopFlow_Config/loopflow_R2O/models/R2O.usdz`。不自動存檔；隱藏／鎖定也會匯出。圖塊進 Octane 應留在原位，不堆在原點。
-3. OctaneRender 2027.1：**沒有** Models 腳本。第一次把場景載入這份 `R2O.usdz` 並接材質。接口＝Rhino **材質名稱**：不同圖層／物件只要名稱相同就是同一個接口。
-4. 再改幾何、再跑 `ROModels` 覆寫同一檔。再次匯出前先在 Octane 關閉已開啟的 `R2O.usdz`。Octane **不要**按 Reload mesh／Load new mesh；匯出後**重新開啟該檔**，或**關掉再開** Octane。接口是 Rhino 材質名稱（`material_`＋名稱）；圖層沒指定材質時是完整圖層路徑。材質名與末端圖層節點名只留英文、數字與底線，其餘字元改成 `_`；加完仍相同才加 `_2`。這套字元以外的名字會讓 Octane 不建立接口。從舊的長名稱改過來的第一次重匯要重接一次 Universal；之後名稱不變則接線應留著。失敗時舊 `R2O.usdz` 應仍在。Camera／Point 檔不該被刪。Rhino 裡的圖層名在匯出結束後會還原。
+3. OctaneRender 2027.1：第一次把場景載入這份 `R2O.usdz` 並接材質。接口＝Rhino **材質名稱**：不同圖層／物件只要名稱相同就是同一個接口。
+4. 再改幾何、再跑 `ROModels` 覆寫同一檔。Octane 不必關。應出現「The new model is ready」視窗，`models/` 多出 `R2O_waiting.usdz`。在 Octane 跑 `R2O_Model.lua`：模型更新、外部材質仍接著、舊檔留時戳。**不要**按 Reload mesh／Load new mesh。接口是 Rhino 材質名稱（`material_`＋名稱）；圖層沒指定材質時是完整圖層路徑。材質名與末端圖層節點名只留英文、數字與底線，其餘字元改成 `_`；加完仍相同才加 `_2`。這套字元以外的名字會讓 Octane 不建立接口。從舊的長名稱改過來的第一次重匯要重接一次 Universal；之後名稱不變則接線應留著。失敗時舊 `R2O.usdz` 應仍在。Camera／Point 檔不該被刪。Rhino 裡的圖層名在匯出結束後會還原。
 
 ## 點位實機（英文介面）
 
@@ -121,7 +121,7 @@ _-ScriptEditor _Run "E:\_GitHub\LoopFlow_Rhino-to-Octane-Sync\wip\src\rhino\entr
   `<LOOPFLOW_R2O_WORKFILES_ROOT>\_LoopFlow_Config\loopflow_R2O\lua\`  
   （家中：`E:\Dropbox (個人)\LoopFlow_Series\Workfiles\WIP_R2O\_LoopFlow_Config\loopflow_R2O\lua`）。  
   Git：`wip/src/octane/entrypoints\`；拷貝腳本 `wip/tools/deploy_dev_lua.ps1`。  
-  檔：`R2O_Camera.lua`、`R2O_Point.lua`（已接功能）、`R2O_Point_Rollback.lua`、`R2O_Open.lua`、`__Open_Shortcuts.lua`、`__Setup_Shortcuts.lua`、`R2O_Shortcuts.txt`、Authoring 四支 `Auto_*.lua`（1.x 原樣）。不要蓋 1.x AppData。
+  檔：`R2O_Camera.lua`、`R2O_Point.lua`（已接功能）、`R2O_Model.lua`、`R2O_Point_Rollback.lua`、`R2O_Open.lua`、`__Open_Shortcuts.lua`、`__Setup_Shortcuts.lua`、`R2O_Shortcuts.txt`、Authoring 四支 `Auto_*.lua`（1.x 原樣）。不要蓋 1.x AppData。
 
 ## 變更紀錄
 

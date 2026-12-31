@@ -42,6 +42,11 @@ from rhino.layer_collect import (
 _STICKY_LAST_LAYER = "R2O2_LAST_MODEL_LAYER"
 _STICKY_EXCLUDE_TOKEN = "R2O2_LAYER_EXCLUDE_TOKEN"
 _STICKY_LAST_TYPES = "R2O2_LAST_MODEL_TYPES"
+_WAITING_MESSAGE = (
+    "The new model is ready, but R2O.usdz is in use, most likely by Octane. "
+    "In Octane, run R2O_Model.lua to switch to the new model. "
+    "The old model stays in place until then."
+)
 _USD_BLOCK_HANDLING = ("Embedded", "Ignore", "SeparateFiles")
 
 # (顯示名, 預設勾選, 對應 kind 集合) — 對齊 R2B
@@ -1446,13 +1451,15 @@ def _run_models_publish(payload) -> Result:
             validate=validate_usdz_file,
             history_log=models_log_path(root),
             lock_hint="; close the USDZ in Octane if it is open, then retry",
+            waiting_message=_WAITING_MESSAGE,
         )
-        if published.ok:
+        if published.ok or published.status == "waiting":
             write_current_project_pointer(root, payload["document"])
             sticky[_STICKY_LAST_LAYER] = target_layer
             sticky[_STICKY_EXCLUDE_TOKEN] = token
             if kinds_labels is not None:
                 sticky[_STICKY_LAST_TYPES] = kinds_labels
+        if published.ok:
             kept = ""
             if isinstance(published.data, dict) and published.data.get("backup"):
                 kept = Path(published.data["backup"]).name

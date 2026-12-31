@@ -9,21 +9,41 @@ Save the Rhino .3dm first. Run these names in Rhino's command line or use the Lo
 | Command | Purpose |
 |---|---|
 | `ROOpen` | Open project settings, exchange folders, and documentation. |
-| `ROModels` | Export selected layers as the textured main model `R2O.usdz`. First time: load it in Octane and wire materials. Close the open `R2O.usdz` before exporting again. After export, reopen that file and the model updates. Quitting and reopening Octane also works. |
+| `ROModels` | Export selected layers as the textured main model `R2O.usdz`. First time: load it in Octane and wire materials. After each later export, run `R2O_Model.lua` in Octane to update. |
 | `ROObjects` | Export selected objects as a separate USDZ for manual loading in Octane. |
 | `ROCamera` | Turn continuous export of the active view on or off. |
 | `ROCameraPush` | Export the current view once; right-click the camera button. |
 | `ROPoint` | Export Points and Blocks on child layers of `R2O::` for placing lights and furniture in Octane. |
 
-Main-model material sockets follow Rhino material names; reconnect them after renaming. Close the open `R2O.usdz` in Octane before exporting again. After export, reopen that file to see the new model. Quitting and reopening Octane also works. Put placement objects on child layers of `R2O::`, not on the parent layer.
+Main-model material sockets follow Rhino material names; reconnect them after renaming. Put placement objects on child layers of `R2O::`, not on the parent layer.
 
 ## Octane scripts
 
 | Script | Purpose |
 |---|---|
 | `R2O_Camera.lua` | Apply the Rhino view to the scene camera once. If the scene has multiple Render Targets, select the one to use first. |
+| `R2O_Model.lua` | Switch the model in the scene to the latest export and keep connected materials. See below. |
 | `R2O_Point.lua` | Create Scatter nodes from the latest placement points. Connect the corresponding lights or furniture to them, then connect the graph output to the scene. |
 | `R2O_Point_Rollback.lua` | Use a previously exported set of placement points. |
+
+### Update the model with R2O_Model
+
+1. Run `ROModels` in Rhino. Octane can stay open; if the model is in use, Rhino tells you that the new one is ready.
+2. Run `R2O_Model.lua` in Octane.
+3. When it finishes, it lists new material inputs and any material you need to reconnect.
+4. Save the Octane scene.
+
+| Situation | Result |
+|---|---|
+| Material names are unchanged | Connected materials stay in place. |
+| A material was added in Rhino | The model gains a material input that starts with the exported material. |
+| A material was renamed or removed in Rhino | The old input disappears. A material connected from outside stays in the scene, so you can connect it again. |
+
+The previous model stays in the same folder with its export time in the file name. If the switch does not succeed, the scene keeps the previous model and the script shows the reason.
+
+The script also updates USDZ files exported from Blender with LoopFlow ToolBox. It has no default hotkey.
+
+---
 
 ## Authoring helpers
 

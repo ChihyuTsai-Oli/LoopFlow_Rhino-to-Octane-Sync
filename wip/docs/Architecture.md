@@ -36,9 +36,9 @@
 ```
 通道      Rhino 指令                交換檔                               Octane 端
 --------  ------------------------  -----------------------------------  ---------------------------
-Models    ROModels                  models/R2O.usdz                      沒有 Lua
+Models    ROModels                  models/R2O.usdz                      R2O_Model.lua 換上新檔
 主模型    排除記號 --> 圖層樹       每次覆寫同一檔                       第一次手動載入並接材質
-          --> 幾何類別                                                   之後重新開啟該檔，或關再開 Octane
+          --> 幾何類別              使用中則留 R2O_waiting.usdz          之後跑腳本，接線保留
                                                                          （不要按 Reload mesh）
 
 Objects   ROObjects                 models/R2O_Objects_時戳.usdz         沒有 Lua
@@ -130,6 +130,7 @@ JSON（Camera、Point）
 | Octane 端  src/octane/entrypoints/   （Lua 腳本）
 |
 |   同步用     R2O_Camera.lua   套用相機
+|              R2O_Model.lua    換上等待中的新模型
 |              R2O_Point.lua    套用點位（Scatter）
 |              R2O_Point_Rollback.lua  選一份點位 JSON 套用
 |              R2O_Open.lua     空殼

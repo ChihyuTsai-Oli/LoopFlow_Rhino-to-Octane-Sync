@@ -32,13 +32,13 @@ def main() -> None:
     if result.ok:
         rs.MessageBox(
             "Models export succeeded.\n\n"
-            "In Octane: do not click Reload mesh or Load new mesh.\n"
-            "Close Octane and reopen it. Sockets follow the Rhino material name.\n"
+            "The new model appears the next time you open the scene in Octane.\n"
+            "Do not click Reload mesh or Load new mesh. Sockets follow the Rhino material name.\n"
             "The first export after this change needs those sockets reconnected once.\n\n"
             "{}".format(result.data or result.message),
             title=_CMD,
         )
-    elif result.status in ("blocked", "fail"):
+    elif result.status in ("blocked", "fail", "waiting"):
         rs.MessageBox(result.message, title=_CMD)
 
 

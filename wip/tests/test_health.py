@@ -12,7 +12,7 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from foundation.health import build_health_report, file_stamp
-from foundation.paths import camera_path, ensure_config_layout, models_path
+from foundation.paths import camera_path, ensure_config_layout, models_path, waiting_path_for
 
 
 class HealthReportTests(unittest.TestCase):
@@ -48,6 +48,15 @@ class HealthReportTests(unittest.TestCase):
             )
             self.assertIn("models/R2O.usdz", text)
             self.assertIn(stamp, text)
+            self.assertNotIn("waiting", text)
+            waiting_path_for(target).write_bytes(b"new")
+            text = build_health_report(
+                document="demo.3dm",
+                config_root=root,
+                work_folder=Path(tmp),
+            )
+            self.assertIn("models/R2O_waiting.usdz", text)
+            self.assertIn("run R2O_Model.lua in Octane", text)
 
 
 if __name__ == "__main__":

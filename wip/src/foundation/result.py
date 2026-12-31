@@ -11,7 +11,7 @@ class Result:
     """指令／發布步驟的統一回傳。"""
 
     ok: bool
-    status: str  # success | fail | cancel | blocked
+    status: str  # success | waiting | fail | cancel | blocked
     message: str
     stage: str = ""
     data: Optional[Any] = None
@@ -19,6 +19,11 @@ class Result:
     @classmethod
     def success(cls, message: str = "", stage: str = "", data: Any = None) -> "Result":
         return cls(ok=True, status="success", message=message, stage=stage, data=data)
+
+    @classmethod
+    def waiting(cls, message: str = "", stage: str = "", data: Any = None) -> "Result":
+        """新檔已寫好，等使用中的程式換上。不是失敗，但正式檔還是舊的。"""
+        return cls(ok=False, status="waiting", message=message, stage=stage, data=data)
 
     @classmethod
     def fail(cls, message: str, stage: str = "", data: Any = None) -> "Result":

@@ -100,6 +100,12 @@ def pending_path_for(final_path: PathLike) -> Path:
     return final.with_name("{}_pending{}".format(final.stem, final.suffix))
 
 
+def waiting_path_for(final_path: PathLike) -> Path:
+    """正式檔使用中、等 Octane 換上的完整新檔：`name_waiting.ext`。與寫到一半的 pending 分開。"""
+    final = Path(final_path)
+    return final.with_name("{}_waiting{}".format(final.stem, final.suffix))
+
+
 def ensure_config_layout(root: PathLike) -> Path:
     """建立設定根與 live／models 子目錄；回傳 resolve 後的 root。"""
     root_path = Path(root)

@@ -12,6 +12,7 @@ from foundation.paths import (
     log_path,
     models_path,
     point_path,
+    waiting_path_for,
 )
 
 PathLike = Union[str, Path]
@@ -37,6 +38,7 @@ def build_health_report(
 ) -> str:
     root = Path(config_root)
     latest_objects = latest_objects_path(root)
+    waiting = waiting_path_for(models_path(root))
     lines = [
         "R2O Health",
         "",
@@ -47,6 +49,13 @@ def build_health_report(
         "Camera:  {}  {}".format("live/camera.json", file_stamp(camera_path(root))),
         "Point:   {}  {}".format("live/point.json", file_stamp(point_path(root))),
         "Models:  {}  {}".format("models/R2O.usdz", file_stamp(models_path(root))),
+        *(
+            ["         {}  {}  waiting: run R2O_Model.lua in Octane".format(
+                "models/" + waiting.name, file_stamp(waiting)
+            )]
+            if waiting.is_file()
+            else []
+        ),
         "Objects: {}  {}".format(
             latest_objects.name if latest_objects else "models/R2O_Objects_YYMMDD_HHMMSS.usdz",
             file_stamp(latest_objects) if latest_objects else "missing",

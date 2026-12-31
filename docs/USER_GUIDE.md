@@ -6,13 +6,15 @@ Save the Rhino .3dm first. Its folder is the project work folder.
 
 | Goal | Rhino | Octane |
 |---|---|---|
-| Update the main model | `ROModels` | First time: load `R2O.usdz` in Octane and wire materials. Before exporting again, close that file. After export, reopen it and the model updates. Quitting and reopening Octane also works. |
+| Update the main model | `ROModels` | First time: load `R2O.usdz` in Octane and wire materials. After each later export, run `R2O_Model.lua` to switch to the new model. |
 | Add selected objects | `ROObjects` | Load this export's USDZ in Octane as a separate component. |
 | Match the view | `ROCamera` or `ROCameraPush` | Run `R2O_Camera.lua` once |
 | Place lights and furniture | `ROPoint` | Run `R2O_Point.lua` |
 | View project information | `ROOpen` | — |
 
-Octane material connections follow Rhino material names. Reconnect after renaming a material. Before running `ROModels` again, close the open `R2O.usdz` in Octane, or the overwrite will fail. After the export finishes, reopen that file in Octane to see the new model. Quitting and reopening Octane also works. Do not use Reload mesh or Load new mesh.
+Octane material connections follow Rhino material names. Reconnect after renaming a material. You can run `ROModels` while the model is open in Octane. The new model is saved next to the current one, and `R2O_Model.lua` in Octane switches to it. Do not use Reload mesh or Load new mesh.
+
+With OctaneRender 2027.1, keep the project in a folder with an English path. That version cannot load a USDZ from a path with Chinese or other non-English characters.
 
 ---
 

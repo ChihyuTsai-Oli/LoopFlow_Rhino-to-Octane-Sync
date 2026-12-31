@@ -9,21 +9,41 @@
 | 指令 | 用途 |
 |---|---|
 | `ROOpen` | 開啟專案設定、交換檔資料夾與使用說明。 |
-| `ROModels` | 選圖層匯出有材質的主模型 `R2O.usdz`。第一次在 Octane 載入並接材質。再次匯出前先關閉已開啟的 `R2O.usdz`；匯出完成後重新開啟這份檔，模型就會更新。關閉再開 Octane 也可以。 |
+| `ROModels` | 選圖層匯出有材質的主模型 `R2O.usdz`。第一次在 Octane 載入並接材質；之後每次匯出，在 Octane 執行 `R2O_Model.lua` 更新。 |
 | `ROObjects` | 將目前選取的物件匯成獨立 USDZ，供 Octane 自行載入。 |
 | `ROCamera` | 開啟或關閉作用視角的持續寫出。 |
 | `ROCameraPush` | 將目前視角寫出一次；在相機按鈕上按右鍵。 |
 | `ROPoint` | 寫出 `R2O::` 子圖層中的 Point 與 Block，供 Octane 對齊燈具及家具。 |
 
-主模型的材質接口依 Rhino 材質名稱；改名後須在 Octane 重新接線。再次匯出前先關閉 Octane 已開啟的 `R2O.usdz`。匯出完成後重新開啟這份檔即可看到新模型；關閉再開 Octane 也可以。點位請放在 `R2O::` 的子圖層，父層不放 Point 或 Block。
+主模型的材質接口依 Rhino 材質名稱；改名後須在 Octane 重新接線。點位請放在 `R2O::` 的子圖層，父層不放 Point 或 Block。
 
 ## Octane 腳本
 
 | 腳本 | 用途 |
 |---|---|
 | `R2O_Camera.lua` | 將 Rhino 視角套用到場景相機一次；若有多個 Render Target，先選要使用的那一個。 |
+| `R2O_Model.lua` | 把場景裡的模型換成最新匯出的版本，已接好的材質保留。操作見下方。 |
 | `R2O_Point.lua` | 將最新點位建立為 Scatter；把對應燈具或家具接到 Scatter，並將圖表輸出接入場景。 |
 | `R2O_Point_Rollback.lua` | 選用先前發布的點位。 |
+
+### 用 R2O_Model 更新模型
+
+1. 在 Rhino 執行 `ROModels`。Octane 不必關閉；模型正在使用時，Rhino 會提示新模型已準備好。
+2. 在 Octane 執行 `R2O_Model.lua`。
+3. 完成後會列出新增的材質接口，以及需要重新接線的材質。
+4. 儲存 Octane 場景。
+
+| 情況 | 結果 |
+|---|---|
+| 材質名稱沒變 | 接好的材質保留。 |
+| Rhino 新增了材質 | 模型多出一個材質接口，先使用匯出時的材質。 |
+| Rhino 的材質改名或刪除 | 舊接口消失。接在外面的材質仍留在場景，可以重新接線。 |
+
+舊模型會留在同一個資料夾，檔名帶有匯出時間。換不成功時場景維持舊模型，並顯示原因。
+
+用 LoopFlow ToolBox 從 Blender 匯出的 USDZ 也可以用這支腳本更新。沒有預設熱鍵。
+
+---
 
 ## Authoring 輔助腳本
 

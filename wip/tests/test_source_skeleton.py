@@ -12,6 +12,10 @@ WIP = Path(__file__).resolve().parents[1]
 SRC = WIP / "src"
 ENTRYPOINTS = SRC / "rhino" / "entrypoints"
 OCTANE_LUA = SRC / "octane" / "entrypoints"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from foundation.paths import waiting_path_for
 
 REQUIRED_RHINO = (
     "ROCamera.py",
@@ -23,6 +27,7 @@ REQUIRED_RHINO = (
 )
 REQUIRED_LUA = (
     "R2O_Camera.lua",
+    "R2O_Model.lua",
     "R2O_Point.lua",
     "R2O_Point_Rollback.lua",
     "R2O_Open.lua",
@@ -166,6 +171,21 @@ class SourceSkeletonTests(unittest.TestCase):
         self.assertIn("@shortcut", rollback)
         self.assertIn("R2O_Point_Rollback:", shortcuts_txt)
 
+    def test_model_swap_script(self):
+        model = (OCTANE_LUA / "R2O_Model.lua").read_text(encoding="utf-8")
+        shortcuts = (OCTANE_LUA / "R2O_Shortcuts.txt").read_text(encoding="utf-8")
+        self.assertIn("-- @shortcut\n", model)
+        self.assertIn("\nR2O_Model:\n", shortcuts)
+        self.assertIn('"_waiting"', model)
+        self.assertEqual(waiting_path_for("R2O.usdz").name, "R2O_waiting.usdz")
+        self.assertIn('arg[1] == "quiet"', model)
+        self.assertIn("r2o_models.log", model)
+        # 這些遇到中文路徑會失敗；一律走 Windows W 系列
+        for banned in ("io.open", "os.rename", "loadfile", "octane.gui", "project.save"):
+            self.assertNotIn(banned, model)
+        message = (SRC / "rhino" / "commands" / "models.py").read_text(encoding="utf-8")
+        self.assertIn("R2O_Model.lua", message)
+
     def test_camera_command_mentions_perspective(self):
         text = (SRC / "rhino" / "commands" / "camera.py").read_text(encoding="utf-8")
         self.assertIn("IsPerspectiveProjection", text)
@@ -230,7 +250,8 @@ class SourceSkeletonTests(unittest.TestCase):
         self.assertIn("ScaleHeight", picker)
 
         entry = (ENTRYPOINTS / "ROModels.py").read_text(encoding="utf-8")
-        self.assertIn("Close Octane and reopen", entry)
+        self.assertIn('"waiting"', entry)
+        self.assertNotIn("Close Octane and reopen", entry)
         self.assertIn("Rhino material name", entry)
         self.assertIn("reconnected once", entry)
         self.assertIn("Reload mesh", entry)

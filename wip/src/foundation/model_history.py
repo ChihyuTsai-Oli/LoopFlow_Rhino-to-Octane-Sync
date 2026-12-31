@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import os
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Callable, List, Optional, Sequence, Tuple, Union
 
 from foundation.atomic import _is_sharing_violation, replace_pending_with_retry
+from foundation.paths import waiting_path_for
 from foundation.result import Result
 
 PathLike = Union[str, os.PathLike]
@@ -69,6 +71,23 @@ def _write_rows(log_path: Path, rows: Sequence[Row]) -> None:
         handle.write(text)
 
 
+def _rename_with_retry(
+    source: Path, target: Path, retries: int = 3, delay_sec: float = 0.2
+) -> Optional[BaseException]:
+    """同步軟體常短暫占用檔案，稍等再試；一直被占用才回報。"""
+    last: Optional[BaseException] = None
+    for attempt in range(max(1, retries)):
+        try:
+            os.replace(str(source), str(target))
+            return None
+        except OSError as exc:
+            last = exc
+            if not _is_sharing_violation(exc):
+                return exc
+            time.sleep(delay_sec * (attempt + 1))
+    return last
+
+
 def _restore(backup: Path, final: Path) -> bool:
     try:
         os.replace(str(backup), str(final))
@@ -87,15 +106,20 @@ def publish_keeping_previous(
     retries: int = 10,
     delay_sec: float = 0.2,
     lock_hint: str = "",
+    waiting_message: str = "",
     replace_fn: Optional[ReplaceFn] = None,
+    rename_fn: Optional[ReplaceFn] = None,
 ) -> Result:
     """
     驗證通過後，若正式檔已在，先改名留在同一層，再換上新檔。
 
     改名沒成功就不換新檔、也不改對照。換檔失敗則把舊檔改回原名，不寫對照。
+    舊檔正被其他程式使用時，若有給 waiting_message，把已驗證的新檔改名為 `name_waiting.ext`
+    並回報 waiting，等使用中的那一端換上；沒給就照舊回報失敗。
     """
     final = Path(final_path)
     pending_path = Path(pending)
+    waiting = waiting_path_for(final)
     log_path = Path(history_log)
     stage = "publish_models"
     when = now if now is not None else datetime.now()
@@ -125,12 +149,21 @@ def publish_keeping_previous(
                 previous_stamp = format_export_stamp(
                     datetime.fromtimestamp(final.stat().st_mtime)
                 )
-            try:
-                backup = allocate_backup(final.parent, final, previous_stamp)
-                os.replace(str(final), str(backup))
-            except OSError as exc:
+            backup = allocate_backup(final.parent, final, previous_stamp)
+            rename_err = (rename_fn or _rename_with_retry)(final, backup)
+            if rename_err is not None:
+                locked = _is_sharing_violation(rename_err)
+                if locked and waiting_message:
+                    os.replace(str(pending_path), str(waiting))
+                    return Result.waiting(
+                        waiting_message,
+                        stage=stage,
+                        data={"final": str(final), "waiting": str(waiting)},
+                    )
                 return Result.fail(
-                    "Could not keep the old model: {}".format(exc),
+                    "Could not keep the old model: {} (pending kept: {}{})".format(
+                        rename_err, pending_path, lock_hint if locked else ""
+                    ),
                     stage=stage,
                 )
             if not backup.is_file() or final.exists():
@@ -184,6 +217,10 @@ def publish_keeping_previous(
                 rows.append((previous_stamp, backup.name))
         rows.append((new_stamp, final.name))
         _write_rows(log_path, rows)
+        try:
+            waiting.unlink()  # 比這次舊、一直沒被換上的檔
+        except OSError:
+            pass
         return Result.success(
             "Published: {}".format(final),
             stage=stage,
