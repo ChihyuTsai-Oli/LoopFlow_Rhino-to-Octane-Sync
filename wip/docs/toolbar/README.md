@@ -6,4 +6,4 @@
 
 RUI 需要一個 `tool_bar_group`。分頁與工具列清單顯示 **LoopFlow R2O**。不要寫入 `SelectedToolbarSet`。不要改 GUID。Package Manager 圖示檔名 `icon.png`。
 
-`svg/light`、`svg/dark` 是 `R2O_ReMaterials` 的淺色與深色圖示，`svg/source` 是 Noun Project 原始檔（授權見根目錄 `CREDITS.md`）。其他按鈕的圖示只在 `.rui` 裡；執行 `inject_theme_svgs.py` 前，兩個資料夾都要備齊五顆按鈕的 SVG。
+按鈕圖示只存在 `.rui` 裡，不另存 SVG。要換圖示時，先備齊五顆按鈕的淺色與深色 SVG，再執行 `inject_theme_svgs.py`。
