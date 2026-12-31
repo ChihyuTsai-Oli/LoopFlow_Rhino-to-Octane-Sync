@@ -220,6 +220,11 @@ def _run():
     global _started
     try:
         src = Path(_prepare_src())
+        from rhino.ai import called_by_ai, command_line_notice
+
+        if called_by_ai():
+            print(command_line_notice(_CMD))
+            return
         from foundation.user_assets import find_templates, sync_user_assets
 
         templates = find_templates(src)
@@ -268,13 +273,12 @@ BODIES = {
         if result.ok:
             rs.MessageBox(
                 "Models export succeeded.\\n\\n"
-                "In Octane: do not click Reload mesh or Load new mesh.\\n"
-                "Close Octane and reopen it. The linked USDZ updates on startup "
-                "and materials stay connected.\\n\\n"
+                "The new model appears the next time you open the scene in Octane.\\n"
+                "Do not click Reload mesh or Load new mesh. Sockets follow the Rhino material name.\\n\\n"
                 "{}".format(result.data or result.message),
                 title=_CMD,
             )
-        elif result.status in ("blocked", "fail"):
+        elif result.status in ("blocked", "fail", "waiting"):
             rs.MessageBox(result.message, title=_CMD)""",
     "ROObjects": """        import rhinoscriptsyntax as rs  # type: ignore
 

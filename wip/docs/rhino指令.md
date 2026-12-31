@@ -87,6 +87,7 @@ _-ScriptEditor _Run "E:\_GitHub\LoopFlow_Rhino-to-Octane-Sync\wip\src\rhino\entr
 1. 先存 `.3dm`。點或 Block 放在 `R2O::` 子圖層（例如 `R2O::LT_Points::Downlight`）。
 2. Rhino：`ROPoint` 寫 `_LoopFlow_Config/loopflow_R2O/live/point.json`。再跑一次時，上一份留成同層 `point_YYMMDD_HHMMSS.json`，對照在設定根 `r2o_point.log`。
 3. OctaneRender 2027.1：跑 `R2O_Point.lua`（無預設熱鍵）套用 `point.json` 一次後腳本結束。要舊點位時跑 `R2O_Point_Rollback.lua`，從 `live/` 選時戳檔。`point.json` 不該被這支改寫。再跑 `R2O_Point.lua` 回到最新。
+   USD 放在 .ocs 旁的 `USD` 資料夾、檔名同圖層最後一層時，再跑 `R2O_Connect.lua` 會自動接上。
 4. Scatter 與 `R2O_Point_Geometry` 應在 node graph **`R2O_Point`** 內，前綴 `R2O_Point_`。場景接這個圖表的幾何輸出。各 Scatter 的幾何輸入仍在圖內手動接 USD／燈具。第二次跑腳本應出現 `[Update]`，已接上的不重複接。已接好的 Proxy 不該被拆掉。刪掉 Rhino 某類型後再跑一次，對應受管節點應被刪。
 5. 不要與 1.x 舊節點名混用。deploy Lua 後若改過熱鍵表，再跑 Setup。
 
@@ -121,12 +122,13 @@ _-ScriptEditor _Run "E:\_GitHub\LoopFlow_Rhino-to-Octane-Sync\wip\src\rhino\entr
   `<LOOPFLOW_R2O_WORKFILES_ROOT>\_LoopFlow_Config\loopflow_R2O\lua\`  
   （家中：`E:\Dropbox (個人)\LoopFlow_Series\Workfiles\WIP_R2O\_LoopFlow_Config\loopflow_R2O\lua`）。  
   Git：`wip/src/octane/entrypoints\`；拷貝腳本 `wip/tools/deploy_dev_lua.ps1`。  
-  檔：`R2O_Camera.lua`、`R2O_Point.lua`（已接功能）、`R2O_Model.lua`、`R2O_Point_Rollback.lua`、`R2O_Open.lua`、`__Open_Shortcuts.lua`、`__Setup_Shortcuts.lua`、`R2O_Shortcuts.txt`、Authoring 四支 `Auto_*.lua`（1.x 原樣）。不要蓋 1.x AppData。
+  檔：`R2O_Camera.lua`、`R2O_Point.lua`（已接功能）、`R2O_Model.lua`、`R2O_Connect.lua`、`R2O_Point_Rollback.lua`、`R2O_Open.lua`、`__Open_Shortcuts.lua`、`__Setup_Shortcuts.lua`、`R2O_Shortcuts.txt`、Authoring 四支 `Auto_*.lua`（1.x 原樣）。不要蓋 1.x AppData。
 
 ## 變更紀錄
 
 | 日期 | 說明 |
 |---|---|
+| 2026-12-31 | 新增 AI 入口與 `R2O_Connect.lua`（依名稱把 USD 接到 Scatter）；Octane 腳本先認 .ocs 旁的專案。尚未進版 |
 | 2026-11-09 | 材質名與節點名只留英文、數字與底線，其餘字元改成 `_`。進版 `2.0.15` |
 | 2026-11-08 | 相機：套用唯一 Render Target 接上的相機。Thin Lens 在外面或包在裡面都可以。成功不彈窗。進版 `2.0.14` |
 | 2026-11-07 | 點位：每次套用（含重新匯入）受管 Scatter 依名稱由左到右重排。進版 `2.0.13` |

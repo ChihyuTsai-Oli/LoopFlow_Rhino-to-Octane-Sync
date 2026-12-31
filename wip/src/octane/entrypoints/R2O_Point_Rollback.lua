@@ -291,7 +291,20 @@ end
 
 -- ── 指標與 point.json ────────────────────────────────────────────────
 
+-- 先認 .ocs 旁邊的專案，換案子時才不會套到別案的資料；旁邊沒有才用最近從 Rhino 送出的專案。
+local function scene_config_root()
+    local ok, scene = pcall(octane.project.getCurrentProject)
+    local folder = ok and type(scene) == "string" and scene:match("^(.*)[/\\][^/\\]+$")
+    local root = folder and join_path(folder, "_LoopFlow_Config/loopflow_R2O")
+    return root and octane.file.exists(root) and root or nil
+end
+
 local function load_pointer()
+    local beside = scene_config_root()
+    if beside then
+        print("[R2O Point Rollback] Project next to this scene: " .. beside)
+        return { config_root = beside }
+    end
     local path = pointer_path()
     local raw, err = read_file(path)
     if not raw then
@@ -305,6 +318,7 @@ local function load_pointer()
     if type(root) ~= "string" or root:match("^%s*$") then
         return nil, "Project pointer config_root is empty."
     end
+    print("[R2O Point Rollback] Last project sent from Rhino: " .. root)
     return data
 end
 

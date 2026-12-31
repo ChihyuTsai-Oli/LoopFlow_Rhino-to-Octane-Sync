@@ -99,6 +99,17 @@ Get-ChildItem -LiteralPath $LuaSrc -File | Where-Object {
 Set-Content -LiteralPath (Join-Path $Templates ".loopflow_yak_version") -Value $YakVersion -Encoding ascii -NoNewline
 Write-Host "Staged Octane lua templates (stamp $YakVersion)"
 
+# AI guides and public help. ai.guide() reads them from templates.
+$Guides = Get-ChildItem -LiteralPath (Join-Path $RepoRoot "wip\docs\ai") -Filter "AI_GUIDE*.md" -File
+if (@($Guides).Count -ne 2) {
+    throw "Expected AI_GUIDE.md and AI_GUIDE_TW.md in wip/docs/ai"
+}
+$Guides | Copy-Item -Destination $Templates -Force
+$Help = Join-Path $Templates "help"
+New-Item -ItemType Directory -Force -Path $Help | Out-Null
+Get-ChildItem -LiteralPath (Join-Path $RepoRoot "docs") -Filter "*.md" -File | Copy-Item -Destination $Help -Force
+Write-Host "Staged AI guides and help"
+
 if (-not (Test-Path -LiteralPath $Yak)) {
     Write-Host "yak.exe not found: $Yak"
     exit 1

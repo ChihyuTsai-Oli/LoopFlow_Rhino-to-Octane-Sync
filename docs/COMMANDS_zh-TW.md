@@ -24,7 +24,17 @@
 | `R2O_Camera.lua` | 將 Rhino 視角套用到場景相機一次；若有多個 Render Target，先選要使用的那一個。 |
 | `R2O_Model.lua` | 把場景裡的模型換成最新匯出的版本，已接好的材質保留。操作見下方。 |
 | `R2O_Point.lua` | 將最新點位建立為 Scatter；把對應燈具或家具接到 Scatter，並將圖表輸出接入場景。 |
+| `R2O_Connect.lua` | 依名稱把 USD 接到還沒接的 Scatter。操作見下方。 |
 | `R2O_Point_Rollback.lua` | 選用先前發布的點位。 |
+
+點位與相機腳本會先使用 .ocs 旁邊的專案；旁邊沒有 `_LoopFlow_Config` 時，才使用這台電腦最近從 Rhino 送出的專案。
+
+### 用 R2O_Connect 接上 USD
+
+1. 把 USDZ 放進 .ocs 旁邊的 `USD` 資料夾，檔名與 Rhino 圖層的最後一層相同。例如 `R2O::Furniture::Chair` 對應 `Chair.usdz`。
+2. 執行 `R2O_Point.lua`，再執行 `R2O_Connect.lua`。
+
+已經接好的 Scatter 不會更動。某種構件在 Rhino 全部刪除後又加回來時，再執行一次就會接回原本的 USD，材質也還在。缺少的檔案會列在結果裡。圖層名稱若有中文或空白，檔名中的這些字元改成 `_`。沒有預設熱鍵。
 
 ### 用 R2O_Model 更新模型
 

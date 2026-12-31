@@ -2,7 +2,7 @@
 """Rhino 選取組件通道：目前選取 → models/R2O_Objects_時戳.usdz。"""
 from __future__ import annotations
 
-from typing import List
+from typing import List, Optional, Sequence
 
 from foundation.atomic import atomic_publish_from_pending
 from foundation.log import append_log
@@ -56,8 +56,10 @@ def _resolve_root() -> Result:
     )
 
 
-def publish_objects_once(*, interactive: bool = True) -> Result:
-    """匯出目前選取為一份時戳 USDZ。沒選取＝擋住。不搬原點。"""
+def publish_objects_once(
+    *, interactive: bool = True, object_ids: Optional[Sequence[str]] = None
+) -> Result:
+    """匯出指定物件（未指定則用目前選取）為一份時戳 USDZ。沒選取＝擋住。不搬原點。"""
     import Rhino  # type: ignore
     import rhinoscriptsyntax as rs  # type: ignore
 
@@ -66,7 +68,7 @@ def publish_objects_once(*, interactive: bool = True) -> Result:
         return target
     root = target.data["root"]
 
-    ids = _selected_ids()
+    ids = _selected_ids() if object_ids is None else list(object_ids)
     if not ids:
         return Result.blocked("Select objects to export first", stage="objects_select")
 

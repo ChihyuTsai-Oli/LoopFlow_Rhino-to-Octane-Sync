@@ -1,10 +1,14 @@
--- R2O 2.0 Camera：讀指標 → live/camera.json → 唯一 Render Target 接上的相機。
+-- R2O 2.0 Camera：認專案 → live/camera.json → 唯一 Render Target 接上的相機。
 -- 跑一次腳本／Ctrl+Q 套用一次即結束（Octane Lua 無法在不鎖 UI 的情況下輪詢）。
+-- 由 AI 執行時把 arg[1] 設成 "quiet"：不開視窗，回傳 0（成功）或 1（失敗）。
+-- arg[2] 可指定 Render Target 名稱；沒指定時維持原規則，不猜。
 -- 禁止把同步檔當 Lua 程式執行。Docs: wip/docs/工作流程.md
 --
 -- @description R2O Camera
 -- @shortcut Ctrl + Q
 
+local QUIET = type(arg) == "table" and arg[1] == "quiet"
+local TARGET_NAME = QUIET and arg[2] ~= "" and arg[2] or nil
 local POINTER_REL = "/LoopFlow/R2O/current_project.json"
 
 -- ── 純資料 JSON（不執行程式）──────────────────────────────────────────
@@ -294,6 +298,9 @@ end
 
 local function message_box(text)
     print("[R2O Camera] " .. tostring(text))
+    if QUIET then
+        return
+    end
     local ffi = ensure_win_ffi()
     if not ffi then
         return
@@ -318,7 +325,20 @@ end
 
 -- ── 指標與 camera.json ───────────────────────────────────────────────
 
+-- 先認 .ocs 旁邊的專案，換案子時才不會套到別案的資料；旁邊沒有才用最近從 Rhino 送出的專案。
+local function scene_config_root()
+    local ok, scene = pcall(octane.project.getCurrentProject)
+    local folder = ok and type(scene) == "string" and scene:match("^(.*)[/\\][^/\\]+$")
+    local root = folder and join_path(folder, "_LoopFlow_Config/loopflow_R2O")
+    return root and octane.file.exists(root) and root or nil
+end
+
 local function load_pointer()
+    local beside = scene_config_root()
+    if beside then
+        print("[R2O Camera] Project next to this scene: " .. beside)
+        return { config_root = beside }
+    end
     local path = pointer_path()
     local raw, err = read_file(path)
     if not raw then
@@ -332,6 +352,7 @@ local function load_pointer()
     if type(root) ~= "string" or root:match("^%s*$") then
         return nil, "Project pointer config_root is empty."
     end
+    print("[R2O Camera] Last project sent from Rhino: " .. root)
     return data
 end
 
@@ -448,6 +469,28 @@ local function selected_render_target(rts)
     return chosen
 end
 
+local function target_names(rts)
+    local names = {}
+    for _, rt in ipairs(rts) do
+        names[#names + 1] = '"' .. tostring((node_props(rt) or {}).name) .. '"'
+    end
+    return table.concat(names, ", ")
+end
+
+local function named_render_target(rts)
+    local found = {}
+    for _, rt in ipairs(rts) do
+        if (node_props(rt) or {}).name == TARGET_NAME then
+            found[#found + 1] = rt
+        end
+    end
+    if #found == 1 then
+        return found[1]
+    end
+    return nil, (#found == 0 and "No" or "More than one") .. ' Render Target is named "' .. TARGET_NAME
+        .. '". In this scene: ' .. target_names(rts)
+end
+
 local function choose_render_target()
     local graph, err = scene_graph()
     if not graph then
@@ -456,6 +499,9 @@ local function choose_render_target()
     local rts = find_render_targets(graph)
     if #rts == 0 then
         return nil, "No Render Target found."
+    end
+    if TARGET_NAME then
+        return named_render_target(rts)
     end
     if #rts == 1 then
         return rts[1]
@@ -466,6 +512,7 @@ local function choose_render_target()
     end
     if not chosen then
         return nil, "Found " .. #rts .. " Render Targets. Select one, then run again."
+            .. (QUIET and " Or give one of these names: " .. target_names(rts) or "")
     end
     return chosen
 end
@@ -637,7 +684,7 @@ local function load_camera_payload()
         end
         last_err = read_err
     end
-    return nil, "camera.json not found" .. (last_err and (" (" .. tostring(last_err) .. ")") or "")
+    return nil, "camera.json not found in " .. pointer.config_root .. ". Run ROCameraPush in Rhino first." .. (last_err and (" (" .. tostring(last_err) .. ")") or "")
 end
 
 local function apply_once()
@@ -662,5 +709,7 @@ local function apply_once()
     return true
 end
 
-apply_once()
-
+local done = apply_once()
+if QUIET then
+    return done and 0 or 1
+end

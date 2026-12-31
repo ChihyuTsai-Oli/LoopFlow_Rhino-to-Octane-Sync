@@ -131,6 +131,7 @@ JSON（Camera、Point）
 |
 |   同步用     R2O_Camera.lua   套用相機
 |              R2O_Model.lua    換上等待中的新模型
+|              R2O_Connect.lua  依名稱把 USD 接到 Scatter
 |              R2O_Point.lua    套用點位（Scatter）
 |              R2O_Point_Rollback.lua  選一份點位 JSON 套用
 |              R2O_Open.lua     空殼

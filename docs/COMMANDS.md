@@ -24,7 +24,17 @@ Main-model material sockets follow Rhino material names; reconnect them after re
 | `R2O_Camera.lua` | Apply the Rhino view to the scene camera once. If the scene has multiple Render Targets, select the one to use first. |
 | `R2O_Model.lua` | Switch the model in the scene to the latest export and keep connected materials. See below. |
 | `R2O_Point.lua` | Create Scatter nodes from the latest placement points. Connect the corresponding lights or furniture to them, then connect the graph output to the scene. |
+| `R2O_Connect.lua` | Connect USD files by name to Scatters that have none. See below. |
 | `R2O_Point_Rollback.lua` | Use a previously exported set of placement points. |
+
+The point and camera scripts use the project next to the .ocs first. If there is no `_LoopFlow_Config` beside it, they use the last project sent from Rhino on this computer.
+
+### Connect USD files with R2O_Connect
+
+1. Put the USDZ files in a `USD` folder next to the .ocs. Name each file after the last part of the Rhino layer. For example, `R2O::Furniture::Chair` matches `Chair.usdz`.
+2. Run `R2O_Point.lua`, then `R2O_Connect.lua`.
+
+Scatters that are already connected are not changed. If a component is removed from Rhino and added again later, run the script once more to reconnect the same USD with its materials. Missing files are listed in the result. Replace spaces and non-English characters in the layer name with `_` in the file name. There is no default shortcut.
 
 ### Update the model with R2O_Model
 

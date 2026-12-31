@@ -1,6 +1,7 @@
--- R2O 2.0 Point：讀指標 → live/point.json → 建立／更新 Scatter。
+-- R2O 2.0 Point：認專案 → live/point.json → 建立／更新 Scatter。
 -- Scatter 與 Geometry group R2O_Point_Geometry 包在 nodegraph R2O_Point 裡。
 -- 圖內自動把 Scatter 接到 Geometry group；NT_OUT_GEOMETRY 露出圖表幾何輸出。
+-- 由 AI 執行時把 arg[1] 設成 "quiet"，會回傳 0（成功）或 1（失敗）。
 -- 跑一次腳本套用一次即結束。禁止把同步檔當 Lua 程式執行。Docs: wip/docs/工作流程.md
 --
 -- @description R2O Point
@@ -291,7 +292,20 @@ end
 
 -- ── 指標與 point.json ────────────────────────────────────────────────
 
+-- 先認 .ocs 旁邊的專案，換案子時才不會套到別案的資料；旁邊沒有才用最近從 Rhino 送出的專案。
+local function scene_config_root()
+    local ok, scene = pcall(octane.project.getCurrentProject)
+    local folder = ok and type(scene) == "string" and scene:match("^(.*)[/\\][^/\\]+$")
+    local root = folder and join_path(folder, "_LoopFlow_Config/loopflow_R2O")
+    return root and octane.file.exists(root) and root or nil
+end
+
 local function load_pointer()
+    local beside = scene_config_root()
+    if beside then
+        print("[R2O Point] Project next to this scene: " .. beside)
+        return { config_root = beside }
+    end
     local path = pointer_path()
     local raw, err = read_file(path)
     if not raw then
@@ -305,6 +319,7 @@ local function load_pointer()
     if type(root) ~= "string" or root:match("^%s*$") then
         return nil, "Project pointer config_root is empty."
     end
+    print("[R2O Point] Last project sent from Rhino: " .. root)
     return data
 end
 
@@ -1013,7 +1028,7 @@ local function load_point_payload()
         end
         last_err = read_err
     end
-    return nil, "point.json not found" .. (last_err and (" (" .. tostring(last_err) .. ")") or "")
+    return nil, "point.json not found in " .. pointer.config_root .. ". Run ROPoint in Rhino first." .. (last_err and (" (" .. tostring(last_err) .. ")") or "")
 end
 
 local function apply_once()
@@ -1033,5 +1048,7 @@ local function apply_once()
     return true
 end
 
-apply_once()
-
+local done = apply_once()
+if type(arg) == "table" and arg[1] == "quiet" then
+    return done and 0 or 1
+end
