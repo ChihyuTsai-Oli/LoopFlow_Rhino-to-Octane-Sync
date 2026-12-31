@@ -735,5 +735,125 @@ def Xform "Rhino"
         self.assertEqual(text.count("{"), text.count("}"))
 
 
+class LayerWithoutMaterialTests(unittest.TestCase):
+    """Rhino 9 的結構：父圖層在外，沒有材質的圖層不寫接線。"""
+
+    MODEL = "aaaaaaaa-0000-0000-0000-000000000001"
+    FLOOR = "aaaaaaaa-0000-0000-0000-000000000002"
+    WALL = "aaaaaaaa-0000-0000-0000-000000000003"
+
+    def _run(self, bound):
+        rows = [
+            (self.MODEL, "Model", "Model", None),
+            (self.FLOOR, "Floor", "Model::Floor", self.MODEL),
+            (self.WALL, "Wall", "Model::Wall", self.MODEL),
+        ]
+        plan = plan_layer_export(rows)
+        token = {row[0]: plan["renames"][row[0]] for row in rows}
+
+        def mesh(name, material=None):
+            rel = "rel material:binding = </Rhino/Materials/{}>\n".format(material)
+            return 'def Mesh "{}"\n{{\n{}}}\n'.format(name, rel if material else "")
+
+        def xform(name, body):
+            return 'def Xform "{}"\n{{\n{}}}\n'.format(name, body)
+
+        tail = "_BC2B9652_54A6_4FD0_E1AEDAD8"
+        names = {"Model": "material_Top" + tail, "Wall": "material_Paint" + tail} if bound else {}
+        usda = "#usda 1.0\n" + xform(
+            "World",
+            xform(
+                token[self.MODEL],
+                mesh("Mesh0", names.get("Model"))
+                + xform(token[self.FLOOR], mesh("Mesh1") + mesh("Mesh2"))
+                + xform(token[self.WALL], mesh("Mesh3", names.get("Wall"))),
+            ),
+        )
+        if bound:
+            usda += 'def "Rhino"\n{\n    def "Materials"\n    {\n'
+            for name in names.values():
+                usda += '        def Material "%s"\n        {\n        }\n' % name
+            usda += "    }\n}\n"
+        layers = {
+            "Model": "Top" if bound else "",
+            "Model::Floor": "",
+            "Model::Wall": "Paint" if bound else "",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            pending = Path(tmp) / "R2O_pending.usdz"
+            _write_usdz(pending, usda, inner_name="R2O.usda")
+            result = promote_material_bindings_usdz(
+                pending,
+                layer_materials=layers,
+                path_alias=plan["path_alias"],
+                layer_prim_names=plan["prim_names"],
+            )
+            self.assertTrue(result.ok, result.message)
+            with zipfile.ZipFile(pending) as zf:
+                text = zf.read("R2O.usda").decode("utf-8")
+        self.assertEqual(text.count("{"), text.count("}"))
+        found = {}
+        current = None
+        for line in text.splitlines():
+            line = line.strip()
+            if line.startswith("def "):
+                current = line.split('"')[1]
+            elif line.startswith("rel material:binding"):
+                found[current] = line.split("/")[-1].rstrip(">")
+        return text, found
+
+    def test_each_layer_without_material_gets_one_input(self):
+        text, found = self._run(bound=False)
+        self.assertEqual(
+            found,
+            {
+                "Model": "material_Model",
+                "ModelFloor": "material_Model_Floor",
+                "ModelWall": "material_Model_Wall",
+            },
+        )
+        self.assertEqual(text.count('def "Materials"'), 1)
+        for name in found.values():
+            self.assertEqual(text.count('def Material "{}"'.format(name)), 1)
+
+    def test_parent_layer_material_does_not_replace_child_layers(self):
+        text, found = self._run(bound=True)
+        self.assertEqual(
+            found,
+            {
+                "Model": "material_Top",
+                "ModelFloor": "material_Model_Floor",
+                "ModelWall": "material_Paint",
+            },
+        )
+        self.assertEqual(text.count("def Material "), 3)
+
+
+class SavedMaterialNameTests(unittest.TestCase):
+    def test_new_material_does_not_renumber_the_others(self):
+        saved = {}
+        first = layer_to_stable_prims({"A": "木頭", "B": "石材"}, saved)
+        second = layer_to_stable_prims({"A": "木頭", "B": "石材", "C": "大理石"}, saved)
+        self.assertEqual({key: second[key] for key in first}, first)
+        self.assertEqual(len(set(second.values())), 3)
+        # 沒有記錄時，名稱與舊版相同，既有專案不必重接
+        self.assertEqual(first, layer_to_stable_prims({"A": "木頭", "B": "石材"}))
+
+    def test_names_are_kept_in_the_project(self):
+        from foundation.material_names import (
+            load_material_names,
+            material_names_path,
+            save_material_names,
+        )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(load_material_names(tmp), {})
+            names = {"name:木頭": "material_unnamed"}
+            self.assertTrue(save_material_names(tmp, names).ok)
+            self.assertEqual(load_material_names(tmp), names)
+            material_names_path(tmp).write_text("broken", encoding="utf-8")
+            self.assertEqual(load_material_names(tmp), {})
+
+
 if __name__ == "__main__":
     unittest.main()

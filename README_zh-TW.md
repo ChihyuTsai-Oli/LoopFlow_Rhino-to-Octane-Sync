@@ -25,7 +25,7 @@ Rhino 端裝一份 `.yak`（內含 Octane Lua）。跑正式指令後，lua 會�
 
 ## 快速開始
 
-在 Rhino 8／9 的 `PackageManager` 安裝 **loopflow Rhino to OctaneRender Sync**，重新開啟 Rhino。執行一次 `ROOpen` 後，把 Octane 的 **Script directory** 指到「文件\LoopFlow\Rhino to OctaneRender Sync\lua」，重開 Octane，執行 `__Setup_Shortcuts.lua`。
+在 Rhino 9 的 `PackageManager` 安裝 **loopflow Rhino to OctaneRender Sync**，重新開啟 Rhino。執行一次 `ROOpen` 後，把 Octane 的 **Script directory** 指到「文件\LoopFlow\Rhino to OctaneRender Sync\lua」，重開 Octane，執行 `__Setup_Shortcuts.lua`。
 
 也可從 [Releases](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync/releases/latest) 下載最新的 `.yak`，在 Package Manager 選擇從檔案安裝。
 
@@ -39,7 +39,7 @@ Rhino 端裝一份 `.yak`（內含 Octane Lua）。跑正式指令後，lua 會�
 
 ## 系統需求
 
-- **Rhino 8 與 Rhino 9**（Windows）。兩邊安裝同一份套件。檔名裡的 `rh8_0` 是套件標記，Rhino 9 也裝這個檔。
+- **Rhino 9**（Windows）。Rhino 8 可以安裝同一份套件，但不再測試；遇到問題請到 Issues 回報。檔名裡的 `rh8_0` 是套件標記，Rhino 9 也裝這個檔。
 - **OctaneRender 2027.1**（目前驗收）
 
 Rhino 對話框為英文；本說明為正體中文。

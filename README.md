@@ -25,7 +25,7 @@ Full command notes: [LoopFlow R2O Navigation](./docs/README.md).
 
 ## Quick start
 
-Install **loopflow Rhino to OctaneRender Sync** through `PackageManager` in Rhino 8 or 9, then restart Rhino. Run `ROOpen` once. Point Octane's **Script directory** to Documents\LoopFlow\Rhino to OctaneRender Sync\lua, restart Octane, and run `__Setup_Shortcuts.lua`.
+Install **loopflow Rhino to OctaneRender Sync** through `PackageManager` in Rhino 9, then restart Rhino. Run `ROOpen` once. Point Octane's **Script directory** to Documents\LoopFlow\Rhino to OctaneRender Sync\lua, restart Octane, and run `__Setup_Shortcuts.lua`.
 
 You can also download the latest `.yak` from [Releases](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync/releases/latest) and install from file.
 
@@ -39,7 +39,7 @@ After installation, click any toolbar button once and the guide appears.
 
 ## System requirements
 
-- **Rhino 8 and Rhino 9** (Windows). Both install the same package. `rh8_0` in the filename is the package tag; Rhino 9 installs this file too.
+- **Rhino 9** (Windows). Rhino 8 can install the same package but is no longer tested; report problems in Issues. `rh8_0` in the filename is the package tag; Rhino 9 installs this file too.
 - **OctaneRender 2027.1** (current acceptance)
 
 Rhino dialogs are English. This page is English; a Traditional Chinese edition is linked above.

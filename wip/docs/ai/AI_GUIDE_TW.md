@@ -104,7 +104,7 @@ model:setAttribute(octane.A_FILENAME, file, true)
 for _, input in ipairs(model:getInputNodes()) do print(input:getProperties().name) end   -- 材質接口
 ```
 
-**接外部材質**：每個材質接口是模型的一個輸入節點，名稱結尾是 `material_` 加上 Rhino 的材質名稱。把自己的材質接上去：
+**接外部材質**：每個材質接口是模型的一個輸入節點，名稱結尾是 `material_` 加上 Rhino 圖層的材質名稱。把自己的材質接上去：
 
 ```lua
 for _, input in ipairs(model:getInputNodes()) do
@@ -114,7 +114,12 @@ end
 
 **空場景**：要先有 Render Target 與相機，並把模型接到 Render Target 的 `mesh`。不只一個來源時，先接進 Geometry Group，再把 Group 接到 `mesh`。
 
-送出前確認每個圖層都有指定材質。沒有材質的物件，在 Octane 會各自變成一個 `Mesh…_mat` 接口，換模型後不保證接得回來。用程式指定時設定 `layer.RenderMaterial`；只設 `RenderMaterialIndex` 不會匯出材質。
+**材質命名（接線不斷的條件）**：接口名稱跟著 Rhino 圖層的材質名稱。第一次送出前，先請使用者替每個圖層建立材質，名稱與圖層相同，用英文、數字與底線。之後改形狀、增減物件都不會斷線；只有材質改名才會變成新接口。
+
+- 不同圖層用同名材質＝共用一個接口。
+- 圖層沒有材質＝整個圖層共用一個以圖層路徑命名的接口，例如 `material_Model_Floor`。之後才指定材質或圖層改名，要重接一次。
+- 名稱全是中文時，接口會叫 `material_unnamed`、`material_unnamed_2`。對照表在 `models\material_names.json`，只能讀，不要修改或刪除，否則編號可能改變。
+- 用程式指定材質時設定 `layer.RenderMaterial`；只設 `RenderMaterialIndex` 不會匯出材質。
 
 **更新模型**：Rhino `ROModels` → Octane `R2O_Model.lua` → 看結果列出的新材質接口，以及要重新接線的材質 → 詢問是否存檔。只印出 `updated` 而沒有列出材質，代表原本的接線都保留。
 
@@ -137,7 +142,7 @@ end
 | 問題 | 說明 |
 |---|---|
 | 為什麼是單向 | Rhino 是模型與位置的來源。Octane 的修改不會回到 Rhino |
-| 為什麼材質不會掉 | Octane 依材質名稱記住接線。Rhino 的材質改名，舊接口就會消失，要重新接一次 |
+| 為什麼材質不會掉 | Octane 依接口名稱記住接線，而接口名稱就是 Rhino 圖層的材質名稱。名稱不變，模型怎麼改都不會斷；材質改名，舊接口就會消失，要重新接一次 |
 | 材質接在哪裡 | 接在模型外面的材質會保留。直接改模型裡面的材質，換模型後就會不見 |
 | `waiting` 與換檔 | Octane 使用中的檔案不能覆蓋，所以新檔先放在旁邊，由 `R2O_Model.lua` 放開舊檔、換上新檔並核對接線 |
 | 不要按 Reload mesh | 那會影響材質接線。一律用 `R2O_Model.lua` |

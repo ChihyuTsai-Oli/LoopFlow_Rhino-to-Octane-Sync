@@ -15,7 +15,20 @@ Save the Rhino .3dm first. Run these names in Rhino's command line or use the Lo
 | `ROCameraPush` | Export the current view once; right-click the camera button. |
 | `ROPoint` | Export Points and Blocks on child layers of `R2O::` for placing lights and furniture in Octane. |
 
-Main-model material sockets follow Rhino material names; reconnect them after renaming. Put placement objects on child layers of `R2O::`, not on the parent layer.
+### Material input names
+
+Material inputs in Octane follow the **material name of the Rhino layer**. As long as the name stays the same, connections are kept.
+
+1. In Rhino, first create a material for each layer. Give it the same name as the layer, using letters, digits and underscores.
+2. Run `ROModels` and load `R2O.usdz` in Octane. The inputs have the same names.
+3. Connect your materials to the inputs. You can then change shapes and add or remove objects and layers without losing connections.
+
+- Only renaming the Rhino material creates a new input that you have to connect again.
+- Layers whose materials share a name share one input.
+- A layer without a material gets one input for the whole layer, named after the layer path, such as `Model_Floor`. Assigning a material later or renaming the layer means connecting once more.
+- Chinese characters and symbols become underscores. A name written entirely in Chinese shows as `unnamed`. Connections are still kept, but the inputs are hard to tell apart.
+
+Put placement objects on child layers of `R2O::`, not on the parent layer.
 
 ## Octane scripts
 

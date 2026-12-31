@@ -12,7 +12,7 @@ Save the Rhino .3dm first. Its folder is the project work folder.
 | Place lights and furniture | `ROPoint` | Run `R2O_Point.lua`, then `R2O_Connect.lua` to connect the USD files |
 | View project information | `ROOpen` | — |
 
-Octane material connections follow Rhino material names. Reconnect after renaming a material. You can run `ROModels` while the model is open in Octane. The new model is saved next to the current one, and `R2O_Model.lua` in Octane switches to it. Do not use Reload mesh or Load new mesh.
+Before exporting, create a material for each Rhino layer with the same name as the layer. The inputs in Octane use the same names, so connections are kept however the model changes; reconnect only after renaming a material. See [Material input names](./COMMANDS.md#material-input-names). You can run `ROModels` while the model is open in Octane. The new model is saved next to the current one, and `R2O_Model.lua` in Octane switches to it. Do not use Reload mesh or Load new mesh.
 
 Save the .ocs in the same folder as the .3dm, and Octane always uses the points and camera of that project.
 

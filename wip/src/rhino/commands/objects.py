@@ -6,6 +6,7 @@ from typing import List, Optional, Sequence
 
 from foundation.atomic import atomic_publish_from_pending
 from foundation.log import append_log
+from foundation.material_names import load_material_names, save_material_names
 from foundation.paths import (
     config_root_for_document,
     ensure_config_layout,
@@ -87,6 +88,7 @@ def publish_objects_once(
     try:
         snap = _capture_export_state(doc, ids)
         layer_materials = layer_material_names(doc, ids)
+        saved_names = load_material_names(root)
         plan = _prepare_export_visibility(doc, ids)
         exported = _export_selected_usdz(ids, pending, export_name=final.name)
         if not exported.ok:
@@ -107,6 +109,7 @@ def publish_objects_once(
             layer_materials=layer_materials,
             path_alias=plan.get("path_alias"),
             layer_prim_names=plan.get("prim_names"),
+            saved_names=saved_names,
         )
         if not promoted.ok:
             try:
@@ -124,6 +127,7 @@ def publish_objects_once(
             final, pending_path=pending, validate=validate_usdz_file
         )
         if published.ok:
+            save_material_names(root, saved_names)
             write_current_project_pointer(root, target.data["document"])
             published = Result.success(
                 "Published {} selected object(s) → {}".format(len(ids), final),

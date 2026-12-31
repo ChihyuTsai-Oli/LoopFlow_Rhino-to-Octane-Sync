@@ -104,7 +104,7 @@ model:setAttribute(octane.A_FILENAME, file, true)
 for _, input in ipairs(model:getInputNodes()) do print(input:getProperties().name) end   -- material inputs
 ```
 
-**Connect an external material**: each material input is an input node of the model whose name ends in `material_` plus the Rhino material name:
+**Connect an external material**: each material input is an input node of the model whose name ends in `material_` plus the material name of the Rhino layer:
 
 ```lua
 for _, input in ipairs(model:getInputNodes()) do
@@ -114,7 +114,12 @@ end
 
 **Empty scene**: create a Render Target and a camera first, and connect the model to `mesh` of the Render Target. With more than one source, connect them to a Geometry Group and the group to `mesh`.
 
-Before exporting, check that every layer has a material. Objects without one each become a separate `Mesh…_mat` input in Octane, and their connections may not survive a model switch. In code, set `layer.RenderMaterial`; setting only `RenderMaterialIndex` exports no material.
+**Material names (what keeps connections)**: inputs are named after the material of the Rhino layer. Before the first export, ask the user to create a material for each layer with the same name as the layer, using letters, digits and underscores. Shapes and objects can then change freely; only renaming a material creates a new input.
+
+- Layers whose materials share a name share one input.
+- A layer without a material gets one input named after its path, such as `material_Model_Floor`. Assigning a material later or renaming the layer means connecting once more.
+- Names written entirely in Chinese become `material_unnamed`, `material_unnamed_2`. `models\material_names.json` lists which is which. Only read it: changing or deleting it may change the numbers.
+- In code, set `layer.RenderMaterial`; setting only `RenderMaterialIndex` exports no material.
 
 **Update the model**: Rhino `ROModels` → Octane `R2O_Model.lua` → check the listed new material inputs and materials to reconnect → ask whether to save. If only `updated` is printed and no material is listed, all connections were kept.
 
@@ -137,7 +142,7 @@ Before exporting, check that every layer has a material. Objects without one eac
 | Question | Explanation |
 |---|---|
 | Why one way | Rhino is the source of models and positions. Changes in Octane never return to Rhino |
-| Why materials stay connected | Octane remembers connections by material name. Renaming a Rhino material removes the old input, which then has to be connected again |
+| Why materials stay connected | Octane remembers connections by input name, which is the material name of the Rhino layer. While the name stays, any change to the model keeps the connection. Renaming the material removes the old input, which then has to be connected again |
 | Where to connect materials | Materials connected from outside the model are kept. Edits to materials inside the model are lost when the model is switched |
 | `waiting` and switching | A file in use by Octane cannot be overwritten. The new file is kept beside it, and `R2O_Model.lua` releases the old file, switches and checks the connections |
 | Do not click Reload mesh | It affects material connections. Always use `R2O_Model.lua` |

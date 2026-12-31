@@ -13,6 +13,7 @@ from foundation.export_cmd import (
     use_rhino9_runtime,
 )
 from foundation.log import append_log
+from foundation.material_names import load_material_names, save_material_names
 from foundation.model_history import publish_keeping_previous
 from foundation.paths import (
     config_root_for_document,
@@ -1413,6 +1414,7 @@ def _run_models_publish(payload) -> Result:
     try:
         snap = _capture_export_state(doc, export_ids)
         layer_materials = layer_material_names(doc, export_ids)
+        saved_names = load_material_names(root)
         plan = _prepare_export_visibility(doc, export_ids)
         exported = _export_selected_usdz(
             export_ids,
@@ -1435,6 +1437,7 @@ def _run_models_publish(payload) -> Result:
             layer_materials=layer_materials,
             path_alias=plan.get("path_alias"),
             layer_prim_names=plan.get("prim_names"),
+            saved_names=saved_names,
         )
         if not promoted.ok:
             try:
@@ -1454,6 +1457,7 @@ def _run_models_publish(payload) -> Result:
             waiting_message=_WAITING_MESSAGE,
         )
         if published.ok or published.status == "waiting":
+            save_material_names(root, saved_names)
             write_current_project_pointer(root, payload["document"])
             sticky[_STICKY_LAST_LAYER] = target_layer
             sticky[_STICKY_EXCLUDE_TOKEN] = token

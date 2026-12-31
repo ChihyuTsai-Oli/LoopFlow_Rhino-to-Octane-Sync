@@ -165,8 +165,17 @@ def stable_material_prim(material_name: str, layer_path: str) -> Tuple[str, str]
     return key, "material_" + token
 
 
-def layer_to_stable_prims(layer_materials: Dict[str, str]) -> Dict[str, str]:
-    """圖層完整路徑 → 穩定 Material prim 名。不同來源洗成同名時加 _2、_3。"""
+def layer_to_stable_prims(
+    layer_materials: Dict[str, str],
+    saved_names: Optional[Dict[str, str]] = None,
+) -> Dict[str, str]:
+    """
+    圖層完整路徑 → 穩定 Material prim 名。不同來源洗成同名時加 _2、_3。
+
+    `saved_names`（來源鍵 → prim 名）是以前給過的名稱，沿用不改。新名稱會寫回這份對照，
+    之後多一個洗成同名的材質（例如中文名稱），原本的編號也不會往後移。
+    """
+    saved = saved_names if saved_names is not None else {}
     key_desired = {}
     layer_key = {}
     for path, mat_name in layer_materials.items():
@@ -174,9 +183,11 @@ def layer_to_stable_prims(layer_materials: Dict[str, str]) -> Dict[str, str]:
         layer_key[path] = key
         key_desired[key] = prim
 
-    key_prim = {}
-    used = set()
+    key_prim = {key: saved[key] for key in key_desired if key in saved}
+    used = set(saved.values())
     for key in sorted(key_desired):
+        if key in key_prim:
+            continue
         base = key_desired[key]
         prim = base
         suffix = 2
@@ -185,6 +196,7 @@ def layer_to_stable_prims(layer_materials: Dict[str, str]) -> Dict[str, str]:
             suffix += 1
         used.add(prim)
         key_prim[key] = prim
+        saved[key] = prim
     return {path: key_prim[layer_key[path]] for path in layer_materials}
 
 
@@ -424,6 +436,7 @@ def rewrite_material_prims(
     raw: str,
     layer_materials: Optional[Dict[str, str]] = None,
     path_alias: Optional[Dict[str, str]] = None,
+    saved_names: Optional[Dict[str, str]] = None,
 ) -> Tuple[str, int]:
     """
     把 Material prim、Shader 與 binding 改成不隨幾何變動的路徑。
@@ -433,7 +446,7 @@ def rewrite_material_prims(
     每個 Material 的 Shader 都改叫 `surface`。同名只留第一份。
     """
     layer_materials = layer_materials or {}
-    layer_prims = layer_to_stable_prims(layer_materials) if layer_materials else {}
+    layer_prims = layer_to_stable_prims(layer_materials, saved_names) if layer_materials else {}
     lines = raw.splitlines(keepends=True)
     blocks = _material_blocks(lines)
     rename = {}
@@ -511,6 +524,8 @@ def _blank_material_block(name: str, indent: str) -> str:
         '{2}def Shader "surface"\n'
         "{2}{{\n"
         '{3}uniform token info:id = "UsdPreviewSurface"\n'
+        "{3}color3f inputs:diffuseColor = (0.8, 0.8, 0.8)\n"
+        "{3}token outputs:surface\n"
         "{2}}}\n"
         "{0}}}\n"
     ).format(indent, name, inner, shader)
@@ -545,6 +560,21 @@ def _materials_scope_end(lines) -> Optional[int]:
             if started and depth <= 0:
                 return index
     return None
+
+
+def _add_materials_scope(lines, block_text: str) -> str:
+    """整份檔沒有任何材質時，Rhino 不會寫 `/Rhino/Materials`，在這裡補上。"""
+    scope = '    def "Materials"\n    {\n' + block_text + "    }\n"
+    inside = False
+    for index, line in enumerate(lines):
+        if re.match(r'def\s+(?:\w+\s+)?"Rhino"', line):
+            inside = True
+        elif inside and line.rstrip() == "}":
+            return "".join(lines[:index]) + scope + "".join(lines[index:])
+    text = "".join(lines)
+    if text and not text.endswith("\n"):
+        text += "\n"
+    return text + '\ndef "Rhino"\n{\n' + scope + "}\n"
 
 
 def _sync_material_defs(
@@ -596,7 +626,7 @@ def _sync_material_defs(
     insert_at = _materials_scope_end(out)
     block_text = "".join(pieces)
     if insert_at is None:
-        return "".join(out) + block_text
+        return _add_materials_scope(out, block_text)
     out.insert(insert_at, block_text)
     return "".join(out)
 
@@ -605,21 +635,26 @@ def assign_materials_from_leaf_layers(
     raw: str,
     path_alias: Optional[Dict[str, str]] = None,
     layer_materials: Optional[Dict[str, str]] = None,
+    saved_names: Optional[Dict[str, str]] = None,
 ) -> Tuple[str, int]:
     """
-    依最外層圖層代號改接線。
+    依物件所在的圖層改接線，並替沒有材質的圖層補上接口。
 
-    Rhino 把末端圖層放在最外面。材質 prim 若已被較長的名稱併走，
-    仍用這顆代號對回原圖層，接到該層自己的接口。
+    物件的圖層＝外層各代號裡，在 Rhino 圖層樹最深的那一個。Rhino 9 父層在外，
+    舊檔末端在外，兩種順序都適用。材質 prim 若已被較長的名稱併走，也用代號對回原圖層。
+    沒有指定材質的圖層，Rhino 不寫接線，Octane 會讓每個物件各開一個接口；
+    這裡在圖層節點補一條，整個圖層共用一個接口。
     """
     layer_materials = layer_materials or {}
     token_layer = _token_layer_paths(path_alias, layer_materials)
     if not token_layer:
         return raw, 0
-    layer_prims = layer_to_stable_prims(layer_materials)
+    layer_prims = layer_to_stable_prims(layer_materials, saved_names)
     lines = raw.splitlines(keepends=True)
     stack = []
     pending = None
+    pending_mesh = False
+    fills = {}
     changed = 0
     needed = set()
     clones = {}
@@ -632,16 +667,26 @@ def assign_materials_from_leaf_layers(
         xform = xform_name.match(stripped)
         if xform:
             pending = xform.group(1)
+            pending_mesh = False
         elif stripped.startswith("def "):
             pending = ""
+            pending_mesh = stripped.startswith("def Mesh")
         if pending is not None and "{" in stripped:
-            stack.append(pending)
+            layer = stack[-1]["layer"] if stack else None
+            own = token_layer.get(pending)
+            if own and (layer is None or own.count("::") > layer.count("::")):
+                layer = own
+            stack.append(
+                {"layer": layer, "mesh": pending_mesh, "bound": False, "open": index}
+            )
             pending = None
         found = binding_name.search(line)
         if found:
-            leaf = next((name for name in stack if name in token_layer), None)
+            leaf = stack[-1]["layer"] if stack else None
+            if stack:
+                stack[-1]["bound"] = True
             if leaf is not None:
-                prim = layer_prims.get(token_layer[leaf])
+                prim = layer_prims.get(leaf)
                 if prim:
                     needed.add(prim)
                     if found.group(2) != prim:
@@ -655,9 +700,23 @@ def assign_materials_from_leaf_layers(
                         changed += 1
         if stripped and set(stripped) == {"}"}:
             for _ in stripped:
-                if stack:
-                    stack.pop()
+                if not stack:
+                    continue
+                frame = stack.pop()
+                if not frame["mesh"] or frame["bound"] or frame["layer"] is None:
+                    continue
+                source = next((f for f in reversed(stack) if f["bound"]), None)
+                if source is not None and source["layer"] == frame["layer"]:
+                    continue
+                holder = next((f for f in stack if f["layer"] == frame["layer"]), frame)
+                holder["bound"] = True
+                fills[holder["open"]] = layer_prims[frame["layer"]]
             pending = None
+    for index, prim in fills.items():
+        indent = re.match(r"^(\s*)", lines[index]).group(1) + "    "
+        lines[index] += "{}rel material:binding = </Rhino/Materials/{}>\n".format(indent, prim)
+        needed.add(prim)
+        changed += 1
     text = _sync_material_defs("".join(lines), needed, clones)
     return text, changed
 
@@ -674,6 +733,7 @@ def promote_material_bindings_usdz(
     layer_materials: Optional[Dict[str, str]] = None,
     path_alias: Optional[Dict[str, str]] = None,
     layer_prim_names: Optional[Dict[str, str]] = None,
+    saved_names: Optional[Dict[str, str]] = None,
 ) -> Result:
     """
     就地重打包 pending USDZ。找不到 ASCII USD 或例外＝整次失敗（R2O-ECO-03）。
@@ -682,6 +742,7 @@ def promote_material_bindings_usdz(
     `layer_materials` 是原圖層完整路徑 → Rhino 材質名稱。
     `path_alias` 是這次匯出寫出的代號路徑 → 原完整路徑。
     `layer_prim_names` 是代號 → 圖層節點名；材質改完後才套用。
+    `saved_names` 是以前給過的接口名稱，新名稱會加進去，由呼叫端存檔。
     """
     path = Path(usdz_path)
     stage = "usdz_postprocess"
@@ -702,10 +763,10 @@ def promote_material_bindings_usdz(
 
         new_content, promoted = promote_material_bindings_usda(raw)
         new_content, renamed = rewrite_material_prims(
-            new_content, layer_materials, path_alias
+            new_content, layer_materials, path_alias, saved_names
         )
         new_content, _rebound = assign_materials_from_leaf_layers(
-            new_content, path_alias, layer_materials
+            new_content, path_alias, layer_materials, saved_names
         )
         new_content = apply_layer_prim_names(new_content, layer_prim_names)
         inner = payload_name or usd_name
