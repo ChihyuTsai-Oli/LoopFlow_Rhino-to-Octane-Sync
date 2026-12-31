@@ -110,6 +110,21 @@ New-Item -ItemType Directory -Force -Path $Help | Out-Null
 Get-ChildItem -LiteralPath (Join-Path $RepoRoot "docs") -Filter "*.md" -File | Copy-Item -Destination $Help -Force
 Write-Host "Staged AI guides and help"
 
+# Plain copy of the product code. Rhino unpacks libs only after the first command runs,
+# so an AI could not connect right after installation without this.
+$Lib = Join-Path $Stage "lib"
+foreach ($Part in @("foundation", "rhino")) {
+    & robocopy (Join-Path $RepoRoot "wip\src\$Part") (Join-Path $Lib $Part) /E /XD __pycache__ /XF *.pyc /NFL /NDL /NJH /NJS /nc /ns | Out-Null
+    if ($LASTEXITCODE -ge 8) {
+        throw "robocopy lib\$Part failed: $LASTEXITCODE"
+    }
+}
+$LASTEXITCODE = 0
+if (-not (Test-Path -LiteralPath (Join-Path $Lib "rhino\ai_connect.py"))) {
+    throw "Missing AI entry in lib"
+}
+Write-Host "Staged lib"
+
 if (-not (Test-Path -LiteralPath $Yak)) {
     Write-Host "yak.exe not found: $Yak"
     exit 1

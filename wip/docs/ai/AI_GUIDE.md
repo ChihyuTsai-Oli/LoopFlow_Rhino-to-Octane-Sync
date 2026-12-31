@@ -17,14 +17,14 @@ Skip what the user has already said. Without consent, do not save, delete or ove
 Run this in Rhino's Python 3. Include it every time. It keeps working after updates:
 
 ```python
-import glob, json, os, runpy
+import json, os, runpy
 import Rhino
 doc = globals().get("__rhino_doc__") or Rhino.RhinoDoc.ActiveDoc
 root = os.path.join(os.environ["APPDATA"], "McNeel", "Rhinoceros", "packages",
                     "{}.0".format(Rhino.RhinoApp.ExeVersion), "loopflow-rhino-to-octanerender-sync")
 with open(os.path.join(root, "manifest.txt"), encoding="utf-8-sig") as f:
     version = f.read().strip()
-ai = runpy.run_path(glob.glob(os.path.join(root, version, "libs", "*", "src", "rhino", "ai_connect.py"))[0])["ai"]
+ai = runpy.run_path(os.path.join(root, version, "lib", "rhino", "ai_connect.py"))["ai"]
 
 def show(value):
     print(json.dumps(value, ensure_ascii=False, indent=1))
@@ -90,6 +90,8 @@ return dofile(os.getenv("USERPROFILE") .. "\\Documents\\LoopFlow\\Rhino to Octan
 ## 4. Common workflows
 
 **Load the model for the first time**: Rhino `ROModels` → the user loads `models\R2O.usdz` in Octane, connects materials and saves.
+
+Before exporting, check that every layer has a material. Objects without one each become a separate `Mesh…_mat` input in Octane, and their connections may not survive a model switch. In code, set `layer.RenderMaterial`; setting only `RenderMaterialIndex` exports no material.
 
 **Update the model**: Rhino `ROModels` → Octane `R2O_Model.lua` → check the listed new material inputs and materials to reconnect → ask whether to save.
 

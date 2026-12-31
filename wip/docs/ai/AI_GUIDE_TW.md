@@ -17,14 +17,14 @@ R2O 把 Rhino 的模型、相機與點位**單向**送到 Octane。兩邊不直�
 在 Rhino 的 Python 3 執行。每次都帶上這一段，換版本後不用修改：
 
 ```python
-import glob, json, os, runpy
+import json, os, runpy
 import Rhino
 doc = globals().get("__rhino_doc__") or Rhino.RhinoDoc.ActiveDoc
 root = os.path.join(os.environ["APPDATA"], "McNeel", "Rhinoceros", "packages",
                     "{}.0".format(Rhino.RhinoApp.ExeVersion), "loopflow-rhino-to-octanerender-sync")
 with open(os.path.join(root, "manifest.txt"), encoding="utf-8-sig") as f:
     version = f.read().strip()
-ai = runpy.run_path(glob.glob(os.path.join(root, version, "libs", "*", "src", "rhino", "ai_connect.py"))[0])["ai"]
+ai = runpy.run_path(os.path.join(root, version, "lib", "rhino", "ai_connect.py"))["ai"]
 
 def show(value):
     print(json.dumps(value, ensure_ascii=False, indent=1))
@@ -90,6 +90,8 @@ return dofile(os.getenv("USERPROFILE") .. "\\Documents\\LoopFlow\\Rhino to Octan
 ## 4. 常見流程
 
 **第一次載入模型**：Rhino `ROModels` → 使用者在 Octane 載入 `models\R2O.usdz`、接材質並存檔。
+
+送出前確認每個圖層都有指定材質。沒有材質的物件，在 Octane 會各自變成一個 `Mesh…_mat` 接口，換模型後不保證接得回來。用程式指定時設定 `layer.RenderMaterial`；只設 `RenderMaterialIndex` 不會匯出材質。
 
 **更新模型**：Rhino `ROModels` → Octane `R2O_Model.lua` → 看結果列出的新材質接口，以及要重新接線的材質 → 詢問是否存檔。
 
