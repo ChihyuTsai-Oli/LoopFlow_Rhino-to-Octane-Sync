@@ -27,7 +27,7 @@ E:\_GitHub\LoopFlow_Rhino-to-Octane-Sync\wip\src\rhino\entrypoints\
 | `ROCameraPush` | 手動推送 camera.json 一次 | **已凍結**；入口已接 |
 | `ROModels` | 發布／更新模型 USDZ | **已凍結**；入口已接 |
 | `ROObjects` | 發布選取組件 USDZ | **已凍結**；入口已接 |
-| `ROReMaterials` | 依圖層路徑重新命名材質 | 2026-12-31 新增；入口已接，尚未發布 |
+| `ROReMaterials` | 依圖層路徑重新命名材質 | 2026-12-31 新增；`2.2.0` 已發布 |
 | `ROPoint` | 發布點位（燈／代理對齊） | **已凍結**；入口已接 |
 | `ROOpen` | Open / Health；Open Docs | **已接**；四顆等寬：Config／live／models／Docs |
 
