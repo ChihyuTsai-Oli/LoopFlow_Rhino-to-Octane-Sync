@@ -56,7 +56,7 @@ class HealthReportTests(unittest.TestCase):
                 work_folder=Path(tmp),
             )
             self.assertIn("models/R2O_waiting.usdz", text)
-            self.assertIn("run R2O_Model.lua in Octane", text)
+            self.assertIn("run R2O_Update_Model.lua in Octane", text)
 
 
 if __name__ == "__main__":

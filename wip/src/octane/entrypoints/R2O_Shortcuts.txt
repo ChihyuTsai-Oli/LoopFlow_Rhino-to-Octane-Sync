@@ -2,7 +2,7 @@
 # Edit this file, run __Setup_Shortcuts.lua, then re-scan the Octane script folder.
 # When adding a script, fill the 1.x default first (blank if 1.x had none).
 #   R2O_Camera / LiveLink_R2O_Camera: Ctrl + Q
-#   R2O_Model: (blank; new script, no 1.x key)
+#   R2O_Update_Model: Ctrl + U  (new script; no 1.x key)
 #   R2O_Connect: (blank; new script, no 1.x key)
 #   R2O_Point / LiveLink_R2O_Point: (blank)
 #   R2O_Point_Rollback: (blank)
@@ -13,7 +13,7 @@
 #   BatchConnect: Shift+C  (new script; no 1.x key)
 #   MatchMaterials: (blank; Ctrl+M is an Octane built-in key)
 R2O_Camera: Ctrl + Q
-R2O_Model:
+R2O_Update_Model: Ctrl + U
 R2O_Connect:
 R2O_Point:
 R2O_Point_Rollback:

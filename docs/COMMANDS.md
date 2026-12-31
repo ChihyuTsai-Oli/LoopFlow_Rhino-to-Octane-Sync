@@ -9,8 +9,9 @@ Save the Rhino .3dm first. Run these names in Rhino's command line or use the Lo
 | Command | Purpose |
 |---|---|
 | `ROOpen` | Open project settings, exchange folders, and documentation. |
-| `ROModels` | Export selected layers as the textured main model `R2O.usdz`. First time: load it in Octane and wire materials. After each later export, run `R2O_Model.lua` in Octane to update. |
+| `ROModels` | Export selected layers as the textured main model `R2O.usdz`. First time: load it in Octane and wire materials. After each later export, run `R2O_Update_Model.lua` in Octane to update. |
 | `ROObjects` | Export selected objects as a separate USDZ for manual loading in Octane. |
+| `ROReMaterials` | Rename materials after their layers. See below. |
 | `ROCamera` | Turn continuous export of the active view on or off. |
 | `ROCameraPush` | Export the current view once; right-click the camera button. |
 | `ROPoint` | Export Points and Blocks on child layers of `R2O::` for placing lights and furniture in Octane. |
@@ -19,7 +20,7 @@ Save the Rhino .3dm first. Run these names in Rhino's command line or use the Lo
 
 Material inputs in Octane follow the **material name of the Rhino layer**. As long as the name stays the same, connections are kept.
 
-1. In Rhino, first create a material for each layer. Give it the same name as the layer, using letters, digits and underscores.
+1. In Rhino, first create a material for each layer. Use letters, digits and underscores in layer names. `ROReMaterials` creates and names them all at once.
 2. Run `ROModels` and load `R2O.usdz` in Octane. The inputs have the same names.
 3. Connect your materials to the inputs. You can then change shapes and add or remove objects and layers without losing connections.
 
@@ -29,6 +30,29 @@ Material inputs in Octane follow the **material name of the Rhino layer**. As lo
 - Each part inside a block uses the material of its own layer. Parts set to By Parent use the layer the block is on.
 - Chinese characters and symbols become underscores. A name written entirely in Chinese shows as `unnamed`. Connections are still kept, but the inputs are hard to tell apart.
 
+### Name materials with ROReMaterials
+
+1. Run `ROReMaterials`, check one or more parent layers and click OK. All sublayers are included.
+2. If a name changed or a layer could not be processed, a list appears. Otherwise no window opens.
+3. After the next model update in Octane, use the list to reconnect the renamed inputs.
+
+Only the names change. The appearance stays the same. To go back, run `Undo` once in Rhino. The old and new names of every run are kept in `_LoopFlow_Config/loopflow_R2O/r2o_materials.log`.
+
+| Layer | Material name |
+|---|---|
+| Three or more levels, such as `M3D::Wall::Wood` | Without the top level: `Wall::Wood` |
+| Two levels, such as `Wall::Wood` | Full name: `Wall::Wood` |
+| One level, such as `Wood` | `Wood` |
+| `M3D::20_DW` (doors and windows in LoopFlow Nexus) | `20_DW` |
+
+| Situation | Result |
+|---|---|
+| Several layers share one material | Each layer gets its own copy with the same appearance. |
+| A layer has no material | One is created with the layer color. |
+| A material assigned directly to an object | Not renamed. |
+| The name is already used by another material in use | The layer is not changed and appears at the top of the list. |
+| Parent layers without objects, layers with `//` in the name, layers from reference files | Skipped. |
+
 Put placement objects on child layers of `R2O::`, not on the parent layer.
 
 ## Octane scripts
@@ -36,7 +60,7 @@ Put placement objects on child layers of `R2O::`, not on the parent layer.
 | Script | Purpose |
 |---|---|
 | `R2O_Camera.lua` | Apply the Rhino view to the scene camera once. If the scene has multiple Render Targets, select the one to use first. |
-| `R2O_Model.lua` | Switch the model in the scene to the latest export and keep connected materials. See below. |
+| `R2O_Update_Model.lua` | Switch the model in the scene to the latest export and keep connected materials. See below. |
 | `R2O_Point.lua` | Create Scatter nodes from the latest placement points. Connect the corresponding lights or furniture to them, then connect the graph output to the scene. |
 | `R2O_Connect.lua` | Connect USD files by name to Scatters that have none. See below. |
 | `R2O_Point_Rollback.lua` | Use a previously exported set of placement points. |
@@ -48,12 +72,19 @@ The point and camera scripts use the project next to the .ocs first. If there is
 1. Put the USDZ files in a `USD` folder next to the .ocs. Name each file after the last part of the Rhino layer. For example, `R2O::Furniture::Chair` matches `Chair.usdz`.
 2. Run `R2O_Point.lua`, then `R2O_Connect.lua`.
 
+You can keep the files somewhere else. The script looks for them in this order and opens no selection window when it finds everything:
+
+1. The `USD` folder next to the .ocs.
+2. Folders of USD files already connected in this scene. After you select a folder once and save the scene, it is used automatically next time.
+
+If neither folder exists, a window opens so you can select one. If only some files are missing, the result asks whether to select another folder; press Enter to skip.
+
 Scatters that are already connected are not changed. If a component is removed from Rhino and added again later, run the script once more to reconnect the same USD with its materials. Missing files are listed in the result. Replace spaces and non-English characters in the layer name with `_` in the file name. There is no default shortcut.
 
-### Update the model with R2O_Model
+### Update the model with R2O_Update_Model
 
 1. Run `ROModels` in Rhino. Octane can stay open; if the model is in use, Rhino tells you that the new one is ready.
-2. Run `R2O_Model.lua` in Octane.
+2. Run `R2O_Update_Model.lua` in Octane.
 3. When it finishes, it lists new material inputs and any material you need to reconnect.
 4. Save the Octane scene.
 
@@ -65,7 +96,7 @@ Scatters that are already connected are not changed. If a component is removed f
 
 The previous model stays in the same folder with its export time in the file name. If the switch does not succeed, the scene keeps the previous model and the script shows the reason.
 
-The script also updates USDZ files exported from Blender with LoopFlow ToolBox. It has no default hotkey.
+The script also updates USDZ files exported from Blender with LoopFlow ToolBox. The default hotkey is `Ctrl+U`.
 
 ---
 

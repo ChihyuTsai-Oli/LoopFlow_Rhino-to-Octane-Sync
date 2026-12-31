@@ -44,6 +44,7 @@ show(ai.status(doc))
 |---|---|---|
 | `ROModels` | Export one layer, with sublayers, as the main model `R2O.usdz` | `layer` full layer path; `exclude_token` layers whose path contains this text are skipped, default `//`; `kinds` list of object kinds, by default without `point` and `curve` |
 | `ROObjects` | Export objects to a separate USDZ | `objects` list of object IDs, default is the current selection |
+| `ROReMaterials` | Rename materials after their layer path. Appearance stays the same. Without `apply` it only returns the list | `layers` list of full layer paths, all sublayers included; `apply`: only `True` renames, so show the user the list and get consent first |
 | `ROPoint` | Send all points and blocks on sublayers of `R2O` | `allow_empty`: only asked when there are none. `True` makes Octane delete every Scatter, so get the user's consent first |
 | `ROCameraPush` | Send the current perspective view once | none |
 | `ROCamera` | Keep sending the view | `auto`: `True` starts, `False` stops |
@@ -59,12 +60,12 @@ Judge the result by `status`, not by `ok` alone. `ok` is `True` only when everyt
 | `status` | Meaning | What to do |
 |---|---|---|
 | `ok` | Done | Continue with the script in Octane |
-| `waiting` | The new model is ready, but Octane is using the old file | This is normal. Run `R2O_Model.lua` in Octane to switch |
+| `waiting` | The new model is ready, but Octane is using the old file | This is normal. Run `R2O_Update_Model.lua` in Octane to switch |
 | `needs_input` | An answer is missing. **Nothing was written** | Read `questions`: `message` is the question, `options` the choices, `suggested` the previous choice. Ask the user unless the answer is obvious, then run again with it |
 | `blocked` | A condition is not met. Nothing was written | Follow `message`, for example save the file or switch to a perspective view |
 | `failed` | An error occurred. The current exchange file is unchanged | Stop and tell the user the `message` |
 
-R2O does not change Rhino objects and never saves for the user.
+R2O does not change Rhino objects and never saves for the user. Only `ROReMaterials` changes the names of layer materials, and one `Undo` in Rhino restores them.
 
 `issues` in `ai.status` are reminders, not errors. For example, "The last project sent to Octane is a different one" means this computer last sent another project. Continue if the .ocs is next to this .3dm or you are about to send again.
 
@@ -79,9 +80,9 @@ return dofile(os.getenv("USERPROFILE") .. "\\Documents\\LoopFlow\\Rhino to Octan
 
 | Script | Purpose | Argument after `"quiet"` |
 |---|---|---|
-| `R2O_Model.lua` | Switch models in the scene to the latest export and keep material connections | none |
+| `R2O_Update_Model.lua` | Switch models in the scene to the latest export and keep material connections | none |
 | `R2O_Point.lua` | Create, update or delete Scatters from the latest points | none |
-| `R2O_Connect.lua` | Connect USD files by name to Scatters that have none | USD folder, default is `USD` next to the .ocs |
+| `R2O_Connect.lua` | Connect USD files by name to Scatters that have none | USD folder to search first. Without it, the script uses `USD` next to the .ocs, then folders of USD files already connected in the scene |
 | `R2O_Camera.lua` | Apply the Rhino view to the camera once | Render Target name, only needed when the scene has several |
 
 - **Always pass `"quiet"`.** Otherwise the script opens a window that waits for a click and MCP hangs.
@@ -114,7 +115,7 @@ end
 
 **Empty scene**: create a Render Target and a camera first, and connect the model to `mesh` of the Render Target. With more than one source, connect them to a Geometry Group and the group to `mesh`.
 
-**Material names (what keeps connections)**: inputs are named after the material of the Rhino layer. Before the first export, ask the user to create a material for each layer with the same name as the layer, using letters, digits and underscores. Shapes and objects can then change freely; only renaming a material creates a new input.
+**Material names (what keeps connections)**: inputs are named after the material of the Rhino layer. Before the first export, every layer needs its own material, with letters, digits and underscores in the layer name. `ROReMaterials` can create and name them all at once. Shapes and objects can then change freely; only renaming a material creates a new input.
 
 - Layers whose materials share a name share one input.
 - A layer without a material gets one input named after its path, such as `material_Model_Floor`. Assigning a material later or renaming the layer means connecting once more.
@@ -122,7 +123,15 @@ end
 - Names written entirely in Chinese become `material_unnamed`, `material_unnamed_2`. `models\material_names.json` lists which is which. Only read it: changing or deleting it may change the numbers.
 - In code, set `layer.RenderMaterial`; setting only `RenderMaterialIndex` exports no material.
 
-**Update the model**: Rhino `ROModels` → Octane `R2O_Model.lua` → check the listed new material inputs and materials to reconnect → ask whether to save. If only `updated` is printed and no material is listed, all connections were kept.
+**Update the model**: Rhino `ROModels` → Octane `R2O_Update_Model.lua` → check the listed new material inputs and materials to reconnect → ask whether to save. If only `updated` is printed and no material is listed, all connections were kept.
+
+**Rename materials**:
+1. `ai.run("ROReMaterials", doc)` returns the parent layers. Ask the user to choose.
+2. Run it again with `layers`. `changes` is the full list and nothing is written yet. Rows whose `result` is `not changed` stay as they are, with the reason in `note`. `old_input` and `new_input` are the old and new Octane input names.
+3. Tell the user how many inputs must be reconnected. After consent, add `apply=True`.
+4. Then follow "Update the model". Renamed inputs lose their connection. If the user asks, use `changes` or `r2o_materials.log` to connect the material from `old_input` to `new_input`. Before switching the model, note what each input is connected to, because old inputs disappear. One `old_input` can match several `new_input` names; connect all of them.
+
+Naming rule: three or more levels drop the top level, one or two levels use the full path, and `M3D::20_DW` is the exception with `20_DW`.
 
 **Update points**: Rhino `ROPoint` → Octane `R2O_Point.lua` → `R2O_Connect.lua`.
 
@@ -135,7 +144,7 @@ end
 4. Connect the output of the `R2O_Point` graph (`getOutputNodes()[1]`) and the main model to the same Geometry Group. This is needed only once. If the user already has a setup, ask where to connect it.
 
 **All three programs** (needs [LoopFlow R2B](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync) and its ToolBox):
-- Change a detailed model: edit in Blender → export with ToolBox → run `R2O_Model.lua` in Octane.
+- Change a detailed model: edit in Blender → export with ToolBox → run `R2O_Update_Model.lua` in Octane.
 - Add a kind of component: create a new sublayer of `R2O` in Rhino with simple blocks → send it to Blender with R2B as reference → build the detailed model in a collection named like the layer → export with ToolBox to the `USD` folder next to the .ocs → `ROPoint` → `R2O_Point.lua` → `R2O_Connect.lua`.
 
 ## 5. Concepts
@@ -145,8 +154,8 @@ end
 | Why one way | Rhino is the source of models and positions. Changes in Octane never return to Rhino |
 | Why materials stay connected | Octane remembers connections by input name, which is the material name of the Rhino layer. While the name stays, any change to the model keeps the connection. Renaming the material removes the old input, which then has to be connected again |
 | Where to connect materials | Materials connected from outside the model are kept. Edits to materials inside the model are lost when the model is switched |
-| `waiting` and switching | A file in use by Octane cannot be overwritten. The new file is kept beside it, and `R2O_Model.lua` releases the old file, switches and checks the connections |
-| Do not click Reload mesh | It affects material connections. Always use `R2O_Model.lua` |
+| `waiting` and switching | A file in use by Octane cannot be overwritten. The new file is kept beside it, and `R2O_Update_Model.lua` releases the old file, switches and checks the connections |
+| Do not click Reload mesh | It affects material connections. Always use `R2O_Update_Model.lua` |
 | Points and Scatters | A Scatter is a node that places one model at many positions. One layer is one kind of component and becomes one Scatter in Octane. The Scatter only holds positions. The look comes from the connected USD |
 | Why they are separate | Simple models are arranged in Rhino and only one detailed model is needed. Position and appearance can change independently |
 | Blocks and points | Blocks send position, rotation and scale. Points send position only |
@@ -166,7 +175,7 @@ end
 
 | Situation | Cause and fix |
 |---|---|
-| The model in Octane is not updated | If `ai.status` shows `models_waiting`, run `R2O_Model.lua`. Otherwise check whether the time of `models` changed |
+| The model in Octane is not updated | If `ai.status` shows `models_waiting`, run `R2O_Update_Model.lua`. Otherwise check whether the time of `models` changed |
 | Parts of the model are missing | Not under the chosen layer, `//` in the layer path, or the kind is not included (points and curves are off by default) |
 | A component does not appear | Its Scatter has no USD. Run `R2O_Connect.lua` and see which file is missing |
 | Data from another project was applied | Check the `Project` line printed by the script. Save the .ocs next to the .3dm, or send again from the right .3dm |
@@ -179,6 +188,6 @@ end
 - Read the reply and the printed script output before reporting success.
 - Do not delete or replace materials and nodes the user connected.
 - Do not delete or rename files in `_LoopFlow_Config`, and do not write exchange files yourself.
-- Use the method in section 4 for the first load and always `R2O_Model.lua` after that. Do not write your own code to reload models. Loading from a path with Chinese characters stops all scripting in Octane 2027.1 until it is restarted.
+- Use the method in section 4 for the first load and always `R2O_Update_Model.lua` after that. Do not write your own code to reload models. Loading from a path with Chinese characters stops all scripting in Octane 2027.1 until it is restarted.
 - If `ROCamera` is still sending, ask the user whether to stop it before you finish.
 - If this guide does not cover something, say you are not sure. Do not guess.

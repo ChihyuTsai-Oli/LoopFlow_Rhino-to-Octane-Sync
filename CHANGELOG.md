@@ -1,5 +1,35 @@
 # Changelog
 
+## [2.2.0] - 2026-12-31
+
+新增 Rhino 指令 `ROReMaterials`（工具列 **R2O ReMaterials**），依圖層名稱一次建立並命名材質。勾選父圖層後，底下所有圖層都會處理；材質只改名稱，外觀不變，執行一次 `Undo` 就能還原。名稱有改變時會列出清單，方便在 Octane 重接。
+
+更新模型不必再關閉 Octane。Rhino 執行 `ROModels` 後，在 Octane 執行新的 `R2O_Update_Model.lua`（預設熱鍵 `Ctrl+U`），就會換成新模型並保留已接好的材質。
+
+新增 Octane 腳本 `R2O_Connect.lua`，依名稱把 `USD` 資料夾裡的檔案接到還沒接的 Scatter。檔案放在別處時可以選擇資料夾，選過並儲存場景後，下次會自動使用。這支腳本沒有預設熱鍵。
+
+點位與相機腳本會先使用 .ocs 旁邊的專案，同時處理多個專案時不會套錯。
+
+可以請 AI 協助使用 R2O。把「文件\LoopFlow\Rhino to OctaneRender Sync\AI_GUIDE_TW.md」交給 AI，就能詢問功能；AI 若能連到 Rhino 與 Octane，也可以直接替你送出並更新模型、點位與相機。
+
+材質接口的改變：沒有材質的圖層，整個圖層共用一個接口；Block 裡的零件，使用零件自己圖層的材質；子圖層不再被換成父圖層的材質。**舊專案若有這些情況，更新後第一次換模型時，要在 Octane 重接一次材質。** 其他材質名稱沒變的接線會保留。
+
+更新後請完全關閉再開 Rhino，執行一次 `ROOpen`，再到 Octane 重新掃描腳本資料夾。更新會換上官方熱鍵表；如果你改過熱鍵，請先記下來。Rhino 8 可以安裝，但不再測試。
+
+Adds the Rhino command `ROReMaterials` (toolbar: **R2O ReMaterials**), which creates and names materials from layer names in one run. Check a parent layer and every layer below it is processed. Only the names change, not the appearance, and one `Undo` restores everything. When names change, a list shows what to reconnect in Octane.
+
+You no longer need to close Octane to update the model. After running `ROModels` in Rhino, run the new `R2O_Update_Model.lua` in Octane (default hotkey `Ctrl+U`) to switch to the new model and keep the materials you already connected.
+
+Adds the Octane script `R2O_Connect.lua`, which connects files in the `USD` folder to unconnected Scatter nodes by name. You can select another folder when the files are elsewhere; after you save the scene, it is used automatically next time. This script has no default hotkey.
+
+The point and camera scripts use the project next to the .ocs first, so working on several projects no longer mixes them up.
+
+An AI can now help you use R2O. Give `Documents\LoopFlow\Rhino to OctaneRender Sync\AI_GUIDE.md` to your AI to ask about features. If the AI can connect to Rhino and Octane, it can also send and update the model, points, and camera for you.
+
+Material input changes: a layer without a material now shares one input for the whole layer; parts inside a block use the material of their own layer; child layers no longer take the material of the parent layer. **If an existing project has any of these, reconnect those materials in Octane once, the first time you switch the model after updating.** Other connections stay when the material name has not changed.
+
+After updating, quit Rhino completely and reopen it, run `ROOpen` once, then rescan the script folder in Octane. The update restores the official hotkey table, so note down any hotkeys you changed first. Rhino 8 can install this package but is no longer tested.
+
 ## [2.1.8] - 2026-12-28
 
 新增 Octane 腳本 Match Materials，把一個模型的材質一次套到其他設計方案。先選要接收材質的 USDZ 模型，執行後選一個來源模型，材質名稱相同的就會套上。來源已展開的材質由各模型共用；沒有展開的材質各複製一份，可以分別調整。再次執行會用來源重新覆蓋接收模型裡沒有展開的材質，已展開的不變。這支腳本沒有預設熱鍵。

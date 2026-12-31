@@ -2,5 +2,6 @@ ROCamera
 ROCameraPush
 ROModels
 ROObjects
+ROReMaterials
 ROPoint
 ROOpen

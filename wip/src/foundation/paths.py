@@ -21,6 +21,7 @@ CONFIG_FILE_NAME = "config.json"
 LOG_FILE_NAME = "r2o.log"
 MODELS_LOG_FILE_NAME = "r2o_models.log"
 POINT_LOG_FILE_NAME = "r2o_point.log"
+MATERIALS_LOG_FILE_NAME = "r2o_materials.log"
 CAMERA_FILE_NAME = "camera.json"
 POINT_FILE_NAME = "point.json"
 MODELS_FILE_NAME = "R2O.usdz"
@@ -92,6 +93,11 @@ def models_log_path(root: PathLike) -> Path:
 def point_log_path(root: PathLike) -> Path:
     """只記 ROPoint 成功換檔。與 r2o.log 同層。"""
     return Path(root) / POINT_LOG_FILE_NAME
+
+
+def materials_log_path(root: PathLike) -> Path:
+    """ROReMaterials 每次改名的新舊對照。與 r2o.log 同層。"""
+    return Path(root) / MATERIALS_LOG_FILE_NAME
 
 
 def pending_path_for(final_path: PathLike) -> Path:

@@ -84,6 +84,15 @@
       },
       "title": "ROPoint",
       "uri": "file:///E:/_GitHub/LoopFlow_Rhino-to-Octane-Sync/wip/packaging/g02-spike/commands/ROPoint.py"
+    },
+    {
+      "id": "cf1702e2-3ce7-4a11-b588-ecfa60604fe5",
+      "language": {
+        "id": "mcneel.pythonnet.python",
+        "version": "3.9.10"
+      },
+      "title": "ROReMaterials",
+      "uri": "file:///E:/_GitHub/LoopFlow_Rhino-to-Octane-Sync/wip/packaging/g02-spike/commands/ROReMaterials.py"
     }
   ],
   "libraries": [

@@ -36,13 +36,16 @@
 ```
 通道      Rhino 指令                交換檔                               Octane 端
 --------  ------------------------  -----------------------------------  ---------------------------
-Models    ROModels                  models/R2O.usdz                      R2O_Model.lua 換上新檔
+Models    ROModels                  models/R2O.usdz                      R2O_Update_Model.lua 換上新檔
 主模型    排除記號 --> 圖層樹       每次覆寫同一檔                       第一次手動載入並接材質
           --> 幾何類別              使用中則留 R2O_waiting.usdz          之後跑腳本，接線保留
                                                                          （不要按 Reload mesh）
 
 Objects   ROObjects                 models/R2O_Objects_時戳.usdz         沒有 Lua
 選取物件  先選取再匯出              每次新檔、不覆蓋                     自己載入當組件
+
+材質命名  ROReMaterials             r2o_materials.log（新舊對照）         沒有 Lua
+          勾選父圖層                只改 Rhino 材質名稱                  下次換模型後依清單重接
 
 Camera    ROCamera（持續發布）      live/camera.json                     R2O_Camera.lua（Ctrl+Q）
 相機      ROCameraPush（推一次）                                         套用一次即結束
@@ -60,7 +63,7 @@ Open      ROOpen                    （不寫交換檔）                       
           最後成功時間
 ```
 
-接材質的規則：有指定材質時，Octane 的接口跟 **Rhino 材質名稱** 走，同名＝同一接口；改名＝新接口。沒指定時整層共用一個以完整圖層路徑命名的接口。給過的名稱記在 `models/material_names.json`，之後沿用。材質名與末端圖層節點名只留英文、數字與底線，其餘字元改成 `_`；加完仍相同才加 `_2`。
+接材質的規則：有指定材質時，Octane 的接口跟 **Rhino 材質名稱** 走，同名＝同一接口；改名＝新接口（匯出不改名，只有 `ROReMaterials` 會改）。沒指定時整層共用一個以完整圖層路徑命名的接口。給過的名稱記在 `models/material_names.json`，之後沿用。材質名與末端圖層節點名只留英文、數字與底線，其餘字元改成 `_`；加完仍相同才加 `_2`。
 
 ---
 
@@ -130,7 +133,7 @@ JSON（Camera、Point）
 | Octane 端  src/octane/entrypoints/   （Lua 腳本）
 |
 |   同步用     R2O_Camera.lua   套用相機
-|              R2O_Model.lua    換上等待中的新模型
+|              R2O_Update_Model.lua    換上等待中的新模型
 |              R2O_Connect.lua  依名稱把 USD 接到 Scatter
 |              R2O_Point.lua    套用點位（Scatter）
 |              R2O_Point_Rollback.lua  選一份點位 JSON 套用
@@ -148,7 +151,7 @@ JSON（Camera、Point）
 ```
 <已存檔 .3dm 同一層>/
   _LoopFlow_Config/loopflow_R2O/
-    config.json / r2o.log / r2o_point.log
+    config.json / r2o.log / r2o_point.log / r2o_materials.log
     live/camera.json                 相機（另有 camera_pending.json）
     live/point.json                  點位（另有 point_pending.json）
     live/point_YYMMDD_HHMMSS.json    上一份點位

@@ -6,13 +6,14 @@ Rhino 把模型、相機與點位單向送到 Octane。各功能可以分開使�
 
 | 目的 | Rhino | Octane |
 |---|---|---|
-| 更新主模型 | `ROModels` | 第一次在 Octane 載入 `R2O.usdz` 並接材質。之後每次匯出，執行 `R2O_Model.lua` 換成新模型。 |
+| 更新主模型 | `ROModels` | 第一次在 Octane 載入 `R2O.usdz` 並接材質。之後每次匯出，執行 `R2O_Update_Model.lua` 換成新模型。 |
 | 加入選取物件 | `ROObjects` | 把這次匯出的 USDZ 載入 Octane，當作獨立組件。 |
+| 命名材質 | `ROReMaterials` | 更新模型後，依清單重接改名的接口。 |
 | 同步視角 | `ROCamera` 或 `ROCameraPush` | 執行 `R2O_Camera.lua` 套用一次 |
 | 對齊燈具、家具 | `ROPoint` | 執行 `R2O_Point.lua`，再執行 `R2O_Connect.lua` 自動接上 USD |
 | 查看專案資料 | `ROOpen` | — |
 
-建議先在 Rhino 替每個圖層建立與圖層同名的材質，再匯出。Octane 的接口會用相同名稱，之後模型怎麼改，接線都會保留；只有材質改名才要重接。說明見[材質接口名稱](./COMMANDS_zh-TW.md#材質接口名稱)。Octane 開著模型時也可以直接跑 `ROModels`；新模型會先存在旁邊，在 Octane 執行 `R2O_Model.lua` 才換上。不要用 Reload mesh 或 Load new mesh。
+建議先在 Rhino 執行 `ROReMaterials`，替每個圖層建立並命名材質，再匯出。Octane 的接口會用相同名稱，之後模型怎麼改，接線都會保留；只有材質改名才要重接。說明見[材質接口名稱](./COMMANDS_zh-TW.md#材質接口名稱)。Octane 開著模型時也可以直接跑 `ROModels`；新模型會先存在旁邊，在 Octane 執行 `R2O_Update_Model.lua` 才換上。不要用 Reload mesh 或 Load new mesh。
 
 把 .ocs 存在 .3dm 的同一個資料夾，Octane 就會固定使用這個專案的點位與相機。
 

@@ -172,6 +172,139 @@ def _pick_layer_rhino9(
     return dialog.selected_path
 
 
+def check_layer_paths(
+    layer_paths: Sequence[str],
+    *,
+    checked: Sequence[str] = (),
+    title: str,
+    message: str,
+) -> Optional[list]:
+    """縮排的勾選清單，可捲動、可多選。取消回 None。TreeGridView 在 Rhino 9 會閃退，不使用。"""
+    import Eto.Drawing as drawing  # type: ignore
+    import Eto.Forms as forms  # type: ignore
+
+    paths = [str(path) for path in layer_paths]
+    before = set(checked)
+
+    class CheckLayersDialog(forms.Dialog):
+        def __init__(self):
+            forms.Dialog.__init__(self)
+            self.Title = title
+            self.Padding = drawing.Padding(8)
+            self.Resizable = True
+            self.ClientSize = drawing.Size(340, 420)
+            self.MinimumSize = drawing.Size(260, 240)
+            self.chosen = None
+            self._boxes = []
+
+            label = forms.Label()
+            label.Text = message
+            rows = forms.DynamicLayout()
+            rows.Padding = drawing.Padding(6)
+            rows.DefaultSpacing = drawing.Size(0, 4)
+            for path in paths:
+                parts = path.split("::")
+                box = forms.CheckBox()
+                box.Text = parts[-1]
+                box.ToolTip = path
+                box.Checked = path in before
+                self._boxes.append(box)
+                holder = forms.Panel()
+                holder.Padding = drawing.Padding(20 * (len(parts) - 1), 0, 0, 0)
+                holder.Content = box
+                rows.AddRow(holder)
+            rows.Add(None, yscale=True)
+            listing = forms.Scrollable()
+            listing.Content = rows
+            listing.ExpandContentWidth = True
+            listing.ExpandContentHeight = False
+
+            ok = forms.Button()
+            ok.Text = "OK"
+            cancel = forms.Button()
+            cancel.Text = "Cancel"
+            ok.Click += self._on_ok
+            cancel.Click += self._on_cancel
+            self.DefaultButton = ok
+            self.AbortButton = cancel
+
+            layout = forms.DynamicLayout()
+            layout.DefaultSpacing = drawing.Size(4, 6)
+            layout.AddRow(label)
+            layout.Add(listing, yscale=True, xscale=True)
+            layout.Add(dialog_button_row(ok, cancel), yscale=False)
+            self.Content = layout
+
+        def _on_ok(self, sender, e):
+            self.chosen = [path for path, box in zip(paths, self._boxes) if box.Checked]
+            self.Close()
+
+        def _on_cancel(self, sender, e):
+            self.chosen = None
+            self.Close()
+
+    dialog = CheckLayersDialog()
+    show_centered_dialog(dialog)
+    return dialog.chosen
+
+
+def show_text_report(*, title: str, message: str, text: str, open_path: Optional[str] = None) -> None:
+    """可捲動、可複製的唯讀清單。open_path 有給時多一個開啟紀錄檔的按鈕。"""
+    import os
+
+    import Eto.Drawing as drawing  # type: ignore
+    import Eto.Forms as forms  # type: ignore
+
+    class ReportDialog(forms.Dialog):
+        def __init__(self):
+            forms.Dialog.__init__(self)
+            self.Title = title
+            self.Padding = drawing.Padding(8)
+            self.Resizable = True
+            self.ClientSize = drawing.Size(620, 460)
+            self.MinimumSize = drawing.Size(360, 260)
+
+            label = forms.Label()
+            label.Text = message
+            label.Wrap = forms.WrapMode.Word
+            area = forms.TextArea()
+            area.ReadOnly = True
+            area.Wrap = False
+            area.Text = text
+            open_log = forms.Button()
+            open_log.Text = "Open Log"
+            open_log.Enabled = bool(open_path)
+            open_log.Click += self._on_open
+            ok = forms.Button()
+            ok.Text = "OK"
+            ok.Click += self._on_ok
+            self.DefaultButton = ok
+            self.AbortButton = ok
+            self._area = area
+            self.Shown += self._on_shown
+
+            layout = forms.DynamicLayout()
+            layout.DefaultSpacing = drawing.Size(4, 6)
+            layout.AddRow(label)
+            layout.Add(area, yscale=True, xscale=True)
+            layout.Add(dialog_button_row(open_log, ok), yscale=False)
+            self.Content = layout
+
+        def _on_shown(self, sender, e):
+            self._area.ScrollToStart()  # 預設停在最後一行，會看不到排在前面的項目
+
+        def _on_open(self, sender, e):
+            try:
+                os.startfile(open_path)
+            except Exception as exc:
+                print("Could not open the log: {}".format(exc))
+
+        def _on_ok(self, sender, e):
+            self.Close()
+
+    show_centered_dialog(ReportDialog())
+
+
 def _rhino_major() -> int:
     try:
         import Rhino  # type: ignore

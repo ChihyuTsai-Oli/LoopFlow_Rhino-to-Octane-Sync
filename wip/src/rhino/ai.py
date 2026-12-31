@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import contextlib
 from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 from typing import List, Optional
 
@@ -122,6 +123,53 @@ def _objects(objects=None) -> Result:
     )
 
 
+def _re_materials(layers=None, apply=None) -> Result:
+    import scriptcontext as sc  # type: ignore
+
+    from foundation.material_rename import CONFLICT, layers_to_rename, selectable_layers
+    from rhino.commands.re_materials import read_document, rename_materials_once
+
+    chosen = [layers] if isinstance(layers, str) else [str(item) for item in layers or ()]
+    infos = read_document(sc.doc)[0]
+    known = {info.path for info in infos}
+    unusable = [path for path in chosen if path not in known]
+    if not chosen or unusable or not layers_to_rename(infos, chosen):
+        raise NeedsInput(
+            question(
+                "layers",
+                "There is no layer named {}. Which layers should be renamed?".format(
+                    ", ".join("'{}'".format(path) for path in unusable[:10])
+                )
+                if unusable
+                else "Which parent layers should be processed? All sublayers are included.",
+                selectable_layers(infos),
+            )
+        )
+    preview = rename_materials_once(chosen, apply=False)
+    if not preview.ok or all(row["result"] == CONFLICT for row in preview.data["changes"]):
+        return preview  # 沒有可以改的，不必問
+    if apply is not True:
+        asked = question(
+            "apply",
+            preview.message.replace("updated", "to update")
+            + " Changed Octane inputs must be reconnected after the next model update. Apply?",
+            [{"value": True, "label": "apply"}],
+        )
+        asked.update(_shorten(preview.data))
+        raise NeedsInput(asked)
+    result = rename_materials_once(chosen)
+    return replace(result, data=_shorten(result.data)) if result.ok else result
+
+
+def _shorten(data: dict) -> dict:
+    """清單太長時只回前面一段；完整內容在 r2o_materials.log。"""
+    changes = data["changes"]
+    short = dict(data, changes=changes[: ai_core.MAX_ITEMS])
+    if len(changes) > ai_core.MAX_ITEMS:
+        short["changes_total"] = len(changes)
+    return short
+
+
 def _exists(object_id: str) -> bool:
     import rhinoscriptsyntax as rs  # type: ignore
 
@@ -171,7 +219,7 @@ COMMANDS = (
     Command(
         "ROModels",
         "Export the main model from one layer to R2O.usdz. "
-        "If the reply is 'waiting', run R2O_Model.lua in Octane.",
+        "If the reply is 'waiting', run R2O_Update_Model.lua in Octane.",
         _models,
         {
             "layer": "Full layer path. Sublayers are included.",
@@ -185,6 +233,16 @@ COMMANDS = (
         "Export selected objects to a new USDZ. Load it in Octane by hand.",
         _objects,
         {"objects": "List of object IDs. Default: the current selection."},
+    ),
+    Command(
+        "ROReMaterials",
+        "Rename layer materials after their layer path. Appearance stays the same. "
+        "Without 'apply' it only returns the list of changes.",
+        _re_materials,
+        {
+            "layers": "List of full layer paths. All sublayers are included.",
+            "apply": "True renames. Ask the user first.",
+        },
     ),
     Command(
         "ROPoint",
@@ -308,7 +366,7 @@ def _status(doc) -> dict:
         "camera": _file(camera_path(root)),
     }
     if waiting.is_file():
-        report["issues"].append("A new model is waiting. Run R2O_Model.lua in Octane.")
+        report["issues"].append("A new model is waiting. Run R2O_Update_Model.lua in Octane.")
     if any(ord(char) > 127 for char in path):
         report["issues"].append(
             "The path has non-English characters. OctaneRender 2027.1 cannot load a USDZ from it."

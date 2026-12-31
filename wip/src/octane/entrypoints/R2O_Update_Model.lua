@@ -1,14 +1,14 @@
--- R2O 2.0 Model：把等待中的新模型換進目前場景，不必關閉場景或 Octane。
+-- R2O 2.0 Update Model：把等待中的新模型換進目前場景，不必關閉場景或 Octane。
 -- 對象：場景裡每個 USDZ 節點；檔案旁有 `名稱_waiting.usdz` 才處理（ROModels 與 LoopFlow ToolBox 共用）。
 -- 步驟：記下材質接線 → 清空檔名放開檔案 → 舊檔改名留在同一層 → 換上新檔 → 重新載入 → 核對接線。
 -- 任何一步失敗就把舊檔換回來。不存場景。
 -- 由 AI 執行時把 arg[1] 設成 "quiet"，只印結果、不開視窗。
 -- Docs: wip/docs/工作流程.md
 --
--- @description R2O Model
--- @shortcut
+-- @description R2O Update Model
+-- @shortcut Ctrl + U
 
-local SCRIPT = "R2O Model"
+local SCRIPT = "R2O Update Model"
 local QUIET = type(arg) == "table" and arg[1] == "quiet"
 local MB_ICONERROR = 0x00000010
 local MB_ICONINFORMATION = 0x00000040

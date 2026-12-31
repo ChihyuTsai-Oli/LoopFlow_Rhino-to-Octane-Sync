@@ -301,6 +301,15 @@ BODIES = {
             )
         elif result.status in ("blocked", "fail"):
             rs.MessageBox(result.message, title=_CMD)""",
+    "ROReMaterials": """        import rhinoscriptsyntax as rs  # type: ignore
+
+        from rhino.commands.re_materials import run_re_materials
+
+        result = run_re_materials()
+        msg = "{} [{}] {}".format(_CMD, result.status, result.message)
+        print(msg)
+        if result.status in ("blocked", "fail"):
+            rs.MessageBox(result.message, title=_CMD)""",
     "ROCamera": """        import rhinoscriptsyntax as rs  # type: ignore
 
         from rhino.commands.camera import camera_toggle_auto

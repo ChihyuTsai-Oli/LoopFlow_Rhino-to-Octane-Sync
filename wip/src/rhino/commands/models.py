@@ -45,7 +45,7 @@ _STICKY_EXCLUDE_TOKEN = "R2O2_LAYER_EXCLUDE_TOKEN"
 _STICKY_LAST_TYPES = "R2O2_LAST_MODEL_TYPES"
 _WAITING_MESSAGE = (
     "The new model is ready, but R2O.usdz is in use, most likely by Octane. "
-    "In Octane, run R2O_Model.lua to switch to the new model. "
+    "In Octane, run R2O_Update_Model.lua to switch to the new model. "
     "The old model stays in place until then."
 )
 _USD_BLOCK_HANDLING = ("Embedded", "Ignore", "SeparateFiles")

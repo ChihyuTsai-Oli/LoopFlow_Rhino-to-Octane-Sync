@@ -23,11 +23,12 @@ REQUIRED_RHINO = (
     "ROPoint.py",
     "ROModels.py",
     "ROObjects.py",
+    "ROReMaterials.py",
     "ROOpen.py",
 )
 REQUIRED_LUA = (
     "R2O_Camera.lua",
-    "R2O_Model.lua",
+    "R2O_Update_Model.lua",
     "R2O_Point.lua",
     "R2O_Point_Rollback.lua",
     "R2O_Open.lua",
@@ -172,10 +173,10 @@ class SourceSkeletonTests(unittest.TestCase):
         self.assertIn("R2O_Point_Rollback:", shortcuts_txt)
 
     def test_model_swap_script(self):
-        model = (OCTANE_LUA / "R2O_Model.lua").read_text(encoding="utf-8")
+        model = (OCTANE_LUA / "R2O_Update_Model.lua").read_text(encoding="utf-8")
         shortcuts = (OCTANE_LUA / "R2O_Shortcuts.txt").read_text(encoding="utf-8")
-        self.assertIn("-- @shortcut\n", model)
-        self.assertIn("\nR2O_Model:\n", shortcuts)
+        self.assertIn("-- @shortcut Ctrl + U\n", model)
+        self.assertIn("\nR2O_Update_Model: Ctrl + U\n", shortcuts)
         self.assertIn('"_waiting"', model)
         self.assertEqual(waiting_path_for("R2O.usdz").name, "R2O_waiting.usdz")
         self.assertIn('arg[1] == "quiet"', model)
@@ -184,7 +185,18 @@ class SourceSkeletonTests(unittest.TestCase):
         for banned in ("io.open", "os.rename", "loadfile", "octane.gui", "project.save"):
             self.assertNotIn(banned, model)
         message = (SRC / "rhino" / "commands" / "models.py").read_text(encoding="utf-8")
-        self.assertIn("R2O_Model.lua", message)
+        self.assertIn("R2O_Update_Model.lua", message)
+
+    def test_connect_script_asks_only_when_needed(self):
+        connect = (OCTANE_LUA / "R2O_Connect.lua").read_text(encoding="utf-8")
+        shortcuts = (OCTANE_LUA / "R2O_Shortcuts.txt").read_text(encoding="utf-8")
+        self.assertIn("-- @shortcut\n", connect)
+        self.assertIn("\nR2O_Connect:\n", shortcuts)
+        self.assertIn("browseDirectory = true", connect)
+        # quiet 給 AI 用，任何視窗都會讓 MCP 停住
+        self.assertIn("while #missing > 0 and not QUIET do", connect)
+        self.assertNotIn("project.save", connect)
+        self.assertFalse((OCTANE_LUA / "R2O_Model.lua").exists())
 
     def test_camera_command_mentions_perspective(self):
         text = (SRC / "rhino" / "commands" / "camera.py").read_text(encoding="utf-8")

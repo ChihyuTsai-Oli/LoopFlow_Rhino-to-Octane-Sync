@@ -44,6 +44,7 @@ show(ai.status(doc))
 |---|---|---|
 | `ROModels` | 匯出一個圖層（含子圖層）成主模型 `R2O.usdz` | `layer` 圖層完整路徑；`exclude_token` 路徑含此文字的圖層不匯出，預設 `//`；`kinds` 物件類別清單，預設不含 `point`、`curve` |
 | `ROObjects` | 把物件匯出成一份獨立的 USDZ | `objects` 物件 ID 清單，預設用目前選取 |
+| `ROReMaterials` | 依圖層路徑重新命名材質，外觀不變。不給 `apply` 只回傳清單 | `layers` 圖層完整路徑清單，含底下所有層級；`apply`：`True` 才會改名，要先給使用者看清單並得到同意 |
 | `ROPoint` | 送出 `R2O` 子圖層裡全部的點與 Block | `allow_empty`：一個都沒有時才會問。`True` 會讓 Octane 刪掉全部 Scatter，要先得到使用者同意 |
 | `ROCameraPush` | 送出目前的透視視角一次 | 無 |
 | `ROCamera` | 持續送出視角 | `auto`：`True` 開始，`False` 停止 |
@@ -59,12 +60,12 @@ show(ai.status(doc))
 | `status` | 意思 | 要做的事 |
 |---|---|---|
 | `ok` | 完成 | 接著到 Octane 執行腳本 |
-| `waiting` | 新模型已準備好，但 Octane 正在使用舊檔 | 這是正常情況。到 Octane 執行 `R2O_Model.lua` 換上 |
+| `waiting` | 新模型已準備好，但 Octane 正在使用舊檔 | 這是正常情況。到 Octane 執行 `R2O_Update_Model.lua` 換上 |
 | `needs_input` | 缺答案，**什麼都沒寫入** | 看 `questions`：`message` 是問題，`options` 是選項，`suggested` 是上次的選擇。答案不明顯時問使用者，再帶著答案執行一次 |
 | `blocked` | 條件不符，沒有寫入 | 照 `message` 處理，例如先存檔、切到透視視角 |
 | `failed` | 發生錯誤，正式的交換檔維持原樣 | 停下，把 `message` 告訴使用者 |
 
-R2O 不會改 Rhino 的物件，也不會替使用者存檔。
+R2O 不會改 Rhino 的物件，也不會替使用者存檔。只有 `ROReMaterials` 會改圖層的材質名稱，在 Rhino 執行一次 `Undo` 可以還原。
 
 `ai.status` 的 `issues` 是提醒，不是錯誤。例如「The last project sent to Octane is a different one」表示這台電腦上次送出的是別的專案；.ocs 就在這個 .3dm 旁邊，或接著就要送出時，可以直接繼續。
 
@@ -79,9 +80,9 @@ return dofile(os.getenv("USERPROFILE") .. "\\Documents\\LoopFlow\\Rhino to Octan
 
 | 腳本 | 用途 | `"quiet"` 後面可加的參數 |
 |---|---|---|
-| `R2O_Model.lua` | 把場景裡的模型換成最新匯出的版本，保留材質接線 | 無 |
+| `R2O_Update_Model.lua` | 把場景裡的模型換成最新匯出的版本，保留材質接線 | 無 |
 | `R2O_Point.lua` | 依最新點位建立、更新或刪除 Scatter | 無 |
-| `R2O_Connect.lua` | 依名稱把 USD 接到還沒接的 Scatter | USD 資料夾，預設是 .ocs 旁邊的 `USD` |
+| `R2O_Connect.lua` | 依名稱把 USD 接到還沒接的 Scatter | 最先要找的 USD 資料夾。不給時先找 .ocs 旁邊的 `USD`，再找場景裡已接上的 USD 所在的資料夾 |
 | `R2O_Camera.lua` | 把 Rhino 視角套用到相機一次 | Render Target 名稱；場景有多個時才需要 |
 
 - **一定要加 `"quiet"`**，否則腳本會開視窗等人按，MCP 會停住。
@@ -114,7 +115,7 @@ end
 
 **空場景**：要先有 Render Target 與相機，並把模型接到 Render Target 的 `mesh`。不只一個來源時，先接進 Geometry Group，再把 Group 接到 `mesh`。
 
-**材質命名（接線不斷的條件）**：接口名稱跟著 Rhino 圖層的材質名稱。第一次送出前，先請使用者替每個圖層建立材質，名稱與圖層相同，用英文、數字與底線。之後改形狀、增減物件都不會斷線；只有材質改名才會變成新接口。
+**材質命名（接線不斷的條件）**：接口名稱跟著 Rhino 圖層的材質名稱。第一次送出前，每個圖層都要有自己的材質，圖層名稱用英文、數字與底線；可以用 `ROReMaterials` 一次建立並命名。之後改形狀、增減物件都不會斷線；只有材質改名才會變成新接口。
 
 - 不同圖層用同名材質＝共用一個接口。
 - 圖層沒有材質＝整個圖層共用一個以圖層路徑命名的接口，例如 `material_Model_Floor`。之後才指定材質或圖層改名，要重接一次。
@@ -122,7 +123,15 @@ end
 - 名稱全是中文時，接口會叫 `material_unnamed`、`material_unnamed_2`。對照表在 `models\material_names.json`，只能讀，不要修改或刪除，否則編號可能改變。
 - 用程式指定材質時設定 `layer.RenderMaterial`；只設 `RenderMaterialIndex` 不會匯出材質。
 
-**更新模型**：Rhino `ROModels` → Octane `R2O_Model.lua` → 看結果列出的新材質接口，以及要重新接線的材質 → 詢問是否存檔。只印出 `updated` 而沒有列出材質，代表原本的接線都保留。
+**更新模型**：Rhino `ROModels` → Octane `R2O_Update_Model.lua` → 看結果列出的新材質接口，以及要重新接線的材質 → 詢問是否存檔。只印出 `updated` 而沒有列出材質，代表原本的接線都保留。
+
+**重新命名材質**：
+1. `ai.run("ROReMaterials", doc)` 取得可選的父圖層，請使用者選。
+2. 帶上 `layers` 再執行一次。回傳的 `changes` 是完整清單，還沒寫入：`result` 是 `not changed` 的不會改，原因在 `note`；`old_input` 與 `new_input` 是 Octane 接口的新舊名稱。
+3. 說明有幾個接口要重接，得到同意後加上 `apply=True`。
+4. 之後照「更新模型」換上新模型。改名的接口會斷線；使用者要求時，依 `changes` 或 `r2o_materials.log` 把原本接在 `old_input` 的材質接到 `new_input`。先記下換模型前每個接口接了什麼，因為舊接口換完就消失。同一個 `old_input` 可能對應多個 `new_input`，全部都要接。
+
+命名規則：三層以上去掉最上層，兩層以內用完整路徑，`M3D::20_DW` 是例外，用 `20_DW`。
 
 **更新點位**：Rhino `ROPoint` → Octane `R2O_Point.lua` → `R2O_Connect.lua`。
 
@@ -135,7 +144,7 @@ end
 4. 把 `R2O_Point` 圖表的輸出（`getOutputNodes()[1]`）和主模型一起接進同一個 Geometry Group。只需要接一次。場景已有使用者的接法時，先問要接到哪裡。
 
 **三個軟體一起用**（需要 [LoopFlow R2B](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync) 與它的 ToolBox）：
-- 改一個高模：Blender 修改 → ToolBox 匯出 → Octane 執行 `R2O_Model.lua`。
+- 改一個高模：Blender 修改 → ToolBox 匯出 → Octane 執行 `R2O_Update_Model.lua`。
 - 新增一種構件：Rhino 在 `R2O` 底下建新的子圖層並放低模 Block → R2B 送到 Blender 當參照 → 建高模，Collection 名稱與圖層相同 → ToolBox 匯出到 .ocs 旁邊的 `USD` → `ROPoint` → `R2O_Point.lua` → `R2O_Connect.lua`。
 
 ## 5. 觀念
@@ -145,8 +154,8 @@ end
 | 為什麼是單向 | Rhino 是模型與位置的來源。Octane 的修改不會回到 Rhino |
 | 為什麼材質不會掉 | Octane 依接口名稱記住接線，而接口名稱就是 Rhino 圖層的材質名稱。名稱不變，模型怎麼改都不會斷；材質改名，舊接口就會消失，要重新接一次 |
 | 材質接在哪裡 | 接在模型外面的材質會保留。直接改模型裡面的材質，換模型後就會不見 |
-| `waiting` 與換檔 | Octane 使用中的檔案不能覆蓋，所以新檔先放在旁邊，由 `R2O_Model.lua` 放開舊檔、換上新檔並核對接線 |
-| 不要按 Reload mesh | 那會影響材質接線。一律用 `R2O_Model.lua` |
+| `waiting` 與換檔 | Octane 使用中的檔案不能覆蓋，所以新檔先放在旁邊，由 `R2O_Update_Model.lua` 放開舊檔、換上新檔並核對接線 |
+| 不要按 Reload mesh | 那會影響材質接線。一律用 `R2O_Update_Model.lua` |
 | 點位與 Scatter | Scatter 是「把同一份模型放到很多位置」的節點。一個圖層是一種構件，在 Octane 成為一個 Scatter；它只記位置，外觀來自接上的 USD |
 | 為什麼要分開 | 低模在 Rhino 排位置，高模只需要一份。改位置與改外觀互不影響 |
 | Block 與點 | Block 會送出位置、旋轉與縮放；點只有位置 |
@@ -166,7 +175,7 @@ end
 
 | 情況 | 原因與處理 |
 |---|---|
-| Octane 的模型沒更新 | `ai.status` 有 `models_waiting` 就執行 `R2O_Model.lua`。沒有的話，看 `models` 的時間有沒有變 |
+| Octane 的模型沒更新 | `ai.status` 有 `models_waiting` 就執行 `R2O_Update_Model.lua`。沒有的話，看 `models` 的時間有沒有變 |
 | 模型少了東西 | 不在選的圖層底下、圖層路徑含 `//`，或類別沒選（點與曲線預設不匯出） |
 | 構件沒有出現 | Scatter 沒接 USD。執行 `R2O_Connect.lua`，看它列出缺哪個檔案 |
 | 套到別的專案 | 看腳本印出的 `Project`。把 .ocs 存到 .3dm 旁邊，或在正確的 .3dm 重新送出 |
@@ -179,6 +188,6 @@ end
 - 先讀回傳與腳本印出的文字，再說完成。
 - 不要刪除或替換使用者自己接的材質與節點。
 - 不要刪除或改名 `_LoopFlow_Config` 裡的檔案，也不要自己寫交換檔。
-- 第一次載入用第 4 節的方法，之後更新一律用 `R2O_Model.lua`，不要自己寫程式重新載入。從含中文的路徑載入會讓 Octane 2027.1 的腳本功能停住，要重開才會恢復。
+- 第一次載入用第 4 節的方法，之後更新一律用 `R2O_Update_Model.lua`，不要自己寫程式重新載入。從含中文的路徑載入會讓 Octane 2027.1 的腳本功能停住，要重開才會恢復。
 - 開著 `ROCamera` 持續送出時，結束前問使用者要不要停止。
 - 遇到這份說明沒寫的行為，直接說不確定，不要猜。

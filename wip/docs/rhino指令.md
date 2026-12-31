@@ -11,7 +11,7 @@
 - 改程式或入口後須**完全關掉 Rhino 再開**。
 - 同一 Rhino 可測 R2B 與 R2O：每個入口會清掉對方的 `rhino`／`foundation` 快取。仍須關再開才載入最新腳本。
 - 不要用已發布 1.x 工具列與 2.0 開發按鈕混著測同一案。
-- `ROCamera`／`ROCameraPush`／`ROPoint`／`ROModels`／`ROObjects`／`ROOpen` **已凍結**（2026-08-29 自 `R2O_*` 改連寫）。Octane Lua 檔名仍是 `R2O_*.lua`。
+- `ROCamera`／`ROCameraPush`／`ROPoint`／`ROModels`／`ROObjects`／`ROOpen` **已凍結**（2026-08-29 自 `R2O_*` 改連寫）。`ROReMaterials` 名稱由使用者於 2026-12-31 決定，發布後凍結。Octane Lua 檔名仍是 `R2O_*.lua`。
 
 ## 路徑前綴（本機）
 
@@ -27,6 +27,7 @@ E:\_GitHub\LoopFlow_Rhino-to-Octane-Sync\wip\src\rhino\entrypoints\
 | `ROCameraPush` | 手動推送 camera.json 一次 | **已凍結**；入口已接 |
 | `ROModels` | 發布／更新模型 USDZ | **已凍結**；入口已接 |
 | `ROObjects` | 發布選取組件 USDZ | **已凍結**；入口已接 |
+| `ROReMaterials` | 依圖層路徑重新命名材質 | 2026-12-31 新增；入口已接，尚未發布 |
 | `ROPoint` | 發布點位（燈／代理對齊） | **已凍結**；入口已接 |
 | `ROOpen` | Open / Health；Open Docs | **已接**；四顆等寬：Config／live／models／Docs |
 
@@ -47,6 +48,9 @@ _-ScriptEditor _Run "E:\_GitHub\LoopFlow_Rhino-to-Octane-Sync\wip\src\rhino\entr
 ROObjects
 _-ScriptEditor _Run "E:\_GitHub\LoopFlow_Rhino-to-Octane-Sync\wip\src\rhino\entrypoints\ROObjects.py"
 
+ROReMaterials
+_-ScriptEditor _Run "E:\_GitHub\LoopFlow_Rhino-to-Octane-Sync\wip\src\rhino\entrypoints\ROReMaterials.py"
+
 ROPoint
 _-ScriptEditor _Run "E:\_GitHub\LoopFlow_Rhino-to-Octane-Sync\wip\src\rhino\entrypoints\ROPoint.py"
 
@@ -63,6 +67,7 @@ _-ScriptEditor _Run "E:\_GitHub\LoopFlow_Rhino-to-Octane-Sync\wip\src\rhino\entr
 ! _ROCameraPush
 ! _ROModels
 ! _ROObjects
+! _ROReMaterials
 ! _ROPoint
 ! _ROOpen
 ```
@@ -80,14 +85,14 @@ _-ScriptEditor _Run "E:\_GitHub\LoopFlow_Rhino-to-Octane-Sync\wip\src\rhino\entr
 1. 先存 `.3dm`。建築等實模放在要匯出的父圖層（含子圖層；例如 `R2O::MDL::Architecture`）。不想匯出的圖層名稱加 `//`。
 2. 若 Rhino 已開著舊腳本：先關再開，再跑 `ROModels`。應連續出現三個視窗：Exclude Token → 圖層樹 → 幾何類別（Point／Curve 預設不勾）。Rhino 9 這三個視窗在畫面中央，按鈕高度與 Rhino 8 相同，圖層只列最上層。三個視窗之後不再出現 USD Export Options，直接開 Rhino 的 Detailed Mesh Settings。命令列不該停在 `USD Export Options`。取消網格視窗不會寫檔。寫 `_LoopFlow_Config/loopflow_R2O/models/R2O.usdz`。不自動存檔；隱藏／鎖定也會匯出。圖塊進 Octane 應留在原位，不堆在原點。
 3. OctaneRender 2027.1：第一次把場景載入這份 `R2O.usdz` 並接材質。接口＝Rhino **材質名稱**：不同圖層／物件只要名稱相同就是同一個接口。
-4. 再改幾何、再跑 `ROModels` 覆寫同一檔。Octane 不必關。應出現「The new model is ready」視窗，`models/` 多出 `R2O_waiting.usdz`。在 Octane 跑 `R2O_Model.lua`：模型更新、外部材質仍接著、舊檔留時戳。**不要**按 Reload mesh／Load new mesh。接口是 Rhino 材質名稱（`material_`＋名稱）；圖層沒指定材質時是完整圖層路徑。材質名與末端圖層節點名只留英文、數字與底線，其餘字元改成 `_`；加完仍相同才加 `_2`。這套字元以外的名字會讓 Octane 不建立接口。從舊的長名稱改過來的第一次重匯要重接一次 Universal；之後名稱不變則接線應留著。失敗時舊 `R2O.usdz` 應仍在。Camera／Point 檔不該被刪。Rhino 裡的圖層名在匯出結束後會還原。
+4. 再改幾何、再跑 `ROModels` 覆寫同一檔。Octane 不必關。應出現「The new model is ready」視窗，`models/` 多出 `R2O_waiting.usdz`。在 Octane 跑 `R2O_Update_Model.lua`：模型更新、外部材質仍接著、舊檔留時戳。**不要**按 Reload mesh／Load new mesh。接口是 Rhino 材質名稱（`material_`＋名稱）；圖層沒指定材質時是完整圖層路徑。材質名與末端圖層節點名只留英文、數字與底線，其餘字元改成 `_`；加完仍相同才加 `_2`。這套字元以外的名字會讓 Octane 不建立接口。從舊的長名稱改過來的第一次重匯要重接一次 Universal；之後名稱不變則接線應留著。失敗時舊 `R2O.usdz` 應仍在。Camera／Point 檔不該被刪。Rhino 裡的圖層名在匯出結束後會還原。
 
 ## 點位實機（英文介面）
 
 1. 先存 `.3dm`。點或 Block 放在 `R2O::` 子圖層（例如 `R2O::LT_Points::Downlight`）。
 2. Rhino：`ROPoint` 寫 `_LoopFlow_Config/loopflow_R2O/live/point.json`。再跑一次時，上一份留成同層 `point_YYMMDD_HHMMSS.json`，對照在設定根 `r2o_point.log`。
 3. OctaneRender 2027.1：跑 `R2O_Point.lua`（無預設熱鍵）套用 `point.json` 一次後腳本結束。要舊點位時跑 `R2O_Point_Rollback.lua`，從 `live/` 選時戳檔。`point.json` 不該被這支改寫。再跑 `R2O_Point.lua` 回到最新。
-   USD 放在 .ocs 旁的 `USD` 資料夾、檔名同圖層最後一層時，再跑 `R2O_Connect.lua` 會自動接上。
+   USD 放在 .ocs 旁的 `USD` 資料夾、檔名同圖層最後一層時，再跑 `R2O_Connect.lua` 會自動接上。放在別處時會請你選資料夾，存檔後下次自動使用。
 4. Scatter 與 `R2O_Point_Geometry` 應在 node graph **`R2O_Point`** 內，前綴 `R2O_Point_`。場景接這個圖表的幾何輸出。各 Scatter 的幾何輸入仍在圖內手動接 USD／燈具。第二次跑腳本應出現 `[Update]`，已接上的不重複接。已接好的 Proxy 不該被拆掉。刪掉 Rhino 某類型後再跑一次，對應受管節點應被刪。
 5. 不要與 1.x 舊節點名混用。deploy Lua 後若改過熱鍵表，再跑 Setup。
 
@@ -96,6 +101,13 @@ _-ScriptEditor _Run "E:\_GitHub\LoopFlow_Rhino-to-Octane-Sync\wip\src\rhino\entr
 1. 先存 `.3dm`。資產 Block 建議在 `USD::`。
 2. **先選物件**，再跑 `ROObjects`。沒選就應擋住。寫 `_LoopFlow_Config/loopflow_R2O/models/R2O_Objects_YYMMDD_時分秒.usdz`。不覆蓋舊檔。跑完物件應仍在原位，檔案不該被自動存檔。
 3. Octane：**沒有** Objects 腳本。自己載入這份新 USDZ。不要 Reload／Load new mesh。
+
+## 重新命名材質實機（英文介面）
+
+1. 先存 `.3dm`。跑 `ROReMaterials`，視窗列出最上層圖層，以及底下還有子圖層的圖層（縮排）。勾選後按 OK。
+2. 有名稱改變或沒處理的圖層才出現清單視窗，沒處理的在最前面；**Open Log** 開 `r2o_materials.log`。都沒有就只在命令列印一行。
+3. 外觀、隱藏與鎖定都不變。`Undo` 一次全部還原。
+4. 再跑 `ROModels`，在 Octane 跑 `R2O_Update_Model.lua`，列出的新舊接口應與清單相同。
 
 ## Authoring 實機（英文介面；不擴功能）
 
@@ -122,13 +134,15 @@ _-ScriptEditor _Run "E:\_GitHub\LoopFlow_Rhino-to-Octane-Sync\wip\src\rhino\entr
   `<LOOPFLOW_R2O_WORKFILES_ROOT>\_LoopFlow_Config\loopflow_R2O\lua\`  
   （家中：`E:\Dropbox (個人)\LoopFlow_Series\Workfiles\WIP_R2O\_LoopFlow_Config\loopflow_R2O\lua`）。  
   Git：`wip/src/octane/entrypoints\`；拷貝腳本 `wip/tools/deploy_dev_lua.ps1`。  
-  檔：`R2O_Camera.lua`、`R2O_Point.lua`（已接功能）、`R2O_Model.lua`、`R2O_Connect.lua`、`R2O_Point_Rollback.lua`、`R2O_Open.lua`、`__Open_Shortcuts.lua`、`__Setup_Shortcuts.lua`、`R2O_Shortcuts.txt`、Authoring 四支 `Auto_*.lua`（1.x 原樣）。不要蓋 1.x AppData。
+  檔：`R2O_Camera.lua`、`R2O_Point.lua`（已接功能）、`R2O_Update_Model.lua`、`R2O_Connect.lua`、`R2O_Point_Rollback.lua`、`R2O_Open.lua`、`__Open_Shortcuts.lua`、`__Setup_Shortcuts.lua`、`R2O_Shortcuts.txt`、Authoring 四支 `Auto_*.lua`（1.x 原樣）。不要蓋 1.x AppData。
 
 ## 變更紀錄
 
 | 日期 | 說明 |
 |---|---|
-| 2026-12-31 | 新增 AI 入口與 `R2O_Connect.lua`（依名稱把 USD 接到 Scatter）；Octane 腳本先認 .ocs 旁的專案。尚未進版 |
+| 2026-12-31 | 新增 `ROReMaterials`。版號 `2.2.0` |
+| 2026-12-31 | `R2O_Model.lua` 改名 `R2O_Update_Model.lua`（未發布過舊名）；`R2O_Connect.lua` 可選資料夾。版號 `2.2.0` |
+| 2026-12-31 | 新增 AI 入口與 `R2O_Connect.lua`（依名稱把 USD 接到 Scatter）；Octane 腳本先認 .ocs 旁的專案。版號 `2.2.0` |
 | 2026-11-09 | 材質名與節點名只留英文、數字與底線，其餘字元改成 `_`。進版 `2.0.15` |
 | 2026-11-08 | 相機：套用唯一 Render Target 接上的相機。Thin Lens 在外面或包在裡面都可以。成功不彈窗。進版 `2.0.14` |
 | 2026-11-07 | 點位：每次套用（含重新匯入）受管 Scatter 依名稱由左到右重排。進版 `2.0.13` |

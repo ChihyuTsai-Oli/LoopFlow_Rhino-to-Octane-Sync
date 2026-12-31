@@ -22,6 +22,12 @@
         <left_macro_id>5ef0be0c-d070-4072-a73f-623be1c09deb</left_macro_id>
         <right_macro_id>c40c3a2a-7dfd-4b23-b69d-07625fcb9f58</right_macro_id>
       </tool_bar_item>
+      <tool_bar_item guid="0bbe87ca-92b3-48e1-90c4-b82e2c54b9ff">
+        <text>
+          <locale_1033>R2O ReMaterials</locale_1033>
+        </text>
+        <left_macro_id>cedd03ce-53fd-4db2-a445-9abe9d7bad7c</left_macro_id>
+      </tool_bar_item>
       <tool_bar_item guid="abc16f79-5bf4-4a3e-a83f-553ca5acd9b9">
         <left_macro_id>f9affc75-2c71-4dca-85d3-33bdbfbc4382</left_macro_id>
         <right_macro_id>dca7d1ab-ca44-4855-951c-c82b29b98957</right_macro_id>
@@ -126,6 +132,21 @@
         <locale_1033>Macro 25</locale_1033>
       </menu_text>
       <script>! _ROObjects</script>
+    </macro_item>
+    <macro_item guid="cedd03ce-53fd-4db2-a445-9abe9d7bad7c" bitmap_id="07d1810d-6245-49c7-9de9-23729f3dc5be">
+      <tooltip>
+        <locale_1033>R2O ReMaterials</locale_1033>
+      </tooltip>
+      <help_text>
+        <locale_1033>R2O ReMaterials</locale_1033>
+      </help_text>
+      <button_text>
+        <locale_1033>R2O ReMaterials</locale_1033>
+      </button_text>
+      <menu_text>
+        <locale_1033>Rename Materials</locale_1033>
+      </menu_text>
+      <script>! _ROReMaterials</script>
     </macro_item>
   </macros>
   <icons>
@@ -259,6 +280,28 @@
     </g>
     <g id="path42261" transform="matrix(5.86466,0,0,5.86466,-550.487528,-2342.266337)">
         <path d="M170.109,459.91C179.037,459.616 186.512,466.639 186.806,475.567C187.1,484.496 180.077,491.971 171.149,492.265C162.22,492.559 154.745,485.536 154.451,476.607C154.157,467.679 161.18,460.204 170.109,459.91ZM170.294,465.521C164.462,465.713 159.87,470.591 160.062,476.423C160.254,482.254 165.132,486.846 170.964,486.654C176.796,486.462 181.388,481.584 181.196,475.752C181.004,469.921 176.125,465.329 170.294,465.521Z" style="fill:rgb(239,65,55);"/>
+    </g>
+</svg>
+</svg></dark>
+    </icon>
+    <icon guid="07d1810d-6245-49c7-9de9-23729f3dc5be" name="07d1810d-6245-49c7-9de9-23729f3dc5be.svg">
+      <light><svg width="48" height="48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0pt 0pt 48pt 48pt">
+  <svg width="100%" height="100%" viewBox="0 0 900 900" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g transform="matrix(7.961617,0,0,7.961617,51.918042,51.906192)">
+        <path d="M3.325,54.336C18.36,64.75 33.407,70.078 48.438,70.414L48.438,96.852C24.739,96.07 5.469,77.668 3.325,54.336ZM48.438,3.152L48.438,67.289C33.333,66.937 18.235,61.289 3.126,50.367L3.126,50.304C3.122,49.57 3.134,48.843 3.165,48.113C3.216,46.749 3.329,45.386 3.501,44.031C3.888,41 4.571,38.007 5.544,35.109C6.54,32.136 7.841,29.265 9.411,26.554C11.025,23.765 12.927,21.148 15.075,18.749C17.689,15.831 20.665,13.242 23.919,11.054C27.064,8.945 30.462,7.214 34.024,5.921C36.774,4.921 39.618,4.187 42.505,3.722C43.794,3.515 45.094,3.359 46.395,3.261C47.067,3.21 47.743,3.171 48.415,3.152L48.438,3.152ZM51.563,3.152C76.711,3.976 96.875,24.652 96.875,50L96.875,50.359C81.766,61.234 66.672,66.906 51.563,67.281L51.563,3.152Z" style="fill:rgb(29,29,29);"/>
+    </g>
+    <g transform="matrix(7.961617,0,0,7.961617,51.918042,51.906192)">
+        <path d="M96.68,54.32C94.539,77.66 75.266,96.07 51.563,96.851L51.563,70.41C66.598,70.047 81.645,64.695 96.68,54.32Z" style="fill:rgb(153,60,55);"/>
+    </g>
+</svg>
+</svg></light>
+      <dark><svg width="48" height="48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0pt 0pt 48pt 48pt">
+  <svg width="100%" height="100%" viewBox="0 0 900 900" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g transform="matrix(7.961617,0,0,7.961617,51.918042,51.906192)">
+        <path d="M3.325,54.336C18.36,64.75 33.407,70.078 48.438,70.414L48.438,96.852C24.739,96.07 5.469,77.668 3.325,54.336ZM48.438,3.152L48.438,67.289C33.333,66.937 18.235,61.289 3.126,50.367L3.126,50.304C3.122,49.57 3.134,48.843 3.165,48.113C3.216,46.749 3.329,45.386 3.501,44.031C3.888,41 4.571,38.007 5.544,35.109C6.54,32.136 7.841,29.265 9.411,26.554C11.025,23.765 12.927,21.148 15.075,18.749C17.689,15.831 20.665,13.242 23.919,11.054C27.064,8.945 30.462,7.214 34.024,5.921C36.774,4.921 39.618,4.187 42.505,3.722C43.794,3.515 45.094,3.359 46.395,3.261C47.067,3.21 47.743,3.171 48.415,3.152L48.438,3.152ZM51.563,3.152C76.711,3.976 96.875,24.652 96.875,50L96.875,50.359C81.766,61.234 66.672,66.906 51.563,67.281L51.563,3.152Z" style="fill:rgb(147,147,147);"/>
+    </g>
+    <g transform="matrix(7.961617,0,0,7.961617,51.918042,51.906192)">
+        <path d="M96.68,54.32C94.539,77.66 75.266,96.07 51.563,96.851L51.563,70.41C66.598,70.047 81.645,64.695 96.68,54.32Z" style="fill:rgb(239,65,55);"/>
     </g>
 </svg>
 </svg></dark>

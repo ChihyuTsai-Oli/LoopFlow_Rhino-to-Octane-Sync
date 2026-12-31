@@ -14,7 +14,7 @@ Rhino installs as a single `.yak`. A formal product command copies the Octane Lu
 
 ## Features
 
-- **Model sync** — Export a clean USDZ from the working Rhino file. After Octane loads the USDZ, wire materials. When the model changes, export again from Rhino and run `R2O_Model.lua` in Octane to switch to the new model. Connected materials stay in place, and Octane can stay open.
+- **Model sync** — Export a clean USDZ from the working Rhino file. After Octane loads the USDZ, wire materials. When the model changes, export again from Rhino and run `R2O_Update_Model.lua` in Octane to switch to the new model. Connected materials stay in place, and Octane can stay open.
 - **Selected objects** — Export the current selection as a stamped USDZ and load it yourself as a component.
 - **Camera sync** — Write the active Rhino viewport. Octane applies it once to the camera connected to the Render Target, whether the Thin Lens is outside the node or still inside it.
 - **Point alignment** — Bring light and furniture positions from Rhino into Octane to align the scene. You can also apply previously published points.

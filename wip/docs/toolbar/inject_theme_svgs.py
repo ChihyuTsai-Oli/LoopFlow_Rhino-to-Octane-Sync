@@ -11,6 +11,7 @@ RUI = HERE / "LoopFlow_R2O.rui"
 
 SCRIPT_TO_SVG = {
     "! _ROOpen": "R2O_Open.svg",
+    "! _ROReMaterials": "R2O_ReMaterials.svg",
     "! _ROModels": "R2O_Model.svg",
     "! _ROCamera": "R2O_Camera.svg",
     "! _ROPoint": "R2O_Point.svg",

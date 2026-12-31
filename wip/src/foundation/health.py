@@ -50,7 +50,7 @@ def build_health_report(
         "Point:   {}  {}".format("live/point.json", file_stamp(point_path(root))),
         "Models:  {}  {}".format("models/R2O.usdz", file_stamp(models_path(root))),
         *(
-            ["         {}  {}  waiting: run R2O_Model.lua in Octane".format(
+            ["         {}  {}  waiting: run R2O_Update_Model.lua in Octane".format(
                 "models/" + waiting.name, file_stamp(waiting)
             )]
             if waiting.is_file()

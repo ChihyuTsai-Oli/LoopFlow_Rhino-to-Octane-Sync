@@ -14,7 +14,7 @@ Rhino 端裝一份 `.yak`（內含 Octane Lua）。跑正式指令後，lua 會�
 
 ## 主要功能
 
-- **模型同步** — 從作業中的 Rhino 檔匯出乾淨 USDZ；Octane 載入 USDZ 後接材質。之後改了模型，Rhino 再匯出一次，在 Octane 執行 `R2O_Model.lua` 就會換成新模型，已接好的材質保留，不必關閉 Octane。
+- **模型同步** — 從作業中的 Rhino 檔匯出乾淨 USDZ；Octane 載入 USDZ 後接材質。之後改了模型，Rhino 再匯出一次，在 Octane 執行 `R2O_Update_Model.lua` 就會換成新模型，已接好的材質保留，不必關閉 Octane。
 - **選取物件** — 把目前選取匯成另一份時戳 USDZ，自行載入當組件
 - **相機同步** — 將 Rhino 作用視角寫出。Octane 套用一次到 Render Target 接上的相機；Thin Lens 在外面或包在裡面都可以
 - **點位對齊** — 將 Rhino 的燈具與家具點位帶到 Octane，方便對齊場景；也可套用先前發布的點位。
