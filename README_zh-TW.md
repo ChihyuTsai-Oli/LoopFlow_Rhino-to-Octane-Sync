@@ -43,13 +43,13 @@ Rhino 端裝一份 `.yak`（內含 Octane Lua）。跑正式指令後，lua 會�
 
 1. 在 Rhino 9 的 `PackageManager` 安裝 McNeel 的 `Rhino-MCP-Platform`，依 [官方說明](https://mcneel.github.io/RhinoAI/) 連上你使用的 AI。要讓 AI 操作 Octane，也把 Octane 的 MCP 連上同一個 AI
 2. 第一次請開啟專案副本，在 Rhino 執行 `MCPStart`
-3. 對 AI 說：
+3. 對 AI 說下面這句
+
+**每次開新的 AI 對話，都要先請 AI 執行任何一個 R2O 指令，或任一支 Octane 腳本。** AI 連上 MCP 時不會自動讀到說明，執行後才會拿到。這時不會真的執行功能，也不會動到檔案。拿到說明後，就可以直接問問題，或請 AI 操作。你自己操作時不受影響。
 
 > 請用 MCP 在我開著的 Rhino 執行 `ROOpen`，取得 LoopFlow R2O 的 AI 操作說明並照著做。先告訴我目前的專案狀態，不要修改任何東西。
 
 只連上 Octane 時，把這句的「Rhino 執行 `ROOpen`」改成「Octane 執行 `R2O_Open.lua`」（在「文件\LoopFlow\Rhino to OctaneRender Sync\lua」）。
-
-不限這一個：AI 直接執行任何 R2O 指令，或任一支 Octane 腳本，都會先拿到說明，不會動到檔案。你自己操作時不受影響。
 
 AI 不能連線時，把「文件\LoopFlow\Rhino to OctaneRender Sync\AI_GUIDE_TW.md」交給它，也能問功能。檔案不在時，按一次工具列的任一按鈕就會出現。
 
