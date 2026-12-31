@@ -54,6 +54,8 @@ Example: `show(ai.run("ROModels", doc, layer="Model"))`
 
 ### Reading the reply
 
+Judge the result by `status`, not by `ok` alone. `ok` is `True` only when everything is finished, so it is `False` for `waiting`.
+
 | `status` | Meaning | What to do |
 |---|---|---|
 | `ok` | Done | Continue with the script in Octane |
@@ -63,6 +65,8 @@ Example: `show(ai.run("ROModels", doc, layer="Model"))`
 | `failed` | An error occurred. The current exchange file is unchanged | Stop and tell the user the `message` |
 
 R2O does not change Rhino objects and never saves for the user.
+
+`issues` in `ai.status` are reminders, not errors. For example, "The last project sent to Octane is a different one" means this computer last sent another project. Continue if the .ocs is next to this .3dm or you are about to send again.
 
 ## 3. Working in Octane
 
@@ -89,21 +93,40 @@ return dofile(os.getenv("USERPROFILE") .. "\\Documents\\LoopFlow\\Rhino to Octan
 
 ## 4. Common workflows
 
-**Load the model for the first time**: Rhino `ROModels` → the user loads `models\R2O.usdz` in Octane, connects materials and saves.
+**Load the model for the first time**: Rhino `ROModels` → load the reply's `data` (`models\R2O.usdz`) in Octane → connect materials → ask whether to save. Check that the scene does not already contain the model, then run:
+
+```lua
+local file = [[D:\Project\_LoopFlow_Config\loopflow_R2O\models\R2O.usdz]]
+if file:find("[\128-\255]") then error("Use an English path") end   -- other characters hang Octane
+local model = octane.nodegraph.create{type = octane.GT_GEOMETRYARCHIVE, name = "R2O",
+    graphOwner = octane.project.getSceneGraph()}
+model:setAttribute(octane.A_FILENAME, file, true)
+for _, input in ipairs(model:getInputNodes()) do print(input:getProperties().name) end   -- material inputs
+```
+
+**Connect an external material**: each material input is an input node of the model whose name ends in `material_` plus the Rhino material name:
+
+```lua
+for _, input in ipairs(model:getInputNodes()) do
+    if input:getProperties().name:match("material_Mat_Wall$") then input:connectTo(octane.P_INPUT, wallMaterial) end
+end
+```
+
+**Empty scene**: create a Render Target and a camera first, and connect the model to `mesh` of the Render Target. With more than one source, connect them to a Geometry Group and the group to `mesh`.
 
 Before exporting, check that every layer has a material. Objects without one each become a separate `Mesh…_mat` input in Octane, and their connections may not survive a model switch. In code, set `layer.RenderMaterial`; setting only `RenderMaterialIndex` exports no material.
 
-**Update the model**: Rhino `ROModels` → Octane `R2O_Model.lua` → check the listed new material inputs and materials to reconnect → ask whether to save.
+**Update the model**: Rhino `ROModels` → Octane `R2O_Model.lua` → check the listed new material inputs and materials to reconnect → ask whether to save. If only `updated` is printed and no material is listed, all connections were kept.
 
 **Update points**: Rhino `ROPoint` → Octane `R2O_Point.lua` → `R2O_Connect.lua`.
 
-**Match the view**: switch Rhino to a perspective view → `ROCameraPush` → Octane `R2O_Camera.lua`.
+**Match the view**: switch Rhino to a perspective view → `ROCameraPush` → Octane `R2O_Camera.lua`. Position, direction and focal length are applied. The frame is usually narrower than the Rhino viewport and also depends on the render aspect ratio, so keep objects away from the viewport edges.
 
 **Use points for the first time**:
 1. In Rhino, create sublayers of `R2O`, one per kind of component, such as `R2O::Furniture::Chair`, and put points or blocks on them. Objects directly on `R2O` are not sent.
 2. Prepare a matching `Chair.usdz` in a `USD` folder next to the .ocs. File names are listed under `point_types` in `ai.status`.
 3. Follow the three steps of "Update points".
-4. Ask the user to connect the output of the `R2O_Point` graph to the scene. This is needed only once.
+4. Connect the output of the `R2O_Point` graph (`getOutputNodes()[1]`) and the main model to the same Geometry Group. This is needed only once. If the user already has a setup, ask where to connect it.
 
 **All three programs** (needs [LoopFlow R2B](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync) and its ToolBox):
 - Change a detailed model: edit in Blender → export with ToolBox → run `R2O_Model.lua` in Octane.
@@ -118,7 +141,7 @@ Before exporting, check that every layer has a material. Objects without one eac
 | Where to connect materials | Materials connected from outside the model are kept. Edits to materials inside the model are lost when the model is switched |
 | `waiting` and switching | A file in use by Octane cannot be overwritten. The new file is kept beside it, and `R2O_Model.lua` releases the old file, switches and checks the connections |
 | Do not click Reload mesh | It affects material connections. Always use `R2O_Model.lua` |
-| Points and Scatters | One layer is one kind of component and becomes one Scatter in Octane. The Scatter only holds positions. The look comes from the connected USD |
+| Points and Scatters | A Scatter is a node that places one model at many positions. One layer is one kind of component and becomes one Scatter in Octane. The Scatter only holds positions. The look comes from the connected USD |
 | Why they are separate | Simple models are arranged in Rhino and only one detailed model is needed. Position and appearance can change independently |
 | Blocks and points | Blocks send position, rotation and scale. Points send position only |
 | Scatter names | `R2O::Base::Chair` becomes `R2O_Point_R2O__Base__Chair` and matches `Chair.usdz`. USD file names use only letters, digits and underscores |
@@ -150,6 +173,6 @@ Before exporting, check that every layer has a material. Objects without one eac
 - Read the reply and the printed script output before reporting success.
 - Do not delete or replace materials and nodes the user connected.
 - Do not delete or rename files in `_LoopFlow_Config`, and do not write exchange files yourself.
-- Do not write your own code to reload models. Loading from a path with Chinese characters stops all scripting in Octane 2027.1 until it is restarted.
+- Use the method in section 4 for the first load and always `R2O_Model.lua` after that. Do not write your own code to reload models. Loading from a path with Chinese characters stops all scripting in Octane 2027.1 until it is restarted.
 - If `ROCamera` is still sending, ask the user whether to stop it before you finish.
 - If this guide does not cover something, say you are not sure. Do not guess.

@@ -54,6 +54,8 @@ show(ai.status(doc))
 
 ### 讀懂回傳
 
+以 `status` 判斷結果，不要只看 `ok`。`ok` 只有在完全完成時是 `True`，`waiting` 時是 `False`。
+
 | `status` | 意思 | 要做的事 |
 |---|---|---|
 | `ok` | 完成 | 接著到 Octane 執行腳本 |
@@ -63,6 +65,8 @@ show(ai.status(doc))
 | `failed` | 發生錯誤，正式的交換檔維持原樣 | 停下，把 `message` 告訴使用者 |
 
 R2O 不會改 Rhino 的物件，也不會替使用者存檔。
+
+`ai.status` 的 `issues` 是提醒，不是錯誤。例如「The last project sent to Octane is a different one」表示這台電腦上次送出的是別的專案；.ocs 就在這個 .3dm 旁邊，或接著就要送出時，可以直接繼續。
 
 ## 3. 在 Octane 操作
 
@@ -89,21 +93,40 @@ return dofile(os.getenv("USERPROFILE") .. "\\Documents\\LoopFlow\\Rhino to Octan
 
 ## 4. 常見流程
 
-**第一次載入模型**：Rhino `ROModels` → 使用者在 Octane 載入 `models\R2O.usdz`、接材質並存檔。
+**第一次載入模型**：Rhino `ROModels` → Octane 載入回傳的 `data`（`models\R2O.usdz`）→ 接材質 → 詢問是否存檔。先用 `ai.status` 的資料確認場景裡還沒有這個模型，再執行：
+
+```lua
+local file = [[D:\Project\_LoopFlow_Config\loopflow_R2O\models\R2O.usdz]]
+if file:find("[\128-\255]") then error("Use an English path") end   -- 含中文會讓 Octane 停住
+local model = octane.nodegraph.create{type = octane.GT_GEOMETRYARCHIVE, name = "R2O",
+    graphOwner = octane.project.getSceneGraph()}
+model:setAttribute(octane.A_FILENAME, file, true)
+for _, input in ipairs(model:getInputNodes()) do print(input:getProperties().name) end   -- 材質接口
+```
+
+**接外部材質**：每個材質接口是模型的一個輸入節點，名稱結尾是 `material_` 加上 Rhino 的材質名稱。把自己的材質接上去：
+
+```lua
+for _, input in ipairs(model:getInputNodes()) do
+    if input:getProperties().name:match("material_Mat_Wall$") then input:connectTo(octane.P_INPUT, wallMaterial) end
+end
+```
+
+**空場景**：要先有 Render Target 與相機，並把模型接到 Render Target 的 `mesh`。不只一個來源時，先接進 Geometry Group，再把 Group 接到 `mesh`。
 
 送出前確認每個圖層都有指定材質。沒有材質的物件，在 Octane 會各自變成一個 `Mesh…_mat` 接口，換模型後不保證接得回來。用程式指定時設定 `layer.RenderMaterial`；只設 `RenderMaterialIndex` 不會匯出材質。
 
-**更新模型**：Rhino `ROModels` → Octane `R2O_Model.lua` → 看結果列出的新材質接口，以及要重新接線的材質 → 詢問是否存檔。
+**更新模型**：Rhino `ROModels` → Octane `R2O_Model.lua` → 看結果列出的新材質接口，以及要重新接線的材質 → 詢問是否存檔。只印出 `updated` 而沒有列出材質，代表原本的接線都保留。
 
 **更新點位**：Rhino `ROPoint` → Octane `R2O_Point.lua` → `R2O_Connect.lua`。
 
-**對齊視角**：Rhino 切到透視視角 → `ROCameraPush` → Octane `R2O_Camera.lua`。
+**對齊視角**：Rhino 切到透視視角 → `ROCameraPush` → Octane `R2O_Camera.lua`。套用的是位置、方向與鏡頭焦距，畫面範圍通常比 Rhino 視窗窄，也受算圖比例影響。物件不要貼著 Rhino 視窗邊緣。
 
 **第一次使用點位**：
 1. Rhino 在 `R2O` 底下建子圖層，一種構件一個，例如 `R2O::Furniture::Chair`，把點或 Block 放在子圖層。直接放在 `R2O` 的不會送出。
 2. 準備同名的 `Chair.usdz`，放在 .ocs 旁邊的 `USD` 資料夾。檔名見 `ai.status` 的 `point_types`。
 3. 執行上面「更新點位」的三步。
-4. 請使用者把 `R2O_Point` 圖表的輸出接進場景。只需要接一次。
+4. 把 `R2O_Point` 圖表的輸出（`getOutputNodes()[1]`）和主模型一起接進同一個 Geometry Group。只需要接一次。場景已有使用者的接法時，先問要接到哪裡。
 
 **三個軟體一起用**（需要 [LoopFlow R2B](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync) 與它的 ToolBox）：
 - 改一個高模：Blender 修改 → ToolBox 匯出 → Octane 執行 `R2O_Model.lua`。
@@ -118,7 +141,7 @@ return dofile(os.getenv("USERPROFILE") .. "\\Documents\\LoopFlow\\Rhino to Octan
 | 材質接在哪裡 | 接在模型外面的材質會保留。直接改模型裡面的材質，換模型後就會不見 |
 | `waiting` 與換檔 | Octane 使用中的檔案不能覆蓋，所以新檔先放在旁邊，由 `R2O_Model.lua` 放開舊檔、換上新檔並核對接線 |
 | 不要按 Reload mesh | 那會影響材質接線。一律用 `R2O_Model.lua` |
-| 點位與 Scatter | 一個圖層是一種構件，在 Octane 成為一個 Scatter。Scatter 只記位置，外觀來自接上的 USD |
+| 點位與 Scatter | Scatter 是「把同一份模型放到很多位置」的節點。一個圖層是一種構件，在 Octane 成為一個 Scatter；它只記位置，外觀來自接上的 USD |
 | 為什麼要分開 | 低模在 Rhino 排位置，高模只需要一份。改位置與改外觀互不影響 |
 | Block 與點 | Block 會送出位置、旋轉與縮放；點只有位置 |
 | Scatter 名稱 | `R2O::Base::Chair` 變成 `R2O_Point_R2O__Base__Chair`，對應 `Chair.usdz`。USD 檔名只有英文、數字與底線 |
@@ -150,6 +173,6 @@ return dofile(os.getenv("USERPROFILE") .. "\\Documents\\LoopFlow\\Rhino to Octan
 - 先讀回傳與腳本印出的文字，再說完成。
 - 不要刪除或替換使用者自己接的材質與節點。
 - 不要刪除或改名 `_LoopFlow_Config` 裡的檔案，也不要自己寫交換檔。
-- 不要自己寫程式重新載入模型。從含中文的路徑載入會讓 Octane 2027.1 的腳本功能停住，要重開才會恢復。
+- 第一次載入用第 4 節的方法，之後更新一律用 `R2O_Model.lua`，不要自己寫程式重新載入。從含中文的路徑載入會讓 Octane 2027.1 的腳本功能停住，要重開才會恢復。
 - 開著 `ROCamera` 持續送出時，結束前問使用者要不要停止。
 - 遇到這份說明沒寫的行為，直接說不確定，不要猜。

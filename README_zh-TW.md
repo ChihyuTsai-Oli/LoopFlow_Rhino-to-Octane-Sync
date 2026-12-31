@@ -35,6 +35,8 @@ Rhino 端裝一份 `.yak`（內含 Octane Lua）。跑正式指令後，lua 會�
 
 把「文件\LoopFlow\Rhino to OctaneRender Sync\AI_GUIDE_TW.md」交給你的 AI，就能詢問功能與觀念。AI 若能透過 MCP 連到 Rhino 與 Octane，也可以直接替你送出並更新模型、點位與相機。缺少資料時，AI 會先問你，不會自行決定。第一次請用專案副本。
 
+安裝後先按一次工具列的任一按鈕，說明檔就會出現。
+
 ## 系統需求
 
 - **Rhino 8 與 Rhino 9**（Windows）。兩邊安裝同一份套件。檔名裡的 `rh8_0` 是套件標記，Rhino 9 也裝這個檔。
