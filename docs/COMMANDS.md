@@ -26,6 +26,7 @@ Material inputs in Octane follow the **material name of the Rhino layer**. As lo
 - Only renaming the Rhino material creates a new input that you have to connect again.
 - Layers whose materials share a name share one input.
 - A layer without a material gets one input for the whole layer, named after the layer path, such as `Model_Floor`. Assigning a material later or renaming the layer means connecting once more.
+- Each part inside a block uses the material of its own layer. Parts set to By Parent use the layer the block is on.
 - Chinese characters and symbols become underscores. A name written entirely in Chinese shows as `unnamed`. Connections are still kept, but the inputs are hard to tell apart.
 
 Put placement objects on child layers of `R2O::`, not on the parent layer.

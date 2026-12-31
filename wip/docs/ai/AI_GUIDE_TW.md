@@ -118,6 +118,7 @@ end
 
 - 不同圖層用同名材質＝共用一個接口。
 - 圖層沒有材質＝整個圖層共用一個以圖層路徑命名的接口，例如 `material_Model_Floor`。之後才指定材質或圖層改名，要重接一次。
+- Block 的每個零件看自己的圖層；零件的材質設成 By Parent 時，看 Block 所在的圖層。圖塊匯出時會攤平，Rhino 裡的 Block 不變。
 - 名稱全是中文時，接口會叫 `material_unnamed`、`material_unnamed_2`。對照表在 `models\material_names.json`，只能讀，不要修改或刪除，否則編號可能改變。
 - 用程式指定材質時設定 `layer.RenderMaterial`；只設 `RenderMaterialIndex` 不會匯出材質。
 

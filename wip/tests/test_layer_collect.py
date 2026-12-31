@@ -101,5 +101,31 @@ class LayerCollectTests(unittest.TestCase):
         self.assertEqual(len(got), 2)
 
 
+class BlockMemberLayerTests(unittest.TestCase):
+    """圖塊攤平後，每個零件看自己的圖層；材質跟隨圖塊時看圖塊所在圖層。"""
+
+    def _index(self, layer_index, source="MaterialFromLayer", deleted=False):
+        from types import SimpleNamespace as NS
+
+        from rhino.commands.models import _member_layer_index
+
+        sources = NS(MaterialFromParent="MaterialFromParent")
+        rhino = NS(DocObjects=NS(ObjectMaterialSource=sources))
+        layers = [NS(Index=i, IsDeleted=deleted and i == layer_index) for i in range(5)]
+        member = NS(Attributes=NS(LayerIndex=layer_index, MaterialSource=source))
+        return _member_layer_index(NS(Layers=layers), member, 4, rhino)
+
+    def test_member_uses_its_own_layer(self):
+        self.assertEqual(self._index(2), 2)
+        self.assertEqual(self._index(2, "MaterialFromObject"), 2)
+
+    def test_member_by_parent_uses_the_block_layer(self):
+        self.assertEqual(self._index(2, "MaterialFromParent"), 4)
+
+    def test_missing_layer_falls_back_to_the_block_layer(self):
+        self.assertEqual(self._index(-1), 4)
+        self.assertEqual(self._index(2, deleted=True), 4)
+
+
 if __name__ == "__main__":
     unittest.main()

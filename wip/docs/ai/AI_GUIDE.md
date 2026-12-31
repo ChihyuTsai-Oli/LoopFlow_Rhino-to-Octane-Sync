@@ -118,6 +118,7 @@ end
 
 - Layers whose materials share a name share one input.
 - A layer without a material gets one input named after its path, such as `material_Model_Floor`. Assigning a material later or renaming the layer means connecting once more.
+- Each part inside a block uses its own layer. Parts set to By Parent use the layer the block is on. Blocks are flattened only in the export; the Rhino file does not change.
 - Names written entirely in Chinese become `material_unnamed`, `material_unnamed_2`. `models\material_names.json` lists which is which. Only read it: changing or deleting it may change the numbers.
 - In code, set `layer.RenderMaterial`; setting only `RenderMaterialIndex` exports no material.
 

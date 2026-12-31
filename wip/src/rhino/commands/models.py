@@ -989,8 +989,26 @@ def _mesh_one_geometry(geom, Rhino, meshing_parameters=None):
     return joined
 
 
-def _world_meshes_from_instance(doc, iref, Rhino, stack, meshing_parameters=None):
-    """圖塊成員烤到世界座標。同一條鏈上的圖塊不再往下，避免循環。"""
+def _member_layer_index(doc, member, holder_layer: int, Rhino) -> int:
+    """
+    圖塊成員的材質看哪個圖層：成員自己的圖層。
+
+    材質設成跟隨圖塊（By Parent）或圖層讀不到時，用圖塊所在的圖層。
+    """
+    try:
+        attr = member.Attributes
+        if attr.MaterialSource == Rhino.DocObjects.ObjectMaterialSource.MaterialFromParent:
+            return holder_layer
+    except Exception:
+        return holder_layer
+    layer = _layer_of_object(doc, member)
+    return holder_layer if layer is None else int(layer.Index)
+
+
+def _world_meshes_from_instance(
+    doc, iref, Rhino, stack, meshing_parameters=None, holder_layer=-1
+):
+    """圖塊成員烤到世界座標，回傳 (網格, 圖層索引)。同一條鏈上的圖塊不再往下，避免循環。"""
     idef_id = iref.ParentIdefId
     if idef_id in stack:
         return []
@@ -1004,12 +1022,13 @@ def _world_meshes_from_instance(doc, iref, Rhino, stack, meshing_parameters=None
         geom = getattr(member, "Geometry", None)
         if geom is None:
             continue
+        layer_index = _member_layer_index(doc, member, holder_layer, Rhino)
         if isinstance(geom, Rhino.Geometry.InstanceReferenceGeometry):
             nested = geom.Duplicate()
             nested.Transform(world)
             out.extend(
                 _world_meshes_from_instance(
-                    doc, nested, Rhino, chain, meshing_parameters
+                    doc, nested, Rhino, chain, meshing_parameters, layer_index
                 )
             )
             continue
@@ -1017,12 +1036,12 @@ def _world_meshes_from_instance(doc, iref, Rhino, stack, meshing_parameters=None
         if mesh is None:
             continue
         mesh.Transform(world)
-        out.append(mesh)
+        out.append((mesh, layer_index))
     return out
 
 
 def _bake_instances_for_export(doc, export_ids, meshing_parameters=None):
-    """圖塊改成暫時的世界座標網格。回傳 (要匯出的 id, 結束後要刪的 id)。"""
+    """圖塊改成暫時的世界座標網格，放在各成員自己的圖層。回傳 (要匯出的 id, 結束後要刪的 id)。"""
     import Rhino  # type: ignore
     import System  # type: ignore
 
@@ -1041,16 +1060,18 @@ def _bake_instances_for_export(doc, export_ids, meshing_parameters=None):
             keep.append(oid)
             continue
         meshes = _world_meshes_from_instance(
-            doc, geom, Rhino, (), meshing_parameters
+            doc, geom, Rhino, (), meshing_parameters, int(obj.Attributes.LayerIndex)
         )
         added = False
         try:
             attr = obj.Attributes.Duplicate()
         except Exception:
             attr = None
-        for mesh in meshes:
+        for mesh, layer_index in meshes:
             if mesh is None:
                 continue
+            if attr is not None and layer_index >= 0:
+                attr.LayerIndex = layer_index
             try:
                 new_id = doc.Objects.AddMesh(mesh, attr) if attr is not None else doc.Objects.AddMesh(mesh)
             except Exception:
