@@ -146,7 +146,7 @@ Naming rule: three or more levels drop the top level, one or two levels use the 
 **All three programs** (needs [LoopFlow R2B](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync) and its ToolBox):
 - Change a detailed model: edit in Blender → export with ToolBox → run `R2O_Update_Model.lua` in Octane.
 - Add a kind of component: create a new sublayer of `R2O` in Rhino with simple blocks → send it to Blender with R2B as reference → build the detailed model in a collection named like the layer → export with ToolBox to the `USD` folder next to the .ocs → `ROPoint` → `R2O_Point.lua` → `R2O_Connect.lua`.
-- To place the detailed models at the same positions in Blender too, run `RBProxyPush` in R2B 3.3.0 or later. It can use the simple blocks under `R2O`, so you do not need a second set.
+- To place the detailed models at the same positions in Blender too, run `RBProxyPush` in R2B 3.2.1 or later. It can use the simple blocks under `R2O`, so you do not need a second set.
 
 ## 5. Concepts
 

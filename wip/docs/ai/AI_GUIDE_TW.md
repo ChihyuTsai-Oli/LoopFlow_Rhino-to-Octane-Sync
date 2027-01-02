@@ -146,7 +146,7 @@ end
 **三個軟體一起用**（需要 [LoopFlow R2B](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync) 與它的 ToolBox）：
 - 改一個高模：Blender 修改 → ToolBox 匯出 → Octane 執行 `R2O_Update_Model.lua`。
 - 新增一種構件：Rhino 在 `R2O` 底下建新的子圖層並放低模 Block → R2B 送到 Blender 當參照 → 建高模，Collection 名稱與圖層相同 → ToolBox 匯出到 .ocs 旁邊的 `USD` → `ROPoint` → `R2O_Point.lua` → `R2O_Connect.lua`。
-- Blender 也要照同樣位置擺放高模：R2B 3.3.0 以上執行 `RBProxyPush`，可以直接用 `R2O` 底下的低模 Block，不必再放一份。
+- Blender 也要照同樣位置擺放高模：R2B 3.2.1 以上執行 `RBProxyPush`，可以直接用 `R2O` 底下的低模 Block，不必再放一份。
 
 ## 5. 觀念
 
