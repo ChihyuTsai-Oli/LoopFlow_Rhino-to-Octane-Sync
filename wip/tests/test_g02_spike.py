@@ -211,6 +211,29 @@ class G02SpikeTests(unittest.TestCase):
         ]
         self.assertEqual(lua, [])
 
+    def test_button_names_match_commands(self):
+        """Button Editor 的 Name、Menu、Tooltip 三格相同，用指令名稱拆開的英文。"""
+        import xml.etree.ElementTree as ET
+
+        root = ET.parse(WIP / "docs" / "toolbar" / "LoopFlow_R2O.rui").getroot()
+        names = {}
+        for macro in root.find("macros"):
+            fields = {
+                macro.findtext(field + "/locale_1033")
+                for field in ("button_text", "menu_text", "tooltip", "help_text")
+            }
+            self.assertEqual(len(fields), 1, fields)
+            names[macro.findtext("script").strip()] = fields.pop()
+        self.assertEqual(names, {
+            "! _ROOpen": "R2O Open",
+            "! _ROReMaterials": "R2O ReMaterials",
+            "! _ROModels": "R2O Models",
+            "! _ROObjects": "R2O Objects",
+            "! _ROCamera": "R2O Camera",
+            "! _ROCameraPush": "R2O Camera Push",
+            "! _ROPoint": "R2O Point",
+        })
+
     def test_product_rui_and_icon(self):
         rui = WIP / "docs" / "toolbar" / "LoopFlow_R2O.rui"
         text = rui.read_text(encoding="utf-8")

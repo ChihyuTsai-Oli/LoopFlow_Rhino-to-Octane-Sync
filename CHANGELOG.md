@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+Rhino 工具列的按鈕名稱改為與指令一致：R2O Config 改為 **R2O Open**，R2O Model 改為 **R2O Models**，功能不變。
+
+Button names on the Rhino toolbar now match the commands: R2O Config is now **R2O Open** and R2O Model is now **R2O Models**. They work as before.
+
 ## [2.2.0] - 2026-12-31
 
 新增 Rhino 指令 `ROReMaterials`（工具列 **R2O ReMaterials**），依圖層名稱一次建立並命名材質。勾選父圖層後，底下所有圖層都會處理；材質只改名稱，外觀不變，執行一次 `Undo` 就能還原。名稱有改變時會列出清單，方便在 Octane 重接。

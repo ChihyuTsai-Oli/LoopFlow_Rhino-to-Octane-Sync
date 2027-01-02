@@ -48,13 +48,13 @@
         <locale_1033>R2O Camera</locale_1033>
       </tooltip>
       <help_text>
-        <locale_1033>2D_Cabinet_Gen</locale_1033>
+        <locale_1033>R2O Camera</locale_1033>
       </help_text>
       <button_text>
         <locale_1033>R2O Camera</locale_1033>
       </button_text>
       <menu_text>
-        <locale_1033>2D_Cabinet_Gen</locale_1033>
+        <locale_1033>R2O Camera</locale_1033>
       </menu_text>
       <script>! _ROCamera</script>
     </macro_item>
@@ -63,13 +63,13 @@
         <locale_1033>R2O Point</locale_1033>
       </tooltip>
       <help_text>
-        <locale_1033>2D_Cabinet_Gen</locale_1033>
+        <locale_1033>R2O Point</locale_1033>
       </help_text>
       <button_text>
         <locale_1033>R2O Point</locale_1033>
       </button_text>
       <menu_text>
-        <locale_1033>2D_Cabinet_Gen</locale_1033>
+        <locale_1033>R2O Point</locale_1033>
       </menu_text>
       <script>! _ROPoint</script>
     </macro_item>
@@ -78,43 +78,43 @@
         <locale_1033>R2O Camera Push</locale_1033>
       </tooltip>
       <help_text>
-        <locale_1033>Macro 04</locale_1033>
+        <locale_1033>R2O Camera Push</locale_1033>
       </help_text>
       <button_text>
-        <locale_1033>Macro 04</locale_1033>
+        <locale_1033>R2O Camera Push</locale_1033>
       </button_text>
       <menu_text>
-        <locale_1033>Macro 04</locale_1033>
+        <locale_1033>R2O Camera Push</locale_1033>
       </menu_text>
       <script>! _ROCameraPush</script>
     </macro_item>
     <macro_item guid="f9affc75-2c71-4dca-85d3-33bdbfbc4382" bitmap_id="81f26e53-9334-430b-a8e3-3e5c63a6b46e">
       <tooltip>
-        <locale_1033>R2O Model</locale_1033>
+        <locale_1033>R2O Models</locale_1033>
       </tooltip>
       <help_text>
-        <locale_1033>2D_Cabinet_Gen</locale_1033>
+        <locale_1033>R2O Models</locale_1033>
       </help_text>
       <button_text>
         <locale_1033>R2O Models</locale_1033>
       </button_text>
       <menu_text>
-        <locale_1033>2D_Cabinet_Gen</locale_1033>
+        <locale_1033>R2O Models</locale_1033>
       </menu_text>
       <script>! _ROModels</script>
     </macro_item>
     <macro_item guid="5ef0be0c-d070-4072-a73f-623be1c09deb" bitmap_id="770b7d48-2651-455b-b680-cff7b2689ed9">
       <tooltip>
-        <locale_1033>R2O Config</locale_1033>
+        <locale_1033>R2O Open</locale_1033>
       </tooltip>
       <help_text>
-        <locale_1033>2D_Cabinet_Gen</locale_1033>
+        <locale_1033>R2O Open</locale_1033>
       </help_text>
       <button_text>
-        <locale_1033>R2O Config</locale_1033>
+        <locale_1033>R2O Open</locale_1033>
       </button_text>
       <menu_text>
-        <locale_1033>2D_Cabinet_Gen</locale_1033>
+        <locale_1033>R2O Open</locale_1033>
       </menu_text>
       <script>! _ROOpen</script>
     </macro_item>
@@ -123,13 +123,13 @@
         <locale_1033>R2O Objects</locale_1033>
       </tooltip>
       <help_text>
-        <locale_1033>Macro 25</locale_1033>
+        <locale_1033>R2O Objects</locale_1033>
       </help_text>
       <button_text>
-        <locale_1033>Macro 25</locale_1033>
+        <locale_1033>R2O Objects</locale_1033>
       </button_text>
       <menu_text>
-        <locale_1033>Macro 25</locale_1033>
+        <locale_1033>R2O Objects</locale_1033>
       </menu_text>
       <script>! _ROObjects</script>
     </macro_item>
@@ -144,7 +144,7 @@
         <locale_1033>R2O ReMaterials</locale_1033>
       </button_text>
       <menu_text>
-        <locale_1033>Rename Materials</locale_1033>
+        <locale_1033>R2O ReMaterials</locale_1033>
       </menu_text>
       <script>! _ROReMaterials</script>
     </macro_item>
