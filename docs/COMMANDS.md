@@ -2,7 +2,7 @@
 
 [Overview](./USER_GUIDE.md) · [Installation](../README.md)
 
-Save the Rhino .3dm first. Run these names in Rhino's command line or use the LoopFlow R2O toolbar.
+Save the Rhino .3dm first. Run these names in Rhino's command line or use the LoopFlow R2O toolbar. Button names are the command names as separate words: `ROModels` is **R2O Models**.
 
 ## Rhino
 
@@ -10,7 +10,7 @@ Save the Rhino .3dm first. Run these names in Rhino's command line or use the Lo
 |---|---|
 | `ROOpen` | Open project settings, exchange folders, and documentation. |
 | `ROModels` | Export selected layers as the textured main model `R2O.usdz`. First time: load it in Octane and wire materials. After each later export, run `R2O_Update_Model.lua` in Octane to update. |
-| `ROObjects` | Export selected objects as a separate USDZ for manual loading in Octane. |
+| `ROObjects` | Export selected objects as a separate USDZ for manual loading in Octane; right-click the models button. |
 | `ROReMaterials` | Rename materials after their layers. See below. |
 | `ROCamera` | Turn continuous export of the active view on or off. |
 | `ROCameraPush` | Export the current view once; right-click the camera button. |

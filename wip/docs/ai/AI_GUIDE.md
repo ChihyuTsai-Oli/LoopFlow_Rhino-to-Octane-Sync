@@ -146,6 +146,7 @@ Naming rule: three or more levels drop the top level, one or two levels use the 
 **All three programs** (needs [LoopFlow R2B](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync) and its ToolBox):
 - Change a detailed model: edit in Blender → export with ToolBox → run `R2O_Update_Model.lua` in Octane.
 - Add a kind of component: create a new sublayer of `R2O` in Rhino with simple blocks → send it to Blender with R2B as reference → build the detailed model in a collection named like the layer → export with ToolBox to the `USD` folder next to the .ocs → `ROPoint` → `R2O_Point.lua` → `R2O_Connect.lua`.
+- To place the detailed models at the same positions in Blender too, run `RBProxyPush` in R2B 3.3.0 or later. It can use the simple blocks under `R2O`, so you do not need a second set.
 
 ## 5. Concepts
 
@@ -168,7 +169,7 @@ Naming rule: three or more levels drop the top level, one or two levels use the 
 
 ## 6. When users work themselves
 
-- Rhino: the **LoopFlow R2O** toolbar, or type `ROModels` and so on. `ROOpen` shows status and folders.
+- Rhino: the **LoopFlow R2O** toolbar, or type `ROModels` and so on. Button names are the command names as separate words. From left to right: **R2O Open**, **R2O ReMaterials**, **R2O Models** (right-click **R2O Objects**), **R2O Camera** (right-click **R2O Camera Push**), **R2O Point**. If LoopFlow R2X is installed, its tab has the same buttons. `ROOpen` shows status and folders.
 - Octane: run scripts from the Script menu. If they are missing, point the script folder to the `lua` folder above and rescan. Shortcuts and material tools are described in `ai.guide("commands", "en")`.
 
 ## 7. Common problems

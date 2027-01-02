@@ -1,10 +1,14 @@
 # Changelog
 
-## [Unreleased]
+## [2.2.1] - 2027-01-02
 
-Rhino 工具列的按鈕名稱改為與指令一致：R2O Config 改為 **R2O Open**，R2O Model 改為 **R2O Models**，功能不變。
+Rhino 工具列的按鈕名稱改為與指令一致：R2O Config 改為 **R2O Open**，R2O Model 改為 **R2O Models**，功能不變。Octane 腳本與材質接線沒有改變。
 
-Button names on the Rhino toolbar now match the commands: R2O Config is now **R2O Open** and R2O Model is now **R2O Models**. They work as before.
+更新後請完全關閉再開 Rhino，並執行一次 `ROOpen`。更新會換上官方熱鍵表；如果你改過熱鍵，請先記下來。
+
+Button names on the Rhino toolbar now match the commands: R2O Config is now **R2O Open** and R2O Model is now **R2O Models**. They work as before. Octane scripts and material connections are unchanged.
+
+After updating, quit Rhino completely and reopen it, then run `ROOpen` once. The update installs the official hotkey list; if you changed any hotkeys, write them down first.
 
 ## [2.2.0] - 2026-12-31
 

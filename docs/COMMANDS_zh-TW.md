@@ -2,7 +2,7 @@
 
 [使用說明總覽](./USER_GUIDE_zh-TW.md) · [安裝](../README_zh-TW.md)
 
-先儲存 Rhino 的 .3dm。以下名稱可在 Rhino 命令列執行，也可使用 LoopFlow R2O 工具列。
+先儲存 Rhino 的 .3dm。以下名稱可在 Rhino 命令列執行，也可使用 LoopFlow R2O 工具列，按鈕名稱就是指令拆開的英文，例如 `ROModels` 是 **R2O Models**。
 
 ## Rhino
 
@@ -10,7 +10,7 @@
 |---|---|
 | `ROOpen` | 開啟專案設定、交換檔資料夾與使用說明。 |
 | `ROModels` | 選圖層匯出有材質的主模型 `R2O.usdz`。第一次在 Octane 載入並接材質；之後每次匯出，在 Octane 執行 `R2O_Update_Model.lua` 更新。 |
-| `ROObjects` | 將目前選取的物件匯成獨立 USDZ，供 Octane 自行載入。 |
+| `ROObjects` | 將目前選取的物件匯成獨立 USDZ，供 Octane 自行載入；在模型按鈕上按右鍵。 |
 | `ROReMaterials` | 依圖層名稱重新命名材質。操作見下方。 |
 | `ROCamera` | 開啟或關閉作用視角的持續寫出。 |
 | `ROCameraPush` | 將目前視角寫出一次；在相機按鈕上按右鍵。 |
